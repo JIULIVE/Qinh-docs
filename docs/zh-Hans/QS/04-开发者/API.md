@@ -1,6 +1,6 @@
 # API
 
-> 上一页：[对接其他物品插件](../03-对接/对接其他物品插件.md)　·　下一页：[事件](./事件.md)
+> 上一页：[对接其他物品插件](../03-integration/other-item-plugins.md)　·　下一页：[事件](events.md)
 
 QS 的公开 API 是一个单例对象 `com.qinhuai.skills.api.QinhSkillsAPI`。所有方法都应在**主线程**调用。
 
@@ -48,7 +48,7 @@ when (QinhSkillsAPI.castDetailed(player, "fire_wave", mapOf("damage" to "40"))) 
 }
 ```
 
-API 施法属于**直放**：不看触发键、不看状态，直接使用技能图入口节点；解锁、冷却、消耗等门控照常。结果码含义见 [结果码 CastResult](../05-参考/结果码CastResult.md)。
+API 施法属于**直放**：不看触发键、不看状态，直接使用技能图入口节点；解锁、冷却、消耗等门控照常。结果码含义见 [结果码 CastResult](../05-reference/castresult-codes.md)。
 
 ---
 
@@ -142,7 +142,7 @@ QinhSkillsAPI.removeSkillModifierSource(player, "talent:fury")
 | `isSilenced(player)` | 是否处于封锁中 |
 | `unsilence(player)` | 立即解除 |
 
-封锁期间任何来源的施放都返回 `SILENCED`，玩家收到「技能被封锁，无法施放」。命令版本见 [命令](../05-参考/命令.md) 的 `/qs silence`。
+封锁期间任何来源的施放都返回 `SILENCED`，玩家收到「技能被封锁，无法施放」。命令版本见 [命令](../05-reference/commands.md) 的 `/qs silence`。
 
 ---
 

@@ -4,7 +4,7 @@ Get to know the gem middleware QinhGems: what problems it solves, how to install
 
 ## In this section
 
-- 🧭 [Overview: What QG is](./概览.md)
-- 📥 [Installation & Environment](./安装.md)
-- 🚀 [5-Minute Quick Start](./快速上手.md)
-- 🧩 [Core Concepts & Architecture](./核心概念.md)
+- 🧭 [Overview: What QG is](overview.md)
+- 📥 [Installation & Environment](installation.md)
+- 🚀 [5-Minute Quick Start](quick-start.md)
+- 🧩 [Core Concepts & Architecture](core-concepts.md)

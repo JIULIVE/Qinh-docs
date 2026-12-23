@@ -1,6 +1,6 @@
 # Provider & Bridges
 
-> In: [Developer](./api.md)　·　Same group: [QinhRuinsAPI](./api.md) · [Affix Scripts](./affix-scripting.md) · [Data Storage](./data-storage.md)
+> In: [Developer](api.md)　·　Same group: [QinhRuinsAPI](api.md) · [Affix Scripts](affix-scripting.md) · [Data Storage](data-storage.md)
 > Related: [Party & Sessions](../02-server-guide/party-sessions.md) · [Realms & Keystones](../02-server-guide/realms-keystones.md)
 
 QR doesn't want to hard-bind to a particular class / party plugin, so it abstracts these "external capabilities" into **pluggable source bridges (Providers)**: at startup it auto-detects which plugins are installed, picks the best, and falls back to vanilla / built-in implementations if none are installed. This page covers the four bridges' interfaces, fallback chains, and auto-detection logic. Package `com.qinhuai.ruins.integration`.
@@ -146,4 +146,4 @@ QR doesn't provide a "register my own Provider" public API — wiring up is **au
 
 - [Loot System](../02-server-guide/loot-tables.md) — how growth scales output
 - [Party & Sessions](../02-server-guide/party-sessions.md) — party-shared progress
-- [Data Storage](./data-storage.md) — persistence of keystones / codex
+- [Data Storage](data-storage.md) — persistence of keystones / codex

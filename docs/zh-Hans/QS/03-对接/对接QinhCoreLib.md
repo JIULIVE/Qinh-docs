@@ -1,6 +1,6 @@
 # 对接 QinhCoreLib
 
-> 上一页：[对接 MythicMobs](./对接MythicMobs.md)　·　下一页：[对接 QinhClass](./对接QinhClass.md)
+> 上一页：[对接 MythicMobs](mythicmobs-integration.md)　·　下一页：[对接 QinhClass](qinhclass-integration.md)
 
 QinhCoreLib（QCL）是 QS 的**唯一硬依赖**。QS 不自己实现属性、数据库、脚本引擎，全部借用 QCL。本页列出 QS 用到了 QCL 的哪些能力，以及服主需要在 QCL 那边配置什么。
 
@@ -43,7 +43,7 @@ QS 会读取玩家在 QCL 属性系统里的**总值**（装备、职业、增�
 | MM 技能 | `<skill.var.<属性键>>` | `<skill.var.magic_attack>` |
 | 内联动作 | `buff` 加临时属性 | `"magic_attack;50;flat;10;burst"` |
 
-属性有哪些、怎么自定义，见 [QinhCoreLib 属性系统](../../QCL/02-服主指南/属性系统.md)。
+属性有哪些、怎么自定义，见 [QinhCoreLib 属性系统](../../QCL/02-server-guide/attribute-system.md)。
 
 ---
 
@@ -59,7 +59,7 @@ QS 会读取玩家在 QCL 属性系统里的**总值**（装备、职业、增�
 | `true` / `真实` | 真实 | `true_attack`、`true_damage`，穿透防御 |
 | `projectile` / `远程` | 远程（投射物） | 投射物相关属性 |
 
-具体公式由 QCL 决定，见 [QinhCoreLib 属性系统](../../QCL/02-服主指南/属性系统.md)。
+具体公式由 QCL 决定，见 [QinhCoreLib 属性系统](../../QCL/02-server-guide/attribute-system.md)。
 
 ---
 
@@ -76,7 +76,7 @@ QS 的玩家档案（解锁、等级、技能槽、资源、变量、冷却、�
 
 ## 五、脚本
 
-`pre_js` / `post_js` 由 QCL 的 GraalJS 引擎执行。QS 注册了命名空间 `qinhskills`，对应目录 `plugins/QinhSkills/scripts/`。写法见 [脚本](../02-服主指南/脚本.md)，引擎本身见 [QinhCoreLib 脚本入门](../../QCL/02-服主指南/脚本入门.md)。
+`pre_js` / `post_js` 由 QCL 的 GraalJS 引擎执行。QS 注册了命名空间 `qinhskills`，对应目录 `plugins/QinhSkills/scripts/`。写法见 [脚本](../02-server-guide/scripting.md)，引擎本身见 [QinhCoreLib 脚本入门](../../QCL/02-server-guide/scripting-intro.md)。
 
 ---
 

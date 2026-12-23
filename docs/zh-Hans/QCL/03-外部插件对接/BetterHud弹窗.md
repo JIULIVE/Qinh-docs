@@ -1,4 +1,4 @@
-> 上一页：[经济插件](./经济插件.md)　·　下一页：[API 概览与接入](../04-开发者/API概览.md)
+> 上一页：[经济插件](economy-plugins.md)　·　下一页：[API 概览与接入](../04-developer/api-overview.md)
 
 # 💬 BetterHud 弹窗（1.4.0）
 
@@ -112,4 +112,4 @@ qinh_damage_layout:
 
 - **完全没反应**：确认 BetterHud 已启用、QCL 属性模块开启；开 `debug.enabled` 看控制台有没有 `popup ...` 行。
 - **控制台出现「BetterHud popup 发送失败，已停用」**：BetterHud 的事件类与当前版本不兼容，QCL 本次运行内会停发（`/qcl reload` 不会重新启用，需要重启服务器）。
-- **闪避 / 格挡没有事件**：这三个触发器只对应 `mitigations.yml` 里的结构化条目，见 [减伤与命中特效](../02-服主指南/减伤与命中特效.md)。
+- **闪避 / 格挡没有事件**：这三个触发器只对应 `mitigations.yml` 里的结构化条目，见 [减伤与命中特效](../02-server-guide/mitigations-on-hit-effects.md)。

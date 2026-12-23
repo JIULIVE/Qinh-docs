@@ -4,7 +4,7 @@ For developers: QinhForgeAPI and the reskin API, 8 events, PlaceholderAPI placeh
 
 ## In this section
 
-- 📘 [API](./API.md)
-- 📡 [Events](./事件.md)
-- 🔣 [Placeholders](./占位符.md)
-- 🗄️ [Data Storage](./数据存储.md)
+- 📘 [API](api.md)
+- 📡 [Events](events.md)
+- 🔣 [Placeholders](placeholders.md)
+- 🗄️ [Data Storage](data-storage.md)

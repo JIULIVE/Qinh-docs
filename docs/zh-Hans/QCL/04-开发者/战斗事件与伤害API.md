@@ -1,4 +1,4 @@
-> 上一页：[模块系统与扩展](./模块系统.md)　·　下一页：[多方块结构与放置追踪](./结构与方块追踪.md)
+> 上一页：[模块系统与扩展](module-system.md)　·　下一页：[多方块结构与放置追踪](structures-placed-blocks.md)
 
 # ⚔️ 战斗事件与伤害 API
 
@@ -133,6 +133,6 @@ QCL 本身已识别类名为 `FakeEntityDamageEvent` / `FakeEntityDamageByEntity
 
 ## 📖 继续阅读
 
-- [减伤与命中特效](../02-服主指南/减伤与命中特效.md) — 这些事件背后的服主配置
-- [BetterHud 弹窗](../03-外部插件对接/BetterHud弹窗.md) — 用同一批事件驱动 HUD
-- [生态扩展 API](./生态扩展API.md)
+- [减伤与命中特效](../02-server-guide/mitigations-on-hit-effects.md) — 这些事件背后的服主配置
+- [BetterHud 弹窗](../03-external-plugins/betterhud-popups.md) — 用同一批事件驱动 HUD
+- [生态扩展 API](ecosystem-extension-api.md)

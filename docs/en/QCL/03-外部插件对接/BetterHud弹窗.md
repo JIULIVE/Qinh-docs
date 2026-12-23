@@ -1,4 +1,4 @@
-> Previous: [Economy Plugins](./经济插件.md)　·　Next: [API Overview](../04-开发者/API概览.md)
+> Previous: [Economy Plugins](economy-plugins.md)　·　Next: [API Overview](../04-developer/api-overview.md)
 
 # 💬 BetterHud Popups (1.4.0)
 
@@ -112,4 +112,4 @@ If you show one of these popups by hand with BetterHud's `/hud popup show`, `cus
 
 - **Nothing happens at all**: make sure BetterHud is enabled and the QCL attribute module is on. Turn on `debug.enabled` and check the console for `popup ...` lines.
 - **The console says "BetterHud popup 发送失败，已停用"** (BetterHud popup send failed, disabled): BetterHud's event classes are incompatible with this version. QCL stops sending for the rest of this run. `/qcl reload` does not re-enable it; restart the server.
-- **No events for dodge / block**: these three triggers only map to the structured entries in `mitigations.yml`. See [Mitigations & On-Hit Effects](../02-服主指南/减伤与命中特效.md).
+- **No events for dodge / block**: these three triggers only map to the structured entries in `mitigations.yml`. See [Mitigations & On-Hit Effects](../02-server-guide/mitigations-on-hit-effects.md).

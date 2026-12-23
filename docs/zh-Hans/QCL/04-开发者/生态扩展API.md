@@ -1,10 +1,10 @@
-> 上一页：[多方块结构与放置追踪](./结构与方块追踪.md)　·　下一页：[术语表](../05-参考/术语表.md)
+> 上一页：[多方块结构与放置追踪](structures-placed-blocks.md)　·　下一页：[术语表](../05-reference/glossary.md)
 
 # 🧷 生态扩展 API（1.4.0）
 
 1.4.0 为秦淮各插件（QI / QF / QSt / QG / QC / QS）之间的互通补了一批「小而专」的公共接口。它们都放在 QCL 里，好处是：任何一个插件都可以调用，另一方没装时安全降级，彼此之间不需要直接依赖。
 
-> 本页只列对外能力与入口，参数细节以源码 KDoc / 方法签名为准。战斗相关的见 [战斗事件与伤害 API](./战斗事件与伤害API.md)，多方块与放置追踪见 [多方块结构与放置追踪](./结构与方块追踪.md)。
+> 本页只列对外能力与入口，参数细节以源码 KDoc / 方法签名为准。战斗相关的见 [战斗事件与伤害 API](combat-events-damage-api.md)，多方块与放置追踪见 [多方块结构与放置追踪](structures-placed-blocks.md)。
 
 ---
 
@@ -134,4 +134,4 @@ model?.remove()
 - `QISkillUseEvent.extraParams`：从动作 payload 的 JSON 里解析 `"params": { ... }` 块得到的键值（字符串），供技能读取额外参数。
 - `QinhActionHandler.asyncSafe`：默认 `false`，声明处理器是否可在异步线程调用。
 
-详见 [动作与技能桥](./动作与技能桥.md)。
+详见 [动作与技能桥](actions-skill-bridge.md)。

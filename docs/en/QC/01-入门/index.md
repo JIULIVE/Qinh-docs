@@ -4,7 +4,7 @@ Meet QinhClass, the class progression core: what it handles and what it doesn't,
 
 ## In this section
 
-- 🧭 [Overview: What is QC](./概览.md)
-- 📥 [Installation & Requirements](./安装.md)
-- 🚀 [5-Minute Quick Start](./快速上手.md)
-- 🧩 [Core Concepts](./核心概念.md)
+- 🧭 [Overview: What is QC](overview.md)
+- 📥 [Installation & Requirements](installation.md)
+- 🚀 [5-Minute Quick Start](quick-start.md)
+- 🧩 [Core Concepts](core-concepts.md)

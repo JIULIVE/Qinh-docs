@@ -1,5 +1,5 @@
-> 上一页：[脚本API.md](./script-api.md)　·　下一页：[../05-参考/术语表.md](../05-reference/glossary.md)
-> 相关：[API概览.md](./api-overview.md) · [脚本API.md](./script-api.md) · [../02-服主指南/经济动作.md](../02-server-guide/economy-actions.md) · [../03-外部插件对接/经济插件.md](../03-external-plugins/economy-plugins.md)
+> 上一页：[脚本API.md](script-api.md)　·　下一页：[../05-参考/术语表.md](../05-reference/glossary.md)
+> 相关：[API概览.md](api-overview.md) · [脚本API.md](script-api.md) · [../02-服主指南/经济动作.md](../02-server-guide/economy-actions.md) · [../03-外部插件对接/经济插件.md](../03-external-plugins/economy-plugins.md)
 
 # 💰 经济 API
 
@@ -217,5 +217,5 @@ if (provider != null && provider.isAvailable()) {
 
 - [../02-服主指南/经济动作.md](../02-server-guide/economy-actions.md) —— GUI 里 `give_money` / `take_money` / `set_money` 的 value 写法。
 - [../03-外部插件对接/经济插件.md](../03-external-plugins/economy-plugins.md) —— Vault / EE / PlayerPoints 接入细节与差异。
-- [脚本API.md](./script-api.md) —— 脚本里 `qcl.economyHas/Withdraw/Deposit`。
+- [脚本API.md](script-api.md) —— 脚本里 `qcl.economyHas/Withdraw/Deposit`。
 - [../05-参考/术语表.md](../05-reference/glossary.md) —— 名词速查。

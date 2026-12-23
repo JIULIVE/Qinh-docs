@@ -4,12 +4,12 @@ A build system independent of socketing: innate veins rolled randomly on gems, f
 
 ## In this section
 
-- 🧭 [Veins Overview](./概览.md)
-- 📜 [Vein Definitions](./纹的定义.md)
-- 🎰 [Roll Tables & Innate Veins](./抽取表与蕴纹.md)
-- ✨ [Lighting Up & Stages](./点亮与阶位.md)
-- 🎯 [Focus & Vein Codex](./定纹与纹谱.md)
-- 🪨 [Raw Jade & Carving](./璞玉与琢玉.md)
-- 🌫️ [Murky Veins & Floors](./浊纹与兜底.md)
-- 🛡️ [Class Veins](./职业纹.md)
-- 📖 [Overview GUI & Tutorial](./总览界面与教程.md)
+- 🧭 [Veins Overview](veins-overview.md)
+- 📜 [Vein Definitions](vein-definitions.md)
+- 🎰 [Roll Tables & Innate Veins](roll-tables-innate-veins.md)
+- ✨ [Lighting Up & Stages](lighting-up-stages.md)
+- 🎯 [Focus & Vein Codex](focus-vein-codex.md)
+- 🪨 [Raw Jade & Carving](raw-jade-carving.md)
+- 🌫️ [Murky Veins & Floors](murky-veins-floors.md)
+- 🛡️ [Class Veins](class-veins.md)
+- 📖 [Overview GUI & Tutorial](overview-gui-tutorial.md)

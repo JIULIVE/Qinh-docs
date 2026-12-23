@@ -4,11 +4,11 @@
 
 ## 本节内容
 
-- 🧭 [两条路线概览](./概览.md)
-- ⚒️ [工坊总菜单](./工坊总菜单.md)
-- 📍 [站点绑定与 NPC](./站点绑定与NPC.md)
-- 🏗️ [多方块锻炉](./多方块锻炉.md)
-- 🔨 [锻砧与锻造锤](./锻砧与锻造锤.md)
-- 🔥 [燃料与炉温](./燃料与炉温.md)
-- ✨ [逐锤属性](./逐锤属性.md)
-- 📖 [锻造图谱](./锻造图谱.md)
+- 🧭 [两条路线概览](two-routes-overview.md)
+- ⚒️ [工坊总菜单](workshop-hub.md)
+- 📍 [站点绑定与 NPC](station-binding-npcs.md)
+- 🏗️ [多方块锻炉](multiblock-furnaces.md)
+- 🔨 [锻砧与锻造锤](anvil-forge-hammer.md)
+- 🔥 [燃料与炉温](fuel-heat.md)
+- ✨ [逐锤属性](strike-stats.md)
+- 📖 [锻造图谱](forge-guide.md)

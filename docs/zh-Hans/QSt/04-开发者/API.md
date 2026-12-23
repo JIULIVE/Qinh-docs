@@ -1,9 +1,9 @@
 # QinhStrengthenAPI
 
-> 所属：[开发者](./index.md)　·　同组：[事件](./事件.md) · [自定义成长后端](./后端扩展.md) · [生态联动](./生态联动.md) · [占位符](./占位符.md) · [数据存储](./数据存储.md)
-> 返回：[核心概念](../01-入门/核心概念.md)
+> 所属：[开发者](index.md)　·　同组：[事件](events.md) · [自定义成长后端](custom-backends.md) · [生态联动](ecosystem-integration.md) · [占位符](placeholderapi-placeholders.md) · [数据存储](data-storage.md)
+> 返回：[核心概念](../01-getting-started/core-concepts.md)
 
-本页给插件开发者：怎样依赖 QSt、入口在哪、对外提供哪些方法。QSt 的对外门面是单例 `QinhStrengthenAPI`，覆盖「查配方 / 预览 / 强化 / 打开各类界面 / 读写物品上的强化数据」。术语见 [核心概念](../01-入门/核心概念.md)。
+本页给插件开发者：怎样依赖 QSt、入口在哪、对外提供哪些方法。QSt 的对外门面是单例 `QinhStrengthenAPI`，覆盖「查配方 / 预览 / 强化 / 打开各类界面 / 读写物品上的强化数据」。术语见 [核心概念](../01-getting-started/core-concepts.md)。
 
 ---
 
@@ -59,11 +59,11 @@ softdepend: [QinhStrengthen]
 | 方法 | 返回 | 说明 |
 |---|---|---|
 | `registerRecipe(recipe: StrengthenRecipe)` | — | 用代码注册一条配方。id 不区分大小写；`/qst reload` 后仍保留（重载会把代码注册的配方重新叠加回去，同 id 覆盖文件里的配方） |
-| `registerBackend(backend: StrengthenBackend)` | — | 注册自定义成长后端，见 [自定义成长后端](./后端扩展.md) |
+| `registerBackend(backend: StrengthenBackend)` | — | 注册自定义成长后端，见 [自定义成长后端](custom-backends.md) |
 | `backends()` | `List<StrengthenBackend>` | 当前**可用**的后端（`isAvailable()` 为真） |
 | `recipe(id)` | `StrengthenRecipe?` | 按 id 取配方 |
 | `recipes()` | `Collection<StrengthenRecipe>` | 全部已加载配方 |
-| `profileFor(item)` | `StrengthenRecipe?` | 这件物品**实际使用**的配方档案（按 [配方归属](../02-服主指南/配方归属与档案.md) 规则解析，并已合并物品库自带的强化参数）；不能强化返回 `null` |
+| `profileFor(item)` | `StrengthenRecipe?` | 这件物品**实际使用**的配方档案（按 [配方归属](../02-server-guide/recipe-binding-profiles.md) 规则解析，并已合并物品库自带的强化参数）；不能强化返回 `null` |
 | `maxStar(item, recipeId = "")` | `Int` | 配方的星级上限；`recipeId` 留空时按档案 → `default-recipe` 解析，都没有返回 0 |
 
 `StrengthenRecipe` 是 `com.qinhuai.strengthen.model` 包里的数据类，字段与配方 YAML 一一对应（`maxStar`、`baseSuccessRate`、`materials`……），除 `id` 和 `display` 外都有默认值。
@@ -131,7 +131,7 @@ if (result.code == StrengthenResultCode.OK) {
 | `openEvolution(player, item = null)` | `Boolean` | 打开进化界面（需 `evolution.enabled: true`） |
 | `openDeconstruct(player, recipeId = null, item = null)` | `Boolean` | 打开分解界面 |
 
-> 想让 NPC / 菜单打开强化**大厅**，直接执行命令 `qst open`（空手时进大厅）更省事，见 [铁匠 NPC 与界面路线](../03-沉浸式强化与进化/铁匠NPC与界面路线.md)。
+> 想让 NPC / 菜单打开强化**大厅**，直接执行命令 `qst open`（空手时进大厅）更省事，见 [铁匠 NPC 与界面路线](../03-immersive-evolution/blacksmith-npc-gui-route.md)。
 
 ---
 
@@ -149,7 +149,7 @@ if (result.code == StrengthenResultCode.OK) {
 | `setBroken(item, broken)` | `ItemStack` | 设置破损态；`fail.broken-propagate-library: true` 且是 QI 物品时同步到 QI 的破损系统 |
 | `repair(item)` | `ItemStack` | 修复破损，等价 `setBroken(item, false)` |
 
-> 原生引擎的数据都在物品 PDC 上，格式见 [数据存储](./数据存储.md)。走 `qinhitems` / `mmoitems` 后端的配方，星级存在对应物品库里，`strengthenLevel` 读不到。
+> 原生引擎的数据都在物品 PDC 上，格式见 [数据存储](data-storage.md)。走 `qinhitems` / `mmoitems` 后端的配方，星级存在对应物品库里，`strengthenLevel` 读不到。
 
 ---
 
@@ -163,7 +163,7 @@ if (result.code == StrengthenResultCode.OK) {
 | `operationRecipe(item)` | `String?` | 读操作道具绑定的配方 |
 | `setOperationLocked(item, locked)` / `isOperationLocked(item)` | — | 锁定物品：被锁的物品不能强化、注魂、转化、传承、分解、进化（返回 `LOCKED`） |
 
-用法见 [强化石与道具](../02-服主指南/强化石与道具.md)。
+用法见 [强化石与道具](../02-server-guide/stones-items.md)。
 
 ---
 
@@ -175,7 +175,7 @@ if (result.code == StrengthenResultCode.OK) {
 | `itemSuccessRate(item)` | `Double?` | 读倍率；没写过返回 `null` |
 | `clearItemSuccessRate(item)` | `ItemStack` | 清除 |
 
-> 只有 `config.yml` 的 `item-success-rate.enabled: true` 时这个倍率才参与计算（默认关）。见 [保底与成功率加成](../02-服主指南/保底与成功率加成.md)。
+> 只有 `config.yml` 的 `item-success-rate.enabled: true` 时这个倍率才参与计算（默认关）。见 [保底与成功率加成](../02-server-guide/pity-success-bonuses.md)。
 
 ---
 
@@ -190,7 +190,7 @@ if (result.code == StrengthenResultCode.OK) {
 | `strengthenXpMultiplier(player)` | `Double` | 该玩家的实际经验倍率（基础 × 权限最大值 × 全服临时倍率） |
 | `setStrengthenXpMultiplier(value)` | — | 设置全服临时倍率，等价 `/qst xp multiplier`；重载 / 重启复位 1.0 |
 
-见 [经验强化](../02-服主指南/经验强化.md)。
+见 [经验强化](../02-server-guide/experience-mode.md)。
 
 ---
 
@@ -205,11 +205,11 @@ if (result.code == StrengthenResultCode.OK) {
 | `strengthenPityThreshold(item, recipeId)` | `Int` | 硬保底阈值 |
 | `strengthenPityRemaining(item, recipeId)` | `Int` | 距离硬保底还差几次 |
 
-见 [保底与成功率加成](../02-服主指南/保底与成功率加成.md)。
+见 [保底与成功率加成](../02-server-guide/pity-success-bonuses.md)。
 
 ---
 
 ## 下一步
 
-- 监听强化结果 → [事件](./事件.md)
-- 让你自己的物品库接入强化 → [自定义成长后端](./后端扩展.md)
+- 监听强化结果 → [事件](events.md)
+- 让你自己的物品库接入强化 → [自定义成长后端](custom-backends.md)

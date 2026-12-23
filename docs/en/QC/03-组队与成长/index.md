@@ -4,6 +4,6 @@ Progression and cooperation beyond classes: party EXP sharing and anti-AFK leech
 
 ## In this section
 
-- 👥 [Party & EXP Sharing](./组队与经验分享.md)
-- ⛏️ [Professions](./副职业.md)
-- ⚡ [Boosters](./加成Booster.md)
+- 👥 [Party & EXP Sharing](party-exp-sharing.md)
+- ⛏️ [Professions](professions.md)
+- ⚡ [Boosters](boosters.md)

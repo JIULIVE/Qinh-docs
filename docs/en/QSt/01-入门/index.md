@@ -4,7 +4,7 @@ Meet the equipment strengthening engine QinhStrengthen: what problem it solves, 
 
 ## In this section
 
-- 🧭 [Overview: What Is QSt](./概览.md)
-- 📥 [Installation & Requirements](./安装.md)
-- 🚀 [5-Minute Quick Start](./快速上手.md)
-- 🧩 [Core Concepts & Architecture](./核心概念.md)
+- 🧭 [Overview: What Is QSt](overview.md)
+- 📥 [Installation & Requirements](installation.md)
+- 🚀 [5-Minute Quick Start](quick-start.md)
+- 🧩 [Core Concepts & Architecture](core-concepts.md)

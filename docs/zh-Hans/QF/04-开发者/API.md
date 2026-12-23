@@ -1,6 +1,6 @@
 # QinhForgeAPI
 
-> 上一页：[锻造图谱](../03-工坊与沉浸式/锻造图谱.md)　·　下一页：[事件大全](./事件.md)
+> 上一页：[锻造图谱](../03-workshop-immersive/forge-guide.md)　·　下一页：[事件大全](events.md)
 
 本页给插件开发者：如何依赖 QF、对外提供哪些方法。QF 的对外门面是 Kotlin 单例 `com.qinhuai.forge.api.QinhForgeAPI`（Java 里用 `QinhForgeAPI.INSTANCE.xxx()`）。
 
@@ -99,7 +99,7 @@ QF 运行时已装在服务器，你只需**编译期依赖**（`provided`），
 
 ## 9. QI 动作处理器
 
-装了 QinhItems 时，QF 注册两个 QI 动作：`forge:open`（参数 = 站点 id / `workshop`）与 `forge:assemble`。见 [站点绑定与 NPC](../03-工坊与沉浸式/站点绑定与NPC.md)。
+装了 QinhItems 时，QF 注册两个 QI 动作：`forge:open`（参数 = 站点 id / `workshop`）与 `forge:assemble`。见 [站点绑定与 NPC](../03-workshop-immersive/station-binding-npcs.md)。
 
 ## 10. 示例
 

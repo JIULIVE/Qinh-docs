@@ -1,6 +1,6 @@
 # 🔢 结果码 CastResult
 
-> 上一页：[配置文件](./配置文件.md)　·　下一页：[消息文案速查](./消息文案速查.md)
+> 上一页：[配置文件](config-file.md)　·　下一页：[消息文案速查](messages.md)
 
 QS 所有施法结果的枚举，由 `SkillRuntimeV2.cast()` 返回。
 
@@ -86,7 +86,7 @@ end
 | `GROUP_CONFLICT` | `%error_group_conflict%` | `"技能冲突"` |
 | `UNLOCKED_ONLY` | `%error_unlocked_only%` | `"尚未习得此技能"` |
 
-> 提示：消息文案可通过 `messages.yml` 自定义（见 [消息文案速查](./消息文案速查.md)）。
+> 提示：消息文案可通过 `messages.yml` 自定义（见 [消息文案速查](messages.md)）。
 
 ---
 

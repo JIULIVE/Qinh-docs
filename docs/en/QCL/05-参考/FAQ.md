@@ -1,6 +1,6 @@
 # Frequently Asked Questions (FAQ)
 
-> Navigation: [Documentation Home](../README.md) · [Table of Contents](../README.md) · [Installation](../01-getting-started/installation.md) · [Diagnostic Codes](./diagnostic-codes.md) · [Glossary](./glossary.md) · [Module System](../04-developer/module-system.md)
+> Navigation: [Documentation Home](../index.md) · [Table of Contents](../index.md) · [Installation](../01-getting-started/installation.md) · [Diagnostic Codes](diagnostic-codes.md) · [Glossary](glossary.md) · [Module System](../04-developer/module-system.md)
 
 This page collects the most common questions encountered while using QinhCoreLib (QCL). Each entry gives a concise answer and points to the relevant page.
 
@@ -44,7 +44,7 @@ QCL itself is a base layer with very small resident overhead: modules load on de
 
 ### 6. `/qcl status` shows `NO_HOOK` everywhere — is that normal?
 
-**Yes, it is normal.** It means you have not installed any external plugin to hook into, so all bridges are skipped by design and core functionality is unaffected. Just install the corresponding soft dependency when you need a particular capability. See [Diagnostic Codes](./diagnostic-codes.md).
+**Yes, it is normal.** It means you have not installed any external plugin to hook into, so all bridges are skipped by design and core functionality is unaffected. Just install the corresponding soft dependency when you need a particular capability. See [Diagnostic Codes](diagnostic-codes.md).
 
 ### 7. A bridge shows "unavailable / NO_HOOK" — did something go wrong?
 
@@ -52,7 +52,7 @@ No. `NO_HOOK` = the corresponding **soft dependency is not installed**, so the b
 
 ### 8. What is the difference between "enabled" and "available"?
 
-There are two layers of status: **enabled** is determined by the `modules.*` switch + whether loading succeeded; **available** is determined by whether the corresponding soft dependency is installed and whether it is ready at runtime. A bridge can be "enabled but unavailable" (switch is on but the plugin is not installed). See [Diagnostic Codes · Two-Layer Status](./diagnostic-codes.md).
+There are two layers of status: **enabled** is determined by the `modules.*` switch + whether loading succeeded; **available** is determined by whether the corresponding soft dependency is installed and whether it is ready at runtime. A bridge can be "enabled but unavailable" (switch is on but the plugin is not installed). See [Diagnostic Codes · Two-Layer Status](diagnostic-codes.md).
 
 ### 9. What are the extra lines at the end of `/qcl status detail`?
 
@@ -64,14 +64,14 @@ Those are the **custom diagnostic extension lines** output by the script `global
 
 ### 10. An item reference fails — how do I investigate?
 
-Locate the cause by the returned item resolution code: `MATERIAL_NOT_FOUND` (wrong vanilla material name), `SOURCE_NOT_FOUND` (item source not hooked / plugin not installed), `ITEM_NOT_FOUND` (no such ID in that source), `MODULE_BUILD_FAILED` (build failed), `PARSE_FAILED` (malformed reference string). Developers can use `ItemManagerAPI.diagnose(ref, player)` to get the detailed reason. See [Diagnostic Codes](./diagnostic-codes.md), [Item Source References](../02-server-guide/item-source-references.md).
+Locate the cause by the returned item resolution code: `MATERIAL_NOT_FOUND` (wrong vanilla material name), `SOURCE_NOT_FOUND` (item source not hooked / plugin not installed), `ITEM_NOT_FOUND` (no such ID in that source), `MODULE_BUILD_FAILED` (build failed), `PARSE_FAILED` (malformed reference string). Developers can use `ItemManagerAPI.diagnose(ref, player)` to get the detailed reason. See [Diagnostic Codes](diagnostic-codes.md), [Item Source References](../02-server-guide/item-source-references.md).
 
 ### 11. How do I write ItemsAdder / Nexo item references?
 
 - ItemsAdder: `ia-namespace_id` or `itemsadder:namespace:id`
 - Nexo: `nexo-id` or `nexo:id`
 
-Both are reflection bridges and are automatically skipped when the corresponding plugin is not installed. This capability is available since **1.1.0**. See [Changelog](./changelog.md), [Item Source References](../02-server-guide/item-source-references.md).
+Both are reflection bridges and are automatically skipped when the corresponding plugin is not installed. This capability is available since **1.1.0**. See [Changelog](changelog.md), [Item Source References](../02-server-guide/item-source-references.md).
 
 ### 12. Why does an MMOItems reference need a "type"?
 
@@ -95,7 +95,7 @@ Write a **Groovy external item module**, place it in `plugins/QinhCoreLib/item-m
 
 ### 16. What happens if no economy / PAPI is installed?
 
-No error occurs. The corresponding bridge is skipped in a degraded manner (`NO_HOOK`). Economy calls return `NO_PROVIDER` / `ECONOMY_PROVIDER_MISSING`; placeholders degrade safely when PAPI is absent (returned as-is). Just install them when needed. See [Diagnostic Codes](./diagnostic-codes.md).
+No error occurs. The corresponding bridge is skipped in a degraded manner (`NO_HOOK`). Economy calls return `NO_PROVIDER` / `ECONOMY_PROVIDER_MISSING`; placeholders degrade safely when PAPI is absent (returned as-is). Just install them when needed. See [Diagnostic Codes](diagnostic-codes.md).
 
 ### 17. An external plugin (e.g., EE) reports "currency required" — what do I do?
 
@@ -177,8 +177,8 @@ Use the PDC read/write wrapped by `PdcService` (`PdcServiceManager.get(namespace
 
 ## Continue Reading
 
-- [Diagnostic Codes](./diagnostic-codes.md) — Code tables for each subsystem and handling suggestions
-- [Glossary](./glossary.md) — Term explanations
+- [Diagnostic Codes](diagnostic-codes.md) — Code tables for each subsystem and handling suggestions
+- [Glossary](glossary.md) — Term explanations
 - [Diagnostics & Troubleshooting](../02-server-guide/diagnostics.md) — Interpreting `/qcl status` and a troubleshooting decision tree
 - [Module System](../04-developer/module-system.md) — Modules and the degradation mechanism
-- [Documentation Home](../README.md) · [Table of Contents](../README.md)
+- [Documentation Home](../index.md) · [Table of Contents](../index.md)

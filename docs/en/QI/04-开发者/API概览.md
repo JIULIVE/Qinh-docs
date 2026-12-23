@@ -1,9 +1,9 @@
 # API Overview
 
-> Previous: [Other Editors](../03-编辑器GUI/其他编辑器.md)　·　Next: [API Reference](./API参考.md)
-> Related: [Events](./事件.md) · [Handler Development](./动作处理器开发.md) · [Ecosystem Integration](./集成.md)
+> Previous: [Other Editors](../03-editor-gui/other-editors.md)　·　Next: [API Reference](api-reference.md)
+> Related: [Events](events.md) · [Handler Development](handler-development.md) · [Ecosystem Integration](integration.md)
 
-This page is for plugin developers: how to depend on QI, where the entry point is, how the API is grouped, and which conventions to follow when calling it. Full signatures for every method are in the [API Reference](./API参考.md).
+This page is for plugin developers: how to depend on QI, where the entry point is, how the API is grouped, and which conventions to follow when calling it. Full signatures for every method are in the [API Reference](api-reference.md).
 
 ---
 
@@ -129,7 +129,7 @@ val (updated, result) = QinhItemsAPI.assembly().applyLayerPatch(stack, pack)
 if (result == LayerWriteResult.OK && updated != null) player.inventory.setItemInMainHand(updated)
 ```
 
-Write domains, semantic red lines and other rules are in [Layers & Assembly](./层与装配.md).
+Write domains, semantic red lines and other rules are in [Layers & Assembly](layers-assembly.md).
 
 ### Register an action handler
 
@@ -143,7 +143,7 @@ QinhItemsAPI.actions().registerHandler(object : QinhActionHandler {
 })
 ```
 
-Write `handler: myplugin:hello` in the item YAML to call it. See [Handler Development](./动作处理器开发.md).
+Write `handler: myplugin:hello` in the item YAML to call it. See [Handler Development](handler-development.md).
 
 ### Listen to item events
 
@@ -152,7 +152,7 @@ Write `handler: myplugin:hello` in the item YAML to call it. See [Handler Develo
 public void onUseCheck(QinhItemUseCheckEvent e) { /* custom use restriction */ }
 ```
 
-All events are listed in [Events](./事件.md).
+All events are listed in [Events](events.md).
 
 ---
 
@@ -189,7 +189,7 @@ player.inventory.setItem(slot, updated)   // put it back into the inventory, not
 2. **Write within a domain.** A layer patch `owner` must be in the layer domain (`forge` / `gem` / `strengthen` … or the `sys_` / `layer_` prefixes); a runtime override `owner` must be in the runtime domain (`qi_admin` / `qi_ui` / `admin` or the `buff_` / `temp_` / `ui_` prefixes).
 3. **No combat-semantic keys.** Keys like `attack_damage`, `crit`, `health` are filtered out of layer patches by the semantic red line. To add stats, use dedicated channels such as attribute contributions or Providers.
 
-Details: [Layers & Assembly](./层与装配.md).
+Details: [Layers & Assembly](layers-assembly.md).
 
 ---
 
@@ -197,14 +197,14 @@ Details: [Layers & Assembly](./层与装配.md).
 
 | You want to… | Use | Page |
 |---|---|---|
-| Build items by id, identify item ownership | `assembly().build` / `isQinhItem` / `getItemId` | [API Reference](./API参考.md) |
-| Reference a QI item with one string in config (shops, quests, drops) | CoreLib item source `qi:item_id` | [Ecosystem Integration](./集成.md) |
-| Store enhance level / forge quality / your own state on an item | Layer patch `applyLayerPatch` | [Layers & Assembly](./层与装配.md) |
-| Read third-party payloads on an item (`providers.xxx`) | `getProviders` / Provider bridges | [Providers & Bridges](./Provider与桥.md) |
-| Run your logic when an item triggers | Action handler | [Handler Development](./动作处理器开发.md) |
-| Hook into generation / rebuild / reforge / use | Events | [Events](./事件.md) |
-| Block breaking containers that hold bound items | `denyContainerBreak` | [Ecosystem Integration](./集成.md) |
-| Migrate from MMOItems, pack sections and affixes | Import / Export | [Import & Export](./导入导出.md) |
+| Build items by id, identify item ownership | `assembly().build` / `isQinhItem` / `getItemId` | [API Reference](api-reference.md) |
+| Reference a QI item with one string in config (shops, quests, drops) | CoreLib item source `qi:item_id` | [Ecosystem Integration](integration.md) |
+| Store enhance level / forge quality / your own state on an item | Layer patch `applyLayerPatch` | [Layers & Assembly](layers-assembly.md) |
+| Read third-party payloads on an item (`providers.xxx`) | `getProviders` / Provider bridges | [Providers & Bridges](providers-bridges.md) |
+| Run your logic when an item triggers | Action handler | [Handler Development](handler-development.md) |
+| Hook into generation / rebuild / reforge / use | Events | [Events](events.md) |
+| Block breaking containers that hold bound items | `denyContainerBreak` | [Ecosystem Integration](integration.md) |
+| Migrate from MMOItems, pack sections and affixes | Import / Export | [Import & Export](import-export.md) |
 
 ---
 
@@ -249,7 +249,7 @@ object QiReflect {
 
 ## Next steps
 
-- [API Reference](./API参考.md) — every method signature and description
-- [Events](./事件.md) — what you can listen to / intercept
-- [Layers & Assembly](./层与装配.md) — the right way to write data into QI
-- [Ecosystem Integration](./集成.md) — how QF / QSt / QG / QS / QR each integrate with QI
+- [API Reference](api-reference.md) — every method signature and description
+- [Events](events.md) — what you can listen to / intercept
+- [Layers & Assembly](layers-assembly.md) — the right way to write data into QI
+- [Ecosystem Integration](integration.md) — how QF / QSt / QG / QS / QR each integrate with QI

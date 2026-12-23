@@ -4,9 +4,9 @@
 
 ## 本节内容
 
-- 🧭 [两条路线概览](./概览.md)
-- 🏗️ [强化台与强化砧](./强化台与强化砧.md)
-- 🔨 [锻造锤敲击](./锻造锤敲击.md)
-- 🌟 [装备进化](./装备进化.md)
-- 🔮 [进化祭坛](./进化祭坛.md)
-- 🧙 [铁匠 NPC 与界面路线](./铁匠NPC与界面路线.md)
+- 🧭 [两条路线概览](two-routes-overview.md)
+- 🏗️ [强化台与强化砧](strengthen-station-anvil.md)
+- 🔨 [锻造锤敲击](hammer-strikes.md)
+- 🌟 [装备进化](equipment-evolution.md)
+- 🔮 [进化祭坛](evolution-altar.md)
+- 🧙 [铁匠 NPC 与界面路线](blacksmith-npc-gui-route.md)

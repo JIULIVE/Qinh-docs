@@ -1,6 +1,6 @@
 # QinhRuinsAPI
 
-> In: [Developer](./api.md)　·　Same group: [Events](./events.md) · [Affix Scripts](./affix-scripting.md) · [Provider & Bridges](./providers-bridges.md) · [Placeholders](./placeholders.md) · [Data Storage](./data-storage.md)
+> In: [Developer](api.md)　·　Same group: [Events](events.md) · [Affix Scripts](affix-scripting.md) · [Provider & Bridges](providers-bridges.md) · [Placeholders](placeholders.md) · [Data Storage](data-storage.md)
 > Back: [Core Concepts](../01-getting-started/core-concepts.md)
 
 This page is for plugin developers: how to depend on QR, where the entry point is, and which methods it exposes. QR's public facade is the singleton `QinhRuinsAPI`, centered on querying and generating "anchors" (a ruin instance that really exists in a world). For terminology see [Core Concepts](../01-getting-started/core-concepts.md).
@@ -166,14 +166,14 @@ boolean removed = QinhRuinsAPI.INSTANCE.remove(anchorId);
 | Tell if a player is inside a ruin / get the containing ruin | `ruinAt` |
 | A compass / guide to the nearest ruin | `nearest` |
 | List all ruins for a back-office panel | `list` / `count` |
-| Listen for ruin spawn / clear / loot | [Events](./events.md) |
-| Run custom logic when a realm activates | [Affix Scripts](./affix-scripting.md) |
-| Reference keystone items (drops / shop / quests) | [Provider & Bridges · Keystone item source](./providers-bridges.md) |
-| HUD / scoreboard display of ruin state | [PlaceholderAPI Placeholders](./placeholders.md) |
+| Listen for ruin spawn / clear / loot | [Events](events.md) |
+| Run custom logic when a realm activates | [Affix Scripts](affix-scripting.md) |
+| Reference keystone items (drops / shop / quests) | [Provider & Bridges · Keystone item source](providers-bridges.md) |
+| HUD / scoreboard display of ruin state | [PlaceholderAPI Placeholders](placeholders.md) |
 
 ---
 
 ## Next
 
-- [Events](./events.md) — spawn / clear / loot / intercept spawn
-- [Provider & Bridges](./providers-bridges.md) — growth / party / keystone item source / Citizens
+- [Events](events.md) — spawn / clear / loot / intercept spawn
+- [Provider & Bridges](providers-bridges.md) — growth / party / keystone item source / Citizens

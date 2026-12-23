@@ -1,6 +1,6 @@
 # 对接 MythicMobs
 
-> 上一页：[对接 QinhItems](./对接QinhItems.md)　·　下一页：[对接 QinhCoreLib](./对接QinhCoreLib.md)
+> 上一页：[对接 QinhItems](qinhitems-integration.md)　·　下一页：[对接 QinhCoreLib](qinhcorelib-integration.md)
 
 MythicMobs（MM）负责技能的**真实表现**：粒子、音效、伤害、位移、投射物。QS 在门控全部通过后，以玩家为施法者调用 MM 技能，并把参数、目标一起传过去。
 
@@ -41,12 +41,12 @@ fire_wave:
 ### 施法者与目标
 
 - 施法者 = 玩家；
-- 配了 `target:` 自动索敌时，选到的目标作为触发者 / 目标传入（MM 里用 `@Target`），多目标时作为目标集合；详见 [目标与索敌](../02-服主指南/目标与索敌.md)；
+- 配了 `target:` 自动索敌时，选到的目标作为触发者 / 目标传入（MM 里用 `@Target`），多目标时作为目标集合；详见 [目标与索敌](../02-server-guide/targeting.md)；
 - 没配时，目标由 MM 技能自己的目标器决定（`@Self`、`@EntitiesInRadius` 等）。
 
 ### 变量
 
-在 MM 里用 `<skill.var.名字>` 读取。包括技能参数（`variables` + 等级参数 + 物品带来的 `params`）、施法者的 QinhCoreLib 属性值、`toggle_state`、`target_type` 等。完整清单见 [消耗 / 条件 / 变量](../02-服主指南/消耗条件与变量.md)。
+在 MM 里用 `<skill.var.名字>` 读取。包括技能参数（`variables` + 等级参数 + 物品带来的 `params`）、施法者的 QinhCoreLib 属性值、`toggle_state`、`target_type` 等。完整清单见 [消耗 / 条件 / 变量](../02-server-guide/cost-conditions-variables.md)。
 
 ```yaml
 fire_wave:
@@ -69,7 +69,7 @@ execution:
   damage_type: magic     # physical / magic / skill / true / projectile，也认中文
 ```
 
-不同类型吃不同的增伤、暴击、减免属性，见 [对接 QinhCoreLib](./对接QinhCoreLib.md)。
+不同类型吃不同的增伤、暴击、减免属性，见 [对接 QinhCoreLib](qinhcorelib-integration.md)。
 
 ---
 
@@ -148,4 +148,4 @@ mythic:
 
 ## 六、内置示例
 
-`plugins/QinhSkills/integrations/mythic/QinhSkillsEcosystem.yml` 是内置技能对应的 MM 技能示例（`fire_wave`、`blade_slash`、`dash`、`shield` 等）。把它复制到 `plugins/MythicMobs/skills/` 再 `/mm reload` 即可让内置技能有真实表现。详见 [内置技能与示例](../05-参考/内置技能与示例.md)。
+`plugins/QinhSkills/integrations/mythic/QinhSkillsEcosystem.yml` 是内置技能对应的 MM 技能示例（`fire_wave`、`blade_slash`、`dash`、`shield` 等）。把它复制到 `plugins/MythicMobs/skills/` 再 `/mm reload` 即可让内置技能有真实表现。详见 [内置技能与示例](../05-reference/bundled-skills-examples.md)。

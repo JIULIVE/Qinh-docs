@@ -1,9 +1,9 @@
 # API Reference
 
-> Previous: [API Overview](./API概览.md)　·　Next: [Events](./事件.md)
-> Related: [Layers & Assembly](./层与装配.md) · [Providers & Bridges](./Provider与桥.md) · [Handler Development](./动作处理器开发.md)
+> Previous: [API Overview](api-overview.md)　·　Next: [Events](events.md)
+> Related: [Layers & Assembly](layers-assembly.md) · [Providers & Bridges](providers-bridges.md) · [Handler Development](handler-development.md)
 
-Every public method of `com.qinhuai.items.api.QinhItemsAPI` (a Kotlin `object`), grouped by purpose. Signatures are in Kotlin; from Java go through `.INSTANCE`. Dependency setup and calling conventions are in the [API Overview](./API概览.md).
+Every public method of `com.qinhuai.items.api.QinhItemsAPI` (a Kotlin `object`), grouped by purpose. Signatures are in Kotlin; from Java go through `.INSTANCE`. Dependency setup and calling conventions are in the [API Overview](api-overview.md).
 
 > General convention: for "not a QI item", read methods return `null` / empty collections / `false`, and write methods return `null` (or a failure code). Write methods **modify the ItemStack you pass in and return a newly rebuilt ItemStack** — put the return value back into the inventory.
 
@@ -17,7 +17,7 @@ Every public method of `com.qinhuai.items.api.QinhItemsAPI` (a Kotlin `object`),
 | `isQinhItem(item: ItemStack): Boolean` | Whether the item carries QI's id tag. |
 | `getItemId(item: ItemStack): String?` | The QI item id; `null` for non-QI items. |
 | `getDefinition(item: ItemStack): QinhItemDefinition?` | The currently loaded definition (template) for the item's id; `null` if the definition was deleted. |
-| `getProviders(item: ItemStack): Map<String, QinhProviderRef>` | The definition's `providers` payloads (third-party system data). See [Providers & Bridges](./Provider与桥.md). |
+| `getProviders(item: ItemStack): Map<String, QinhProviderRef>` | The definition's `providers` payloads (third-party system data). See [Providers & Bridges](providers-bridges.md). |
 
 ---
 
@@ -46,7 +46,7 @@ Restriction types QI understands natively:
 | `attribute:attr_id:N` | At least N points invested in that attribute (needs QinhClass) |
 | Anything else (e.g. `faction:xxx`) | Not evaluated by QI; left to `QinhItemUseCheckEvent` listeners |
 
-Server-owner syntax: [Restrictions & Protections](../02-服主指南/使用限制.md).
+Server-owner syntax: [Restrictions & Protections](../02-server-guide/usage-limits-vanilla-protection.md).
 
 ---
 
@@ -61,7 +61,7 @@ Server-owner syntax: [Restrictions & Protections](../02-服主指南/使用限�
 | `soulboundOwnerIn(contents: Collection<ItemStack?>): UUID?` | Finds the first bound item in a collection and returns its owner; with `soulbound.scan-containers` enabled it also recurses into container items such as shulker boxes. |
 | `denyContainerBreak(player: Player, contents: Collection<ItemStack?>): Boolean` | One-stop "bound items inside → don't break" check: returns `false` if soulbinding is globally disabled or the player has the bypass permission; if a bound item is found, sends the player the `soulbound.messages.container` message and returns `true`. QinhRuins' loot containers use this. |
 
-> Server-owner soulbinding config (`soulbound` section of `config/protection.yml`): [Soulbinding & Lost-and-Found](../02-服主指南/灵魂绑定.md).
+> Server-owner soulbinding config (`soulbound` section of `config/protection.yml`): [Soulbinding & Lost-and-Found](../02-server-guide/soulbinding.md).
 
 ---
 
@@ -78,13 +78,13 @@ Server-owner syntax: [Restrictions & Protections](../02-服主指南/使用限�
 | `setBroken(item: ItemStack, broken: Boolean): ItemStack?` | Sets the broken flag and rebuilds. |
 | `clearBroken(item: ItemStack): ItemStack?` | Clears the broken flag on the item and (for assembled products) on installed parts, then rebuilds; returns the item unchanged if nothing changed. |
 
-Server-owner side: [Identification & Modes](../02-服主指南/鉴定与模式.md).
+Server-owner side: [Identification & Modes](../02-server-guide/unidentified-item-modes.md).
 
 ---
 
 ## 5. Durability & repair
 
-"Durability" in this group means the item's **vanilla durability bar** (the `max_damage` / `damage` components); `repair` also refills soft durability. Soft durability, repair materials and other server-owner concepts: [Durability & Repair](../02-服主指南/耐久与修复.md).
+"Durability" in this group means the item's **vanilla durability bar** (the `max_damage` / `damage` components); `repair` also refills soft durability. Soft durability, repair materials and other server-owner concepts: [Durability & Repair](../02-server-guide/durability-repair.md).
 
 | Signature | Description |
 |---|---|
@@ -165,7 +165,7 @@ Payload forms `skillIdsOf` recognizes: a `"skill"` or `"id"` field in JSON (`{"s
 | `touchedByForeignPlugin(item: ItemStack): Boolean` | The list above is non-empty. |
 | `readLayerPack(item, layerId: String): QinhLayerPatchPack?` | Reads one layer patch. |
 | `layerStack(item): List<QinhLayerPatchPack>` | Reads all active layer patches (ascending priority). |
-| `applyLayerPatch(item, pack: QinhLayerPatchPack): Pair<ItemStack?, LayerWriteResult>` | Writes / replaces a layer patch and rebuilds. See [Layers & Assembly](./层与装配.md). |
+| `applyLayerPatch(item, pack: QinhLayerPatchPack): Pair<ItemStack?, LayerWriteResult>` | Writes / replaces a layer patch and rebuilds. See [Layers & Assembly](layers-assembly.md). |
 | `removeLayer(item, layerId: String): ItemStack` | Removes a layer patch and rebuilds. |
 | `readLayer(item, namespace)` / `writeLayer(item, snapshot)` | Deprecated; use `readLayerPack` / `applyLayerPatch`. |
 
@@ -199,7 +199,7 @@ enum class LayerWriteResult { OK, NOT_QINH_ITEM, DOMAIN_VIOLATION, PROVIDER_PATC
 enum class InstanceWriteResult { OK, NOT_QINH_ITEM, LOCKED_BY_OTHER, DOMAIN_VIOLATION }
 ```
 
-Server-owner variable docs: [Variables](../02-服主指南/变量.md).
+Server-owner variable docs: [Variables](../02-server-guide/variables.md).
 
 ---
 
@@ -239,7 +239,7 @@ data class QinhLayerState(val id: String, val owner: String, val priority: Int, 
 | `registerBridgeHook(id: String, hook: QinhBridgeHook)` | Registers a compile hook, called after every item compile. |
 | `parseProviders(snapshot: ProviderSnapshot): Map<String, BridgeParseResult>` | Calls `parse` of the matching bridge for every provider in the snapshot that has one. |
 
-Details: [Providers & Bridges](./Provider与桥.md).
+Details: [Providers & Bridges](providers-bridges.md).
 
 ---
 
@@ -269,7 +269,7 @@ data class DispatchReport(
 )
 ```
 
-Handler writing and payload schemas: [Handler Development](./动作处理器开发.md).
+Handler writing and payload schemas: [Handler Development](handler-development.md).
 
 ---
 
@@ -296,7 +296,7 @@ interface AttributeBackend {                 // com.qinhuai.corelib.attribute
 }
 ```
 
-Attribute source names QI uses: equipment slots `qi:equip:<slot>` (e.g. `qi:equip:mainhand`), sets `qi:set:<set id>`. The backend is chosen centrally via `attribute.backend` in QinhCoreLib — see [Attribute System](../../QCL/02-服主指南/属性系统.md).
+Attribute source names QI uses: equipment slots `qi:equip:<slot>` (e.g. `qi:equip:mainhand`), sets `qi:set:<set id>`. The backend is chosen centrally via `attribute.backend` in QinhCoreLib — see [Attribute System](../../QCL/02-server-guide/attribute-system.md).
 
 ---
 
@@ -328,7 +328,7 @@ typealias QinhItemCompiledEvent   = com.qinhuai.items.bridge.QinhItemCompiledEve
 
 > Kotlin `typealias` is invisible to Java. From Java, import the real class names on the right.
 
-The `api` package also contains the interface `QinhItemLayerContributor` (custom layer contributors, see [Layers & Assembly](./层与装配.md)) and the data class `QinhLayerState`.
+The `api` package also contains the interface `QinhItemLayerContributor` (custom layer contributors, see [Layers & Assembly](layers-assembly.md)) and the data class `QinhLayerState`.
 
 ---
 
@@ -402,6 +402,6 @@ These objects aren't on the facades but are useful externally:
 
 ## Next steps
 
-- [Events](./事件.md) — every event for generation / rebuild / reforge / use / durability
-- [Layers & Assembly](./层与装配.md) — layer patches, write domains, variable precedence
-- [Providers & Bridges](./Provider与桥.md) — provider payloads and bridges
+- [Events](events.md) — every event for generation / rebuild / reforge / use / durability
+- [Layers & Assembly](layers-assembly.md) — layer patches, write domains, variable precedence
+- [Providers & Bridges](providers-bridges.md) — provider payloads and bridges

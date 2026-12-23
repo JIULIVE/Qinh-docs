@@ -1,9 +1,9 @@
 # API 完整参考
 
-> 上一页：[API 概览与接入](./API概览.md)　·　下一页：[事件大全](./事件.md)
-> 相关：[层与装配](./层与装配.md) · [Provider 与桥](./Provider与桥.md) · [动作处理器开发](./动作处理器开发.md)
+> 上一页：[API 概览与接入](api-overview.md)　·　下一页：[事件大全](events.md)
+> 相关：[层与装配](layers-assembly.md) · [Provider 与桥](providers-bridges.md) · [动作处理器开发](handler-development.md)
 
-`com.qinhuai.items.api.QinhItemsAPI`（Kotlin `object`）全部公开方法，按功能分组。签名为 Kotlin 写法，Java 调用请带 `.INSTANCE`。依赖方式与调用约定见 [API 概览](./API概览.md)。
+`com.qinhuai.items.api.QinhItemsAPI`（Kotlin `object`）全部公开方法，按功能分组。签名为 Kotlin 写法，Java 调用请带 `.INSTANCE`。依赖方式与调用约定见 [API 概览](api-overview.md)。
 
 > 通用约定：「不是 QI 物品」时，读方法返回 `null` / 空集合 / `false`；写方法返回 `null`（或带失败码）。写方法会**改动传入的 ItemStack 并返回重建后的新 ItemStack**，请把返回值写回背包。
 
@@ -17,7 +17,7 @@
 | `isQinhItem(item: ItemStack): Boolean` | 物品是否带 QI 的 id 标记。 |
 | `getItemId(item: ItemStack): String?` | 取 QI 物品 id；非 QI 物品返回 `null`。 |
 | `getDefinition(item: ItemStack): QinhItemDefinition?` | 按物品 id 取当前已加载的定义（模板）；定义被删除时返回 `null`。 |
-| `getProviders(item: ItemStack): Map<String, QinhProviderRef>` | 取定义上的 `providers` 载荷（第三方系统数据），见 [Provider 与桥](./Provider与桥.md)。 |
+| `getProviders(item: ItemStack): Map<String, QinhProviderRef>` | 取定义上的 `providers` 载荷（第三方系统数据），见 [Provider 与桥](providers-bridges.md)。 |
 
 ---
 
@@ -46,7 +46,7 @@ QI 原生认识的限制类型：
 | `attribute:属性id:N` | 该属性已投入点数 ≥ N（需 QinhClass） |
 | 其他（如 `faction:xxx`） | QI 不判，交给 `QinhItemUseCheckEvent` 的监听者 |
 
-服主侧写法见 [使用限制与原版保护](../02-服主指南/使用限制.md)。
+服主侧写法见 [使用限制与原版保护](../02-server-guide/usage-limits-vanilla-protection.md)。
 
 ---
 
@@ -61,7 +61,7 @@ QI 原生认识的限制类型：
 | `soulboundOwnerIn(contents: Collection<ItemStack?>): UUID?` | 在一组物品里找第一件绑定物，返回其主人；`soulbound.scan-containers` 开启时会递归扫描潜影盒等容器物品的内部。 |
 | `denyContainerBreak(player: Player, contents: Collection<ItemStack?>): Boolean` | 「这组内容里有绑定物 → 不许破坏」的一站式判断：灵魂绑定总开关关闭或玩家有绕过权限时返回 `false`；找到绑定物时给玩家发 `soulbound.messages.container` 提示并返回 `true`。QinhRuins 的战利品容器就用它。 |
 
-> 绑定的服主配置（`config/protection.yml` 的 `soulbound` 段）见 [灵魂绑定与失物找回](../02-服主指南/灵魂绑定.md)。
+> 绑定的服主配置（`config/protection.yml` 的 `soulbound` 段）见 [灵魂绑定与失物找回](../02-server-guide/soulbinding.md)。
 
 ---
 
@@ -78,13 +78,13 @@ QI 原生认识的限制类型：
 | `setBroken(item: ItemStack, broken: Boolean): ItemStack?` | 设置损坏标记并重建。 |
 | `clearBroken(item: ItemStack): ItemStack?` | 清除本体及（组装成品）已装部件的损坏标记并重建；没有任何变化时原样返回。 |
 
-服主侧说明见 [未鉴定与物品模式](../02-服主指南/鉴定与模式.md)。
+服主侧说明见 [未鉴定与物品模式](../02-server-guide/unidentified-item-modes.md)。
 
 ---
 
 ## 5. 耐久与修复
 
-这一组的「耐久」指物品的**原版耐久条**（`max_damage` / `damage` 组件）；`repair` 还会顺带补满软耐久。软耐久、修复材料等服主侧概念见 [耐久与修复](../02-服主指南/耐久与修复.md)。
+这一组的「耐久」指物品的**原版耐久条**（`max_damage` / `damage` 组件）；`repair` 还会顺带补满软耐久。软耐久、修复材料等服主侧概念见 [耐久与修复](../02-server-guide/durability-repair.md)。
 
 | 签名 | 说明 |
 |---|---|
@@ -165,7 +165,7 @@ interface ItemStat {                       // com.qinhuai.items.stat
 | `touchedByForeignPlugin(item: ItemStack): Boolean` | 上面的列表非空。 |
 | `readLayerPack(item, layerId: String): QinhLayerPatchPack?` | 读一个层补丁。 |
 | `layerStack(item): List<QinhLayerPatchPack>` | 读全部已生效层补丁（按 priority 升序）。 |
-| `applyLayerPatch(item, pack: QinhLayerPatchPack): Pair<ItemStack?, LayerWriteResult>` | 写入 / 覆盖一个层补丁并重建。见 [层与装配](./层与装配.md)。 |
+| `applyLayerPatch(item, pack: QinhLayerPatchPack): Pair<ItemStack?, LayerWriteResult>` | 写入 / 覆盖一个层补丁并重建。见 [层与装配](layers-assembly.md)。 |
 | `removeLayer(item, layerId: String): ItemStack` | 删除一个层补丁并重建。 |
 | `readLayer(item, namespace)` / `writeLayer(item, snapshot)` | 已弃用，改用 `readLayerPack` / `applyLayerPatch`。 |
 
@@ -199,7 +199,7 @@ enum class LayerWriteResult { OK, NOT_QINH_ITEM, DOMAIN_VIOLATION, PROVIDER_PATC
 enum class InstanceWriteResult { OK, NOT_QINH_ITEM, LOCKED_BY_OTHER, DOMAIN_VIOLATION }
 ```
 
-服主向的变量说明见 [变量引擎](../02-服主指南/变量.md)。
+服主向的变量说明见 [变量引擎](../02-server-guide/variables.md)。
 
 ---
 
@@ -239,7 +239,7 @@ data class QinhLayerState(val id: String, val owner: String, val priority: Int, 
 | `registerBridgeHook(id: String, hook: QinhBridgeHook)` | 注册编译钩子，每次物品编译完成后回调。 |
 | `parseProviders(snapshot: ProviderSnapshot): Map<String, BridgeParseResult>` | 对快照里每个有对应桥的 provider 调桥的 `parse`。 |
 
-详见 [Provider 与桥](./Provider与桥.md)。
+详见 [Provider 与桥](providers-bridges.md)。
 
 ---
 
@@ -269,7 +269,7 @@ data class DispatchReport(
 )
 ```
 
-处理器的写法、载荷 schema 见 [动作处理器开发](./动作处理器开发.md)。
+处理器的写法、载荷 schema 见 [动作处理器开发](handler-development.md)。
 
 ---
 
@@ -296,7 +296,7 @@ interface AttributeBackend {                 // com.qinhuai.corelib.attribute
 }
 ```
 
-QI 用的属性来源名：装备槽 `qi:equip:<槽位>`（如 `qi:equip:mainhand`）、套装 `qi:set:<套装id>`。后端选择在 QinhCoreLib 的 `attribute.backend` 统一配置，见 [属性系统](../../QCL/02-服主指南/属性系统.md)。
+QI 用的属性来源名：装备槽 `qi:equip:<槽位>`（如 `qi:equip:mainhand`）、套装 `qi:set:<套装id>`。后端选择在 QinhCoreLib 的 `attribute.backend` 统一配置，见 [属性系统](../../QCL/02-server-guide/attribute-system.md)。
 
 ---
 
@@ -328,7 +328,7 @@ typealias QinhItemCompiledEvent   = com.qinhuai.items.bridge.QinhItemCompiledEve
 
 > Kotlin 的 `typealias` 对 Java 不可见。Java 侧请 import 右边的真实类名。
 
-`api` 包里另有接口 `QinhItemLayerContributor`（自定义层贡献者，见 [层与装配](./层与装配.md)）和数据类 `QinhLayerState`。
+`api` 包里另有接口 `QinhItemLayerContributor`（自定义层贡献者，见 [层与装配](layers-assembly.md)）和数据类 `QinhLayerState`。
 
 ---
 
@@ -402,6 +402,6 @@ data class QinhActionContext(
 
 ## 下一步
 
-- [事件大全](./事件.md) — 生成 / 重建 / 重铸 / 使用 / 耐久等全部事件
-- [层与装配](./层与装配.md) — 层补丁、写域、变量优先级
-- [Provider 与桥](./Provider与桥.md) — providers 载荷与桥接
+- [事件大全](events.md) — 生成 / 重建 / 重铸 / 使用 / 耐久等全部事件
+- [层与装配](layers-assembly.md) — 层补丁、写域、变量优先级
+- [Provider 与桥](providers-bridges.md) — providers 载荷与桥接

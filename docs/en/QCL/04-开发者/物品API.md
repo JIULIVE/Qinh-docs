@@ -1,5 +1,5 @@
-> Previous: [API概览.md](./api-overview.md)　·　Next: [脚本API.md](./script-api.md)
-> Related: [API概览.md](./api-overview.md) · [脚本API.md](./script-api.md) · [../02-服主指南/物品源引用.md](../02-server-guide/item-source-references.md) · [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md)
+> Previous: [API概览.md](api-overview.md)　·　Next: [脚本API.md](script-api.md)
+> Related: [API概览.md](api-overview.md) · [脚本API.md](script-api.md) · [../02-服主指南/物品源引用.md](../02-server-guide/item-source-references.md) · [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md)
 
 # 🗡️ Item API
 
@@ -309,7 +309,7 @@ SemanticSpecRegistry.all().forEach { println(it.qualifiedId) }
 
 ## 📚 Further reading
 
-- [脚本API.md](./script-api.md) —— scripts can also use `qcl.itemParse` / `qcl.itemGive` to fetch items.
-- [经济API.md](./economy-api.md) —— pair with item fetching to charge fees and grant rewards.
+- [脚本API.md](script-api.md) —— scripts can also use `qcl.itemParse` / `qcl.itemGive` to fetch items.
+- [经济API.md](economy-api.md) —— pair with item fetching to charge fees and grant rewards.
 - [../02-服主指南/物品源引用.md](../02-server-guide/item-source-references.md) —— full reference string syntax.
 - [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md) —— which external item sources are hooked in by default.

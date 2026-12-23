@@ -4,8 +4,8 @@
 
 ## 本节内容
 
-- [API](./API.md)
-- [事件](./事件.md)
-- [占位符](./占位符.md)
-- [数据存储](./数据存储.md)
-- [协议与调试](./协议与调试.md)
+- [API](api.md)
+- [事件](events.md)
+- [占位符](placeholders.md)
+- [数据存储](data-storage.md)
+- [协议与调试](protocol-debugging.md)

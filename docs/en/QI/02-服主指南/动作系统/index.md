@@ -10,9 +10,9 @@ Suggested reading order: start with **Overview** to grasp the overall structure,
 
 ## In this section
 
-- 🧭 [Overview](./overview) — What an action looks like: the overall structure and YAML layout of `actions.triggers`.
-- 🎯 [Triggers](./triggers) — Reference for every built-in trigger atom: clicks, sneaking, combo sequences, and more.
-- 🕹️ [Triggers Hands-on](./triggers-hands-on) — One copy-and-run minimal YAML example per trigger category.
-- 🧰 [Handlers](./handlers) — Reference table of every built-in handler and its payload format.
-- 🔧 [Handlers In-Depth](./handlers-in-depth) — Each handler expanded: payload field meanings, writing variants, and pitfalls.
-- ⏱️ [Cooldown, Cost & Conditions](./cooldown-cost-conditions) — The three gates plus combos: whether an action fires and what it costs.
+- 🧭 [Overview](overview) — What an action looks like: the overall structure and YAML layout of `actions.triggers`.
+- 🎯 [Triggers](triggers) — Reference for every built-in trigger atom: clicks, sneaking, combo sequences, and more.
+- 🕹️ [Triggers Hands-on](triggers-hands-on) — One copy-and-run minimal YAML example per trigger category.
+- 🧰 [Handlers](handlers) — Reference table of every built-in handler and its payload format.
+- 🔧 [Handlers In-Depth](handlers-in-depth) — Each handler expanded: payload field meanings, writing variants, and pitfalls.
+- ⏱️ [Cooldown, Cost & Conditions](cooldown-cost-conditions) — The three gates plus combos: whether an action fires and what it costs.

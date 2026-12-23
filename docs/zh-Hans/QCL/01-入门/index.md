@@ -10,7 +10,7 @@
 
 ## 本节内容
 
-- 🧭 [概览：QCL 是什么](./overview) — 一句话定位 QCL，看清它在生态最底层、被所有玩法插件硬依赖的位置。
-- 📥 [安装与环境](./installation) — 服务端 / Java / MC 版本要求，以及为什么必须用 Paper / Purpur 的 `libraries` 机制。
-- 🚀 [快速上手](./quick-start) — 用 5 步把 QCL 跑通：体检、诊断、打开示例 GUI、改配置重载、引用物品源。
-- 🧩 [核心概念与架构](./core-concepts) — 吃透模块、桥与软依赖、物品源、诊断健康码、API 边界这 5 个核心抽象。
+- 🧭 [概览：QCL 是什么](overview) — 一句话定位 QCL，看清它在生态最底层、被所有玩法插件硬依赖的位置。
+- 📥 [安装与环境](installation) — 服务端 / Java / MC 版本要求，以及为什么必须用 Paper / Purpur 的 `libraries` 机制。
+- 🚀 [快速上手](quick-start) — 用 5 步把 QCL 跑通：体检、诊断、打开示例 GUI、改配置重载、引用物品源。
+- 🧩 [核心概念与架构](core-concepts) — 吃透模块、桥与软依赖、物品源、诊断健康码、API 边界这 5 个核心抽象。

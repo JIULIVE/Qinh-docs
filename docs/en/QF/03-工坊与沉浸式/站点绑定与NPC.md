@@ -1,6 +1,6 @@
 # Station Binding & NPCs
 
-> Previous: [Workshop Hub](./工坊总菜单.md)　·　Next: [Multiblock Furnaces](./多方块锻炉.md)
+> Previous: [Workshop Hub](workshop-hub.md)　·　Next: [Multiblock Furnaces](multiblock-furnaces.md)
 
 The GUI route has three kinds of entry points: **commands**, **block binding** and **NPCs**. NPCs are **not made by QF** — QF only provides a command that can open a GUI for anyone, and the NPCs themselves are left to dedicated plugins such as Citizens and Typewriter.
 

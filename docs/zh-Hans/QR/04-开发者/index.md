@@ -4,9 +4,9 @@
 
 ## 本节内容
 
-- 📘 [QinhRuinsAPI](./api)
-- 📡 [事件大全](./events)
-- 📜 [词缀脚本](./affix-scripting)
-- 🌉 [Provider 与桥接](./providers-bridges)
-- 🔣 [PlaceholderAPI 占位符](./placeholders)
-- 🗄️ [数据存储](./data-storage)
+- 📘 [QinhRuinsAPI](api)
+- 📡 [事件大全](events)
+- 📜 [词缀脚本](affix-scripting)
+- 🌉 [Provider 与桥接](providers-bridges)
+- 🔣 [PlaceholderAPI 占位符](placeholders)
+- 🗄️ [数据存储](data-storage)

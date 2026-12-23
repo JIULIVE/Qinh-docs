@@ -10,16 +10,16 @@
 
 ## 本节内容
 
-- 📘 [API 概览与接入](./api-overview) — 如何编译期依赖 QI、入口在哪、API 如何分层。
-- 📒 [API 完整参考](./api-reference) — `QinhItemsAPI` 全部方法签名：判定、取定义、绑定、使用校验等。
-- 🍳 [API 配方集](./api-recipes) — 市场上架、掉落发放等常见需求的可直接套用完整代码。
-- 📡 [事件大全](./events) — QI 抛出的 Bukkit 事件逐个列触发时机、字段与可否取消。
-- 🔧 [动作处理器开发](./handler-development) — 用 `QinhActionHandler` 把 if/switch 逻辑写进代码，YAML 只传 payload。
-- 🌉 [Provider 与桥](./providers-bridges) — Provider 不透明载荷模型与解读它的 bridge，承载第三方数据不耦合。
-- 🧱 [层与装配管线](./layers-assembly) — 层补丁机制与「模板＋实例＋层」合成 ItemStack 的装配流程。
-- 👂 [事件监听实例](./event-examples) — 每个事件配一段完整可用的 Java listener 与典型用例。
-- 🔗 [生态集成](./integration) — `QinhIntegrationRegistry` 架构与三大内置集成（QinhSkills / Legendinlay / MagicGem）。
-- 🛠️ [集成实操手册](./integration-howto) — 逐插件从安装到联调的完整步骤（AttributePlus 等）。
-- 🔀 [跨模块对接](./cross-module-integration) — QCL / QI / QS / AP 之间的数据流与职责分工。
-- 🔁 [导入/导出](./import-export) — 从 MMOItems / NeigeItems 导入，及 `.qipack` 打包导出/导入。
-- 📤 [导入/导出实操](./import-export-howto) — 迁移完整步骤、字段映射对照与 dry-run 解读。
+- 📘 [API 概览与接入](api-overview) — 如何编译期依赖 QI、入口在哪、API 如何分层。
+- 📒 [API 完整参考](api-reference) — `QinhItemsAPI` 全部方法签名：判定、取定义、绑定、使用校验等。
+- 🍳 [API 配方集](api-recipes) — 市场上架、掉落发放等常见需求的可直接套用完整代码。
+- 📡 [事件大全](events) — QI 抛出的 Bukkit 事件逐个列触发时机、字段与可否取消。
+- 🔧 [动作处理器开发](handler-development) — 用 `QinhActionHandler` 把 if/switch 逻辑写进代码，YAML 只传 payload。
+- 🌉 [Provider 与桥](providers-bridges) — Provider 不透明载荷模型与解读它的 bridge，承载第三方数据不耦合。
+- 🧱 [层与装配管线](layers-assembly) — 层补丁机制与「模板＋实例＋层」合成 ItemStack 的装配流程。
+- 👂 [事件监听实例](event-examples) — 每个事件配一段完整可用的 Java listener 与典型用例。
+- 🔗 [生态集成](integration) — `QinhIntegrationRegistry` 架构与三大内置集成（QinhSkills / Legendinlay / MagicGem）。
+- 🛠️ [集成实操手册](integration-howto) — 逐插件从安装到联调的完整步骤（AttributePlus 等）。
+- 🔀 [跨模块对接](cross-module-integration) — QCL / QI / QS / AP 之间的数据流与职责分工。
+- 🔁 [导入/导出](import-export) — 从 MMOItems / NeigeItems 导入，及 `.qipack` 打包导出/导入。
+- 📤 [导入/导出实操](import-export-howto) — 迁移完整步骤、字段映射对照与 dry-run 解读。

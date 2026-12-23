@@ -1,6 +1,6 @@
 # API 配方集（场景化代码）
 
-> 所属：[开发者](./api-overview.md)　·　相关：[API 参考](./api-reference.md) · [事件](./events.md) · [集成实操](./integration-howto.md)
+> 所属：[开发者](api-overview.md)　·　相关：[API 参考](api-reference.md) · [事件](events.md) · [集成实操](integration-howto.md)
 
 把常见第三方需求做成**可直接套用的完整代码配方**。入口 `com.qinhuai.items.api.QinhItemsAPI`，Java 带 `.INSTANCE`。
 
@@ -117,7 +117,7 @@ when (result) {
 ```
 
 ::: warning 注意
-⚠️ 层补丁的变量键**不能用属性语义名**（`attack_damage` 等会被语义红线拒绝）。要加属性走 [Provider](./providers-bridges.md)。属性应由你的强化系统通过 AP 源或物品模板表达。写域规则见 [层与装配](./layers-assembly.md#3-写域策略writedomainpolicy)。
+⚠️ 层补丁的变量键**不能用属性语义名**（`attack_damage` 等会被语义红线拒绝）。要加属性走 [Provider](providers-bridges.md)。属性应由你的强化系统通过 AP 源或物品模板表达。写域规则见 [层与装配](layers-assembly.md#3-写域策略writedomainpolicy)。
 :::
 
 读回层值：
@@ -197,7 +197,7 @@ public void onUseCheck(QinhItemUseCheckEvent e) {
 }
 ```
 
-物品里这样配：`options.restrictions: ["class:战士"]`。事件全表见 [事件](./events.md)。
+物品里这样配：`options.restrictions: ["class:战士"]`。事件全表见 [事件](events.md)。
 
 ---
 
@@ -230,7 +230,7 @@ QinhItemsAPI.actions().registerPayloadSchema("myplugin:teleport_home") {
 }
 ```
 
-YAML 里引用：`- handler: myplugin:teleport_home / payload: "..."`。详见 [动作处理器开发](./handler-development.md)。
+YAML 里引用：`- handler: myplugin:teleport_home / payload: "..."`。详见 [动作处理器开发](handler-development.md)。
 
 ---
 
@@ -250,12 +250,12 @@ YAML 里引用：`- handler: myplugin:teleport_home / payload: "..."`。详见 [
 | 取 providers | `getProviders(item)` |
 | 刷新装备属性 | `combat().refreshEquipmentAttributes` |
 
-完整签名见 [API 参考](./api-reference.md)。
+完整签名见 [API 参考](api-reference.md)。
 
 ---
 
 ## 下一步
 
-- [API 参考](./api-reference.md)：全部方法签名
-- [事件](./events.md)：可监听的生命周期
-- [集成实操](./integration-howto.md)：接外部插件
+- [API 参考](api-reference.md)：全部方法签名
+- [事件](events.md)：可监听的生命周期
+- [集成实操](integration-howto.md)：接外部插件

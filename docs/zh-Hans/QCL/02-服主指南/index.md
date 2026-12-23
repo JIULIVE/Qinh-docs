@@ -8,16 +8,16 @@
 
 ## 本节内容
 
-- 🛠️ [config.yml 全配置](./config) — 逐段逐项讲清唯一主配置：数据库、调试、经济默认源，以及改完是 `/qcl reload` 还是需重启。
-- 🗡️ [属性系统](./属性系统.md) — 原生 / 外部属性后端、内置属性、元素、分项减伤与原版映射上下限。
-- ⚔️ [战斗配置 combat.yml](./战斗配置.md) — 1.4.0 从 config.yml 拆出的战斗开关：横扫、暴击、吸血、元素、环境伤害、血条与属性提示。
-- 💥 [伤害飘字与数字单位](./伤害飘字.md) — 伤害飘字的合并、限流、位置、动画、各触发器单独覆盖，以及大数字缩写。
-- 🛡️ [减伤与命中特效](./减伤与命中特效.md) — mitigations.yml 的闪避 / 格挡 / 减免规则与 on-hit-effects.yml 的命中触发效果。
-- ⌨️ [命令与权限](./commands-permissions) — `/qcl` 完整命令树、用法示例、预期输出，以及权限节点与推荐权限组分配。
-- 🔗 [物品源引用语法](./item-source-references) — QCL 最常用的功能：用统一的 `源:物品ID` 语法引用任意来源的物品。
-- 🖼️ [自定义 GUI](./custom-gui) — 纯靠 YAML 搭建可点击菜单，从最小例子到能跑的商店、传送站。
-- 🎛️ [GUI 动作与条件速查](./gui-actions-conditions) — 一页速查表：所有点击动作（type）与显隐条件，每个都附可照抄的 YAML 片段。
-- 💰 [经济动作](./economy-actions) — 三个经济动作 give_money / take_money / set_money 的 value 语法与各后端差异。
-- 📜 [脚本入门](./scripting-intro) — 用 GraalJS 脚本给 GUI 与钩子扩展自定义条件与动作，不写 Java、不打包。
-- 🟦 [自定义方块](./custom-blocks) — 对接 CraftEngine 的自定义方块抽象层，含放置失败时退回普通方块的降级机制。
-- 🩺 [诊断与排错](./diagnostics) — 解读 `/qcl status` 输出、健康码表与排查决策树，定位生态故障。
+- 🛠️ [config.yml 全配置](config) — 逐段逐项讲清唯一主配置：数据库、调试、经济默认源，以及改完是 `/qcl reload` 还是需重启。
+- 🗡️ [属性系统](attribute-system.md) — 原生 / 外部属性后端、内置属性、元素、分项减伤与原版映射上下限。
+- ⚔️ [战斗配置 combat.yml](combat-config.md) — 1.4.0 从 config.yml 拆出的战斗开关：横扫、暴击、吸血、元素、环境伤害、血条与属性提示。
+- 💥 [伤害飘字与数字单位](damage-indicators.md) — 伤害飘字的合并、限流、位置、动画、各触发器单独覆盖，以及大数字缩写。
+- 🛡️ [减伤与命中特效](mitigations-on-hit-effects.md) — mitigations.yml 的闪避 / 格挡 / 减免规则与 on-hit-effects.yml 的命中触发效果。
+- ⌨️ [命令与权限](commands-permissions) — `/qcl` 完整命令树、用法示例、预期输出，以及权限节点与推荐权限组分配。
+- 🔗 [物品源引用语法](item-source-references) — QCL 最常用的功能：用统一的 `源:物品ID` 语法引用任意来源的物品。
+- 🖼️ [自定义 GUI](custom-gui) — 纯靠 YAML 搭建可点击菜单，从最小例子到能跑的商店、传送站。
+- 🎛️ [GUI 动作与条件速查](gui-actions-conditions) — 一页速查表：所有点击动作（type）与显隐条件，每个都附可照抄的 YAML 片段。
+- 💰 [经济动作](economy-actions) — 三个经济动作 give_money / take_money / set_money 的 value 语法与各后端差异。
+- 📜 [脚本入门](scripting-intro) — 用 GraalJS 脚本给 GUI 与钩子扩展自定义条件与动作，不写 Java、不打包。
+- 🟦 [自定义方块](custom-blocks) — 对接 CraftEngine 的自定义方块抽象层，含放置失败时退回普通方块的降级机制。
+- 🩺 [诊断与排错](diagnostics) — 解读 `/qcl status` 输出、健康码表与排查决策树，定位生态故障。

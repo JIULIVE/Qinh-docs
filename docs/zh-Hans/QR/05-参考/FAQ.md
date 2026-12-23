@@ -1,6 +1,6 @@
 # FAQ 常见问题集
 
-> 所属：[参考手册](./commands.md)　·　相关：[诊断与排错](./troubleshooting.md) · [术语表](./glossary.md)　·　返回：[首页](../README.md)
+> 所属：[参考手册](commands.md)　·　相关：[诊断与排错](troubleshooting.md) · [术语表](glossary.md)　·　返回：[首页](../index.md)
 
 把散落各页的高频疑问汇成问答。按主题分组，点链接看详解。
 
@@ -58,7 +58,7 @@ A：推荐 **[Chunky](https://modrinth.com/plugin/chunky)**（免费、轻量、
 - **配置差就把半径调小、分批次跑**——先 `radius 1000~2000` 看负载，扛得住再加大，别一上来 `radius 10000` 顶死服务器；
 - 预生成期间可临时给 QR 减负，跑完再 `/qr scatter` 把遗迹一次性铺进已生成区域。
 
-完整防卡清单与推荐顺序见 ➜ **[自然生成与预加载 §七 世界预生成（Chunky）与防卡建议 ⚠️ 必读](../02-server-guide/generation-preloading.md#七世界预生成chunky与防卡建议--必读)**。开服 / 预生成卡顿排查见 [诊断排错 §8](./troubleshooting.md#8-预生成--开服时卡顿-必看)。
+完整防卡清单与推荐顺序见 ➜ **[自然生成与预加载 §七 世界预生成（Chunky）与防卡建议 ⚠️ 必读](../02-server-guide/generation-preloading.md#七世界预生成chunky与防卡建议--必读)**。开服 / 预生成卡顿排查见 [诊断排错 §8](troubleshooting.md#8-预生成--开服时卡顿-必看)。
 :::
 
 ---
@@ -76,10 +76,10 @@ A：指引物由**物品源给予**——引用 `qinhruins:guide_<模板id>`，�
 ## 防刷与保护
 
 **Q：怎么防止玩家反复刷遗迹箱子 / 首领 / 秘境？**
-A：开 [奖励次数限制](../02-服主指南/奖励次数限制.md)：`config.yml` 的 `limits.enabled: true`，按周或按天限制 `chest-opens` / `boss-kills` / `realm-clears`；也可只在某个遗迹的 `template.yml` 里写 `limits:` 单独限制。次数用完时箱子打开是空的、首领不给大奖、秘境不发奖励。
+A：开 [奖励次数限制](../02-server-guide/reward-limits.md)：`config.yml` 的 `limits.enabled: true`，按周或按天限制 `chest-opens` / `boss-kills` / `realm-clears`；也可只在某个遗迹的 `template.yml` 里写 `limits:` 单独限制。次数用完时箱子打开是空的、首领不给大奖、秘境不发奖励。
 
 **Q：玩家把遗迹里的箱子挖走了，别人还能开吗？**
-A：不能，所以默认要二次确认：`protection.loot-container-break: confirm` 时第一次挖只提示，10 秒内再挖才真破坏，所有人没拿走的东西会一起掉出来；改成 `deny` 就完全不让挖。挖掉后这个位置永久作废，原位再放箱子不会再出货。全服共享的真实容器（`loot.mode: shared`）按原版处理。详见 [刷怪与通关](../02-服主指南/刷怪与通关.md)。
+A：不能，所以默认要二次确认：`protection.loot-container-break: confirm` 时第一次挖只提示，10 秒内再挖才真破坏，所有人没拿走的东西会一起掉出来；改成 `deny` 就完全不让挖。挖掉后这个位置永久作废，原位再放箱子不会再出货。全服共享的真实容器（`loot.mode: shared`）按原版处理。详见 [刷怪与通关](../02-server-guide/spawning-clearing.md)。
 
 **Q：玩家在遗迹里放一排箱子能刷战利品吗？**
 A：不能。1.4.0 起玩家自己放的容器会被记下，打开就是普通容器。
@@ -98,14 +98,14 @@ A：让多个服的 **QinhCoreLib 连同一个 MySQL**，并把 `storage.type` �
 
 ## 还没解决？
 
-1. 遗迹不生成 / 报错 → [诊断与排错](./troubleshooting.md)（`/qr why`、`/qr gentest`、`/qr profile`）
-2. 名词不懂 → [术语表](./glossary.md)
-3. 命令 / 配置 → [命令大全](./commands.md) · [config.yml 全配置](./config.md)
+1. 遗迹不生成 / 报错 → [诊断与排错](troubleshooting.md)（`/qr why`、`/qr gentest`、`/qr profile`）
+2. 名词不懂 → [术语表](glossary.md)
+3. 命令 / 配置 → [命令大全](commands.md) · [config.yml 全配置](config.md)
 
 ---
 
 ## 下一步
 
-- [诊断与排错](./troubleshooting.md)
-- [术语表](./glossary.md)
-- [命令大全](./commands.md)
+- [诊断与排错](troubleshooting.md)
+- [术语表](glossary.md)
+- [命令大全](commands.md)

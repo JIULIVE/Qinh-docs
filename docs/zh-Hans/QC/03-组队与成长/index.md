@@ -4,6 +4,6 @@
 
 ## 本节内容
 
-- 👥 [组队与经验分享](./组队与经验分享.md)
-- ⛏️ [副职业](./副职业.md)
-- ⚡ [加成 Booster](./加成Booster.md)
+- 👥 [组队与经验分享](party-exp-sharing.md)
+- ⛏️ [副职业](professions.md)
+- ⚡ [加成 Booster](boosters.md)

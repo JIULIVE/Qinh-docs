@@ -1,6 +1,6 @@
 # 冷却 / 充能 / GCD / 冲突
 
-> 上一页：[目标与索敌](./目标与索敌.md)　·　下一页：[施法模式与吟唱](./施法模式与吟唱.md)
+> 上一页：[目标与索敌](targeting.md)　·　下一页：[施法模式与吟唱](cast-modes-channeling.md)
 
 QS 有四种「暂时放不出」的限制，在施法闸门里按这个顺序检查：
 
@@ -54,9 +54,9 @@ QS 读取 QinhCoreLib 属性系统里玩家的两个属性：
 | `cooldown_reduction` | 冷却缩减，`0.2` = 冷却 ×0.8 | 0.9 |
 | `cost_reduction` | 资源消耗缩减，`0.2` = `resource.*` 消耗 ×0.8 | 0.9 |
 
-装备、套装、职业给这两个属性加值就能生效（属性怎么来见 [QinhCoreLib 属性系统](../../QCL/02-服主指南/属性系统.md)）。`cost_reduction` 只影响 `resource.*`，不影响 `cost.health` / `cost.hunger` / `cost.items`。
+装备、套装、职业给这两个属性加值就能生效（属性怎么来见 [QinhCoreLib 属性系统](../../QCL/02-server-guide/attribute-system.md)）。`cost_reduction` 只影响 `resource.*`，不影响 `cost.health` / `cost.hunger` / `cost.items`。
 
-其它插件还可以通过 API 的**技能改值器**单独改某个技能的冷却和消耗，见 [API](../04-开发者/API.md)。
+其它插件还可以通过 API 的**技能改值器**单独改某个技能的冷却和消耗，见 [API](../04-developer/api.md)。
 
 ---
 
@@ -193,13 +193,13 @@ ready_notify:
 | API `reduceCooldownFlat(player, skill, ms)` | 按固定毫秒减 |
 | API `addSkillModifier(...)` | 改某类技能的冷却 / 消耗 / 参数（加值、百分比、乘算） |
 
-1.0.0 没有清冷却的命令。详见 [API](../04-开发者/API.md)。
+1.0.0 没有清冷却的命令。详见 [API](../04-developer/api.md)。
 
 ---
 
 ## 十、在界面上显示冷却
 
-占位符（见 [占位符](../04-开发者/占位符.md)）：
+占位符（见 [占位符](../04-developer/placeholders.md)）：
 
 | 占位符 | 内容 |
 |---|---|

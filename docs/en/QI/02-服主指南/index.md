@@ -10,22 +10,22 @@ Where to start? New server owners should browse the **Item Cookbook** first, gra
 
 ## In this section
 
-- 📝 [Item Definition](./item-definition) — QI's most central chapter: describing every field of an item in YAML and the grouped file layout.
-- 📚 [Item Cookbook](./item-cookbook) — Full index, per-category notes, and ready-to-use entry point for ~140 built-in example items.
-- 🛡️ [Cookbook: Equipment](./cookbook-equipment) — Line-by-line YAML for ~47 equipment examples: armor, weapons, bows, shields, staves, and more.
-- 💍 [Cookbook: Accessories & Consumables](./cookbook-accessories-consumables) — Line-by-line YAML for ~41 examples: accessories, rings, food, scrolls, materials, fishing rods.
-- 🎲 [Cookbook: Misc](./cookbook-misc) — ~22 special items: currency, tokens, trophies, heads, props, and mounts.
-- 🗂️ [Item Types](./item-types) — The type and capability matrix: what class an item belongs to and which features it may use.
-- 🌈 [Quality & Display](./quality-display) — Defining quality (Tier) and glow, plus how the final item's lore is laid out.
-- 📊 [Attributes & Numbers](./attributes-numbers) — How QI hangs attributes on an item and bridges them to AttributePlus for the player.
-- 🔢 [Variables](./variables) — Item-level dynamic values: random stats, quality words, star ranks, and text placeholders.
-- 🏷️ [Affixes](./affixes) — Reusable modifier packs that add prefixes/suffixes and lore, with pools for random affixes.
-- 📋 [Sections](./sections) — Reusable lore blocks: static sections, weighted random pools, and quality-branched pools.
-- 🎽 [Sets](./sets) — Wearing multiple pieces activates tiered bonuses (attributes / potion effects / active abilities) by piece count.
-- 🎰 [Random Generation](./random-generation) — Generate gear like MMOItems: roll a Tier by quality weight, roll affixes, assemble the item.
-- 💠 [Gem Sockets](./gem-sockets) — Open sockets on gear, bridging to the Legendinlay / MagicGem backends for inlaying.
-- 🔒 [Soulbinding](./soulbinding) — Once bound to a player, only the owner can use the item, and it can't be dropped / traded / death-dropped.
-- 🍳 [Advanced Recipes](./advanced-recipes) — Real-world recipes combining variables, sections, affixes, sets, and actions.
-- ✴️ [Enchant Caps](./enchant-caps) — Limit an item's total enchant level, enforced at the anvil / enchanting table.
-- 🧱 [Fragments & Templates](./fragments-templates) — Reusable YAML snippets that pull shared fields into one place referenced by many items.
-- 🎨 [Resource Pack](./resource-pack) — Declare custom model data or a model resource path to show custom looks via your resource pack.
+- 📝 [Item Definition](item-definition) — QI's most central chapter: describing every field of an item in YAML and the grouped file layout.
+- 📚 [Item Cookbook](item-cookbook) — Full index, per-category notes, and ready-to-use entry point for ~140 built-in example items.
+- 🛡️ [Cookbook: Equipment](cookbook-equipment) — Line-by-line YAML for ~47 equipment examples: armor, weapons, bows, shields, staves, and more.
+- 💍 [Cookbook: Accessories & Consumables](cookbook-accessories-consumables) — Line-by-line YAML for ~41 examples: accessories, rings, food, scrolls, materials, fishing rods.
+- 🎲 [Cookbook: Misc](cookbook-misc) — ~22 special items: currency, tokens, trophies, heads, props, and mounts.
+- 🗂️ [Item Types](item-types) — The type and capability matrix: what class an item belongs to and which features it may use.
+- 🌈 [Quality & Display](quality-display) — Defining quality (Tier) and glow, plus how the final item's lore is laid out.
+- 📊 [Attributes & Numbers](attributes-numbers) — How QI hangs attributes on an item and bridges them to AttributePlus for the player.
+- 🔢 [Variables](variables) — Item-level dynamic values: random stats, quality words, star ranks, and text placeholders.
+- 🏷️ [Affixes](affixes) — Reusable modifier packs that add prefixes/suffixes and lore, with pools for random affixes.
+- 📋 [Sections](sections) — Reusable lore blocks: static sections, weighted random pools, and quality-branched pools.
+- 🎽 [Sets](sets) — Wearing multiple pieces activates tiered bonuses (attributes / potion effects / active abilities) by piece count.
+- 🎰 [Random Generation](random-generation) — Generate gear like MMOItems: roll a Tier by quality weight, roll affixes, assemble the item.
+- 💠 [Gem Sockets](gem-sockets) — Open sockets on gear, bridging to the Legendinlay / MagicGem backends for inlaying.
+- 🔒 [Soulbinding](soulbinding) — Once bound to a player, only the owner can use the item, and it can't be dropped / traded / death-dropped.
+- 🍳 [Advanced Recipes](advanced-recipes) — Real-world recipes combining variables, sections, affixes, sets, and actions.
+- ✴️ [Enchant Caps](enchant-caps) — Limit an item's total enchant level, enforced at the anvil / enchanting table.
+- 🧱 [Fragments & Templates](fragments-templates) — Reusable YAML snippets that pull shared fields into one place referenced by many items.
+- 🎨 [Resource Pack](resource-pack) — Declare custom model data or a model resource path to show custom looks via your resource pack.

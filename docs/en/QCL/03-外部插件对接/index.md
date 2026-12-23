@@ -8,8 +8,8 @@ This section is organized by the kind of integration: **item plugins** for pulli
 
 ## In this section
 
-- 🗺️ [Overview & Bridge Matrix](./overview-bridge-matrix) — The integration design philosophy, how to confirm a bridge is hooked, and one matrix covering every plugin.
-- 🎒 [Item Plugins](./item-plugins) — Reference-prefix lookup and per-plugin detail for nine item sources, all pulled via a single reference string.
-- 🌳 [Blocks, Models & Crops](./blocks-models-crops) — World-interaction support for CraftEngine blocks/furniture, ModelEngine entities, and CustomCrops.
-- 🏦 [Economy Plugins](./economy-plugins) — Unified hooking of Vault / ExcellentEconomy / PlayerPoints and the auto provider-selection logic.
-- 💬 [BetterHud Popups](./BetterHud弹窗.md) — New in 1.4.0: push combat events such as crits, dodges, blocks and kills to BetterHud popups.
+- 🗺️ [Overview & Bridge Matrix](overview-bridge-matrix) — The integration design philosophy, how to confirm a bridge is hooked, and one matrix covering every plugin.
+- 🎒 [Item Plugins](item-plugins) — Reference-prefix lookup and per-plugin detail for nine item sources, all pulled via a single reference string.
+- 🌳 [Blocks, Models & Crops](blocks-models-crops) — World-interaction support for CraftEngine blocks/furniture, ModelEngine entities, and CustomCrops.
+- 🏦 [Economy Plugins](economy-plugins) — Unified hooking of Vault / ExcellentEconomy / PlayerPoints and the auto provider-selection logic.
+- 💬 [BetterHud Popups](betterhud-popups.md) — New in 1.4.0: push combat events such as crits, dodges, blocks and kills to BetterHud popups.

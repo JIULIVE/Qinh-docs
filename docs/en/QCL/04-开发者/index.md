@@ -8,16 +8,16 @@ Suggested reading order: **start with API Overview**, to understand the public A
 
 ## In this section
 
-- 📘 [API Overview](./api-overview) — The main entry point for integrating with QCL: the public API boundary (apiJar), dependency declaration, and each facade entry.
-- 📦 [Item API](./item-api) — Unified item lookup via ItemManagerAPI, item module registration, and reading/writing item PDC metadata.
-- 📜 [Script API](./script-api) — The built-in GraalJS script bridge QinhScriptBridge: execute scripts from the host and pass values both ways.
-- 💰 [Economy API](./economy-api) — EconomyBridge flattens Vault / ExcellentEconomy / PlayerPoints backends into one unified call surface.
-- 🌉 [Actions & Skill Bridge](./actions-skill-bridge) — The ActionSystem execution framework and the QinhActionHandler skill bridge contract, the integration layer for module developers.
-- 🧮 [Conditions & Expressions](./conditions-expressions) — The ConditionSystem boolean framework and the exp4j-based ExpressionEngine for numeric expressions.
-- 🗄️ [Data & Placeholders](./data-placeholders) — The three persistence and lookup capabilities: PdcService, DatabaseManager, and PapiBridge.
-- 🖥️ [GUI API](./gui-api) — Open, render, and populate interfaces from code with CustomGuiManager.
-- 🧰 [Toolkit](./toolkit) — Ready-to-use utilities from the util package: scheduling, effects, text, coordinates, and server compatibility.
-- 🧩 [Module System](./module-system) — The unified module lifecycle, priority loading, health reporting, and degradation isolation provided by ModuleManager.
-- ⚔️ [Combat Events & Damage API](./战斗事件与伤害API.md) — The 1.4.0 combat pipeline events, DamageService, fake-event and attack-handler registries, and AttributeService.
-- 🏗️ [Structures & Placed Blocks](./结构与方块追踪.md) — The QinhStructureAPI multiblock structure engine, PlacedBlockTracker and CustomBlockBridge.
-- 🧷 [Ecosystem Extension API](./生态扩展API.md) — 1.4.0 interfaces for the gem bridge, skins, icon menus, item interaction, craft profiles, the model bridge and data utilities.
+- 📘 [API Overview](api-overview) — The main entry point for integrating with QCL: the public API boundary (apiJar), dependency declaration, and each facade entry.
+- 📦 [Item API](item-api) — Unified item lookup via ItemManagerAPI, item module registration, and reading/writing item PDC metadata.
+- 📜 [Script API](script-api) — The built-in GraalJS script bridge QinhScriptBridge: execute scripts from the host and pass values both ways.
+- 💰 [Economy API](economy-api) — EconomyBridge flattens Vault / ExcellentEconomy / PlayerPoints backends into one unified call surface.
+- 🌉 [Actions & Skill Bridge](actions-skill-bridge) — The ActionSystem execution framework and the QinhActionHandler skill bridge contract, the integration layer for module developers.
+- 🧮 [Conditions & Expressions](conditions-expressions) — The ConditionSystem boolean framework and the exp4j-based ExpressionEngine for numeric expressions.
+- 🗄️ [Data & Placeholders](data-placeholders) — The three persistence and lookup capabilities: PdcService, DatabaseManager, and PapiBridge.
+- 🖥️ [GUI API](gui-api) — Open, render, and populate interfaces from code with CustomGuiManager.
+- 🧰 [Toolkit](toolkit) — Ready-to-use utilities from the util package: scheduling, effects, text, coordinates, and server compatibility.
+- 🧩 [Module System](module-system) — The unified module lifecycle, priority loading, health reporting, and degradation isolation provided by ModuleManager.
+- ⚔️ [Combat Events & Damage API](combat-events-damage-api.md) — The 1.4.0 combat pipeline events, DamageService, fake-event and attack-handler registries, and AttributeService.
+- 🏗️ [Structures & Placed Blocks](structures-placed-blocks.md) — The QinhStructureAPI multiblock structure engine, PlacedBlockTracker and CustomBlockBridge.
+- 🧷 [Ecosystem Extension API](ecosystem-extension-api.md) — 1.4.0 interfaces for the gem bridge, skins, icon menus, item interaction, craft profiles, the model bridge and data utilities.

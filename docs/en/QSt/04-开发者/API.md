@@ -1,9 +1,9 @@
 # QinhStrengthenAPI
 
-> In: [Developer](./index.md)　·　See also: [Events](./事件.md) · [Custom Backends](./后端扩展.md) · [Ecosystem Integration](./生态联动.md) · [PlaceholderAPI Placeholders](./占位符.md) · [Data Storage](./数据存储.md)
-> Back: [Core Concepts](../01-入门/核心概念.md)
+> In: [Developer](index.md)　·　See also: [Events](events.md) · [Custom Backends](custom-backends.md) · [Ecosystem Integration](ecosystem-integration.md) · [PlaceholderAPI Placeholders](placeholderapi-placeholders.md) · [Data Storage](data-storage.md)
+> Back: [Core Concepts](../01-getting-started/core-concepts.md)
 
-This page is for plugin developers: how to depend on QSt, where the entry point is, and which methods it exposes. QSt's public facade is the singleton `QinhStrengthenAPI`, which covers "look up recipes / preview / strengthen / open the various GUIs / read and write strengthening data on items". For terminology see [Core Concepts](../01-入门/核心概念.md).
+This page is for plugin developers: how to depend on QSt, where the entry point is, and which methods it exposes. QSt's public facade is the singleton `QinhStrengthenAPI`, which covers "look up recipes / preview / strengthen / open the various GUIs / read and write strengthening data on items". For terminology see [Core Concepts](../01-getting-started/core-concepts.md).
 
 ---
 
@@ -59,11 +59,11 @@ Class:   QinhStrengthenAPI   (Kotlin object singleton)
 | Method | Returns | Description |
 |---|---|---|
 | `registerRecipe(recipe: StrengthenRecipe)` | — | Register a recipe from code. The id is case-insensitive; it survives `/qst reload` (a reload re-applies code-registered recipes on top, and a code recipe overrides a file recipe with the same id) |
-| `registerBackend(backend: StrengthenBackend)` | — | Register a custom growth backend, see [Custom Backends](./后端扩展.md) |
+| `registerBackend(backend: StrengthenBackend)` | — | Register a custom growth backend, see [Custom Backends](custom-backends.md) |
 | `backends()` | `List<StrengthenBackend>` | The backends that are currently **available** (`isAvailable()` is true) |
 | `recipe(id)` | `StrengthenRecipe?` | Get a recipe by id |
 | `recipes()` | `Collection<StrengthenRecipe>` | All loaded recipes |
-| `profileFor(item)` | `StrengthenRecipe?` | The recipe profile this item **actually uses** (resolved by the [recipe binding](../02-服主指南/配方归属与档案.md) rules, with the item library's own strengthening parameters already merged in); returns `null` if the item cannot be strengthened |
+| `profileFor(item)` | `StrengthenRecipe?` | The recipe profile this item **actually uses** (resolved by the [recipe binding](../02-server-guide/recipe-binding-profiles.md) rules, with the item library's own strengthening parameters already merged in); returns `null` if the item cannot be strengthened |
 | `maxStar(item, recipeId = "")` | `Int` | The recipe's star cap; when `recipeId` is empty it resolves profile → `default-recipe`, and returns 0 if neither exists |
 
 `StrengthenRecipe` is a data class in the `com.qinhuai.strengthen.model` package. Its fields map one-to-one to the recipe YAML (`maxStar`, `baseSuccessRate`, `materials`, ...), and everything except `id` and `display` has a default value.
@@ -131,7 +131,7 @@ if (result.code == StrengthenResultCode.OK) {
 | `openEvolution(player, item = null)` | `Boolean` | Open the evolution GUI (requires `evolution.enabled: true`) |
 | `openDeconstruct(player, recipeId = null, item = null)` | `Boolean` | Open the deconstruct GUI |
 
-> If you want an NPC / menu to open the strengthening **hub**, it is easier to just run the command `qst open` (with an empty hand it opens the hub), see [Blacksmith NPC & GUI Route](../03-沉浸式强化与进化/铁匠NPC与界面路线.md).
+> If you want an NPC / menu to open the strengthening **hub**, it is easier to just run the command `qst open` (with an empty hand it opens the hub), see [Blacksmith NPC & GUI Route](../03-immersive-evolution/blacksmith-npc-gui-route.md).
 
 ---
 
@@ -149,7 +149,7 @@ if (result.code == StrengthenResultCode.OK) {
 | `setBroken(item, broken)` | `ItemStack` | Set the broken state; when `fail.broken-propagate-library: true` and the item is a QI item, it is synced to QI's broken system |
 | `repair(item)` | `ItemStack` | Repair a broken item, equivalent to `setBroken(item, false)` |
 
-> Native engine data all lives in the item's PDC; the format is described in [Data Storage](./数据存储.md). For recipes using the `qinhitems` / `mmoitems` backends, the star level is stored in the respective item library, and `strengthenLevel` cannot read it.
+> Native engine data all lives in the item's PDC; the format is described in [Data Storage](data-storage.md). For recipes using the `qinhitems` / `mmoitems` backends, the star level is stored in the respective item library, and `strengthenLevel` cannot read it.
 
 ---
 
@@ -163,7 +163,7 @@ if (result.code == StrengthenResultCode.OK) {
 | `operationRecipe(item)` | `String?` | Read the recipe bound to an operation item |
 | `setOperationLocked(item, locked)` / `isOperationLocked(item)` | — | Lock an item: a locked item cannot be strengthened, infused, converted, inherited, deconstructed or evolved (returns `LOCKED`) |
 
-For usage see [Stones & Items](../02-服主指南/强化石与道具.md).
+For usage see [Stones & Items](../02-server-guide/stones-items.md).
 
 ---
 
@@ -175,7 +175,7 @@ For usage see [Stones & Items](../02-服主指南/强化石与道具.md).
 | `itemSuccessRate(item)` | `Double?` | Read the multiplier; `null` if never written |
 | `clearItemSuccessRate(item)` | `ItemStack` | Clear it |
 
-> This multiplier only takes part in the calculation when `item-success-rate.enabled: true` in `config.yml` (off by default). See [Pity & Success Bonuses](../02-服主指南/保底与成功率加成.md).
+> This multiplier only takes part in the calculation when `item-success-rate.enabled: true` in `config.yml` (off by default). See [Pity & Success Bonuses](../02-server-guide/pity-success-bonuses.md).
 
 ---
 
@@ -190,7 +190,7 @@ For usage see [Stones & Items](../02-服主指南/强化石与道具.md).
 | `strengthenXpMultiplier(player)` | `Double` | The player's effective experience multiplier (base × highest permission value × server-wide temporary multiplier) |
 | `setStrengthenXpMultiplier(value)` | — | Set the server-wide temporary multiplier, equivalent to `/qst xp multiplier`; resets to 1.0 on reload / restart |
 
-See [Experience Mode](../02-服主指南/经验强化.md).
+See [Experience Mode](../02-server-guide/experience-mode.md).
 
 ---
 
@@ -205,11 +205,11 @@ See [Experience Mode](../02-服主指南/经验强化.md).
 | `strengthenPityThreshold(item, recipeId)` | `Int` | Hard pity threshold |
 | `strengthenPityRemaining(item, recipeId)` | `Int` | How many attempts remain until hard pity |
 
-See [Pity & Success Bonuses](../02-服主指南/保底与成功率加成.md).
+See [Pity & Success Bonuses](../02-server-guide/pity-success-bonuses.md).
 
 ---
 
 ## Next steps
 
-- Listen for strengthening results → [Events](./事件.md)
-- Hook your own item library into strengthening → [Custom Backends](./后端扩展.md)
+- Listen for strengthening results → [Events](events.md)
+- Hook your own item library into strengthening → [Custom Backends](custom-backends.md)

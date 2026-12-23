@@ -4,7 +4,7 @@
 
 ## 本节内容
 
-- 🧭 [概览：QR 是什么](./overview)
-- 📥 [安装与环境](./installation)
-- 🚀 [5 分钟快速上手](./quick-start)
-- 🧩 [核心概念与架构](./core-concepts)
+- 🧭 [概览：QR 是什么](overview)
+- 📥 [安装与环境](installation)
+- 🚀 [5 分钟快速上手](quick-start)
+- 🧩 [核心概念与架构](core-concepts)

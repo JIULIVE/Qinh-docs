@@ -1,6 +1,6 @@
 # Blacksmith NPC & GUI Route
 
-> Previous: [Evolution Altar](./进化祭坛.md)　·　Next: [Developer → API](../04-开发者/API.md)
+> Previous: [Evolution Altar](evolution-altar.md)　·　Next: [Developer → API](../04-developer/qinhstrengthenapi.md)
 
 Put a blacksmith in the main city and players open the strengthen GUI with a single click — this is the most common form of the GUI route. **QSt doesn't create NPCs itself**: create the NPC with Citizens or Typewriter, then bind a command to it.
 
@@ -77,6 +77,6 @@ Bind `qst open novice_smith` / `qst open master_smith` to the two NPCs respectiv
 
 - Admins can bind any block as a strengthen / evolution station: `/qst station bind [recipe]`, `/qst evolve-station bind`;
 - The "Strengthen" button in the QinhForge workshop GUI opens the QSt strengthen hub;
-- The QI item action `strengthen:open` (see [Stones & Items](../02-服主指南/强化石与道具.md)).
+- The QI item action `strengthen:open` (see [Stones & Items](../02-server-guide/stones-items.md)).
 
-> Once more: the GUI route and the immersive route **never nest into each other**. The blacksmith NPC opens the GUI; a player-built strengthen station is used by striking with a hammer, and right-clicking its core only shows the guide by default. See [Two Routes Overview](./概览.md).
+> Once more: the GUI route and the immersive route **never nest into each other**. The blacksmith NPC opens the GUI; a player-built strengthen station is used by striking with a hammer, and right-clicking its core only shows the guide by default. See [Two Routes Overview](two-routes-overview.md).

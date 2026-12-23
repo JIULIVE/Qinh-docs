@@ -1,6 +1,6 @@
 # Display & Lore
 
-> Previous: [Actions & Logging](./动作与日志.md)　·　Next: [Gems & Anvil Protection](./宝石与铁砧保护.md)
+> Previous: [Actions & Logging](actions-logging.md)　·　Next: [Gems & Anvil Protection](gems-anvil-protection.md)
 
 How an item "looks" different after strengthening: the `+N` name suffix, lore values, trailing increments, the summary line, the experience line. Core principle: **QSt only writes data; lore for QI items is rendered entirely by QinhItems**.
 
@@ -59,7 +59,7 @@ strengthen-lore:
 | `suffix` | Suffixes on the same line: `Attack: +45.8 (+10%) (×1.2)` |
 | `fold` | Folded into the value: `(base + flat) × (1 + percent) × multiplier`, e.g. `Attack: +60.5` |
 
-When the item didn't originally have the attribute and it only has a percent / multiply part, both modes show it on its own line, e.g. `Lifesteal: +5%`. `fold` is only an estimate based on this item's own values; in combat, percent / multiply apply to the player's total attributes. See the [QinhItems docs](../../QI/README.md) for details.
+When the item didn't originally have the attribute and it only has a percent / multiply part, both modes show it on its own line, e.g. `Lifesteal: +5%`. `fold` is only an estimate based on this item's own values; in combat, percent / multiply apply to the player's total attributes. See the [QinhItems docs](../../QI/index.md) for details.
 
 > QI **assembled products** can't be strengthened directly (strengthen the parts, then assemble), so nothing is counted twice.
 
@@ -78,7 +78,7 @@ For vanilla, MI, NI, CE and other items, QSt **rewrites the numbers in existing 
 
 ## 4. Experience line
 
-Experience-mode recipes **don't write experience onto the item** by default (it's only shown in the strengthen GUI preview); to write it, enable `strengthen-xp.display.on-item: true`. See [Experience Mode](./经验强化.md) for details.
+Experience-mode recipes **don't write experience onto the item** by default (it's only shown in the strengthen GUI preview); to write it, enable `strengthen-xp.display.on-item: true`. See [Experience Mode](experience-mode.md) for details.
 
 ---
 

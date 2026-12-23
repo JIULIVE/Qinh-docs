@@ -1,5 +1,5 @@
-> 上一页：[配置文件.md](./config.md) · 下一页：[GUI动作与条件速查.md](./gui-actions-conditions.md)
-> 相关：[脚本入门.md](./scripting-intro.md) · [经济动作.md](./economy-actions.md) · [GUI编程API.md](../04-developer/gui-api.md) · [FAQ.md](../05-reference/faq.md)
+> 上一页：[配置文件.md](config.md) · 下一页：[GUI动作与条件速查.md](gui-actions-conditions.md)
+> 相关：[脚本入门.md](scripting-intro.md) · [经济动作.md](economy-actions.md) · [GUI编程API.md](../04-developer/gui-api.md) · [FAQ.md](../05-reference/faq.md)
 
 # 🖼️ 自定义 GUI
 
@@ -164,7 +164,7 @@ title: "&e在线人数：{online}"
 ```
 
 ::: tip 提示
-💡 `item` 字段可填物品源引用（如其它 Qinh 模块的物品），并支持 `{占位符}`，详见 [物品源引用.md](./item-source-references.md)。
+💡 `item` 字段可填物品源引用（如其它 Qinh 模块的物品），并支持 `{占位符}`，详见 [物品源引用.md](item-source-references.md)。
 :::
 
 ---
@@ -197,9 +197,9 @@ click-actions:
     value: "sell all {player}"
 ```
 
-> 动作类型完整列表与逐个示例见 **[GUI动作与条件速查.md](./gui-actions-conditions.md)**。
-> 经济相关动作（`give_money` / `take_money` / `set_money`）的 value 写法见 **[经济动作.md](./economy-actions.md)**。
-> `javascript` 动作让你用脚本写任意逻辑，见 **[脚本入门.md](./scripting-intro.md)**。
+> 动作类型完整列表与逐个示例见 **[GUI动作与条件速查.md](gui-actions-conditions.md)**。
+> 经济相关动作（`give_money` / `take_money` / `set_money`）的 value 写法见 **[经济动作.md](economy-actions.md)**。
+> `javascript` 动作让你用脚本写任意逻辑，见 **[脚本入门.md](scripting-intro.md)**。
 
 ---
 
@@ -226,7 +226,7 @@ click-actions:
       value: admin_panel
 ```
 
-> 条件类型完整列表、比较符、`negate` 用法与示例见 **[GUI动作与条件速查.md](./gui-actions-conditions.md)**。
+> 条件类型完整列表、比较符、`negate` 用法与示例见 **[GUI动作与条件速查.md](gui-actions-conditions.md)**。
 
 ---
 
@@ -392,7 +392,7 @@ shop:
 ```
 
 ::: warning 注意
-⚠️ 同一格上的多条动作（`buy`/`give`/`ok`）会**按顺序全部执行**。务必把扣钱放在给物品之前；若想做「钱不够则整体不执行」，可在 `take_money` 失败时它本身就不会再扣，但 `give_item` 仍是独立动作——更稳妥的「条件式购买」请用脚本，见 [脚本入门.md](./scripting-intro.md) 与速查页的「购买按钮配方」。
+⚠️ 同一格上的多条动作（`buy`/`give`/`ok`）会**按顺序全部执行**。务必把扣钱放在给物品之前；若想做「钱不够则整体不执行」，可在 `take_money` 失败时它本身就不会再扣，但 `give_item` 仍是独立动作——更稳妥的「条件式购买」请用脚本，见 [脚本入门.md](scripting-intro.md) 与速查页的「购买按钮配方」。
 :::
 
 ### 示例 3：在线玩家分页
@@ -425,8 +425,8 @@ online_list:
 ---
 
 ## 📖 继续阅读
-- ➡️ [GUI动作与条件速查.md](./gui-actions-conditions.md) — 所有点击动作 / 显隐条件的逐条示例
-- 💰 [经济动作.md](./economy-actions.md) — `give_money` / `take_money` / `set_money` 的完整语法
-- 📜 [脚本入门.md](./scripting-intro.md) — 用 `javascript` 写自定义条件与动作
+- ➡️ [GUI动作与条件速查.md](gui-actions-conditions.md) — 所有点击动作 / 显隐条件的逐条示例
+- 💰 [经济动作.md](economy-actions.md) — `give_money` / `take_money` / `set_money` 的完整语法
+- 📜 [脚本入门.md](scripting-intro.md) — 用 `javascript` 写自定义条件与动作
 - 🧰 [GUI编程API.md](../04-developer/gui-api.md) — 开发者从代码注册动态数据源
 - ❓ [FAQ.md](../05-reference/faq.md) — 常见问题

@@ -1,6 +1,6 @@
 # Provider 与桥接
 
-> 所属：[开发者](./api.md)　·　同组：[QinhRuinsAPI](./api.md) · [词缀脚本](./affix-scripting.md) · [数据存储](./data-storage.md)
+> 所属：[开发者](api.md)　·　同组：[QinhRuinsAPI](api.md) · [词缀脚本](affix-scripting.md) · [数据存储](data-storage.md)
 > 相关：[组队与会话](../02-server-guide/party-sessions.md) · [秘境与钥石](../02-server-guide/realms-keystones.md)
 
 QR 不想硬绑某个职业 / 队伍插件，于是把这些「外部能力」抽成 **可插拔来源桥（Provider）**：启动时自动探测装了哪些插件、择优接入，没装就 **降级** 到原版 / 内置实现。本页讲四类桥的接口、降级链、自动探测逻辑。包名 `com.qinhuai.ruins.integration`。
@@ -146,4 +146,4 @@ QR 不提供「注册我自己的 Provider」的公开 API —— 接入是 **�
 
 - [战利品系统](../02-server-guide/loot-tables.md) — 成长度如何缩放产出
 - [组队与会话](../02-server-guide/party-sessions.md) — 队伍共享进度
-- [数据存储](./data-storage.md) — 钥石 / 图鉴的持久化
+- [数据存储](data-storage.md) — 钥石 / 图鉴的持久化

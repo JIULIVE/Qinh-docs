@@ -4,10 +4,10 @@
 
 ## 本节内容
 
-- ⌨️ [命令大全](./命令.md)
-- 🔑 [权限节点](./权限.md)
-- ⚙️ [配置文件全集](./配置文件.md)
-- 🚑 [诊断与排错](./诊断排错.md)
-- ❓ [FAQ](./FAQ.md)
-- 📖 [术语表](./术语表.md)
-- 📅 [更新日志](./更新日志.md)
+- ⌨️ [命令大全](commands.md)
+- 🔑 [权限节点](permissions.md)
+- ⚙️ [配置文件全集](config-files.md)
+- 🚑 [诊断与排错](troubleshooting.md)
+- ❓ [FAQ](faq.md)
+- 📖 [术语表](glossary.md)
+- 📅 [更新日志](changelog.md)

@@ -4,9 +4,9 @@ Let players build a strengthen station themselves and strengthen gear strike by 
 
 ## In this section
 
-- 🧭 [Two Routes Overview](./概览.md)
-- 🏗️ [Strengthen Station & Anvil](./强化台与强化砧.md)
-- 🔨 [Hammer Strikes](./锻造锤敲击.md)
-- 🌟 [Equipment Evolution](./装备进化.md)
-- 🔮 [Evolution Altar](./进化祭坛.md)
-- 🧙 [Blacksmith NPC & GUI Route](./铁匠NPC与界面路线.md)
+- 🧭 [Two Routes Overview](two-routes-overview.md)
+- 🏗️ [Strengthen Station & Anvil](strengthen-station-anvil.md)
+- 🔨 [Hammer Strikes](hammer-strikes.md)
+- 🌟 [Equipment Evolution](equipment-evolution.md)
+- 🔮 [Evolution Altar](evolution-altar.md)
+- 🧙 [Blacksmith NPC & GUI Route](blacksmith-npc-gui-route.md)

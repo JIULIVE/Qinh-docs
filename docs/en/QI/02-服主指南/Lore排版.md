@@ -1,8 +1,8 @@
 # Lore Layout & Rendering
 
-> Previous: [Quality Tiers & Naming](./品质与显示.md)　·　Next: [Attributes & Numbers](./属性与数值.md)
+> Previous: [Quality Tiers & Naming](quality-display.md)　·　Next: [Attributes & Numbers](attributes-numbers.md)
 >
-> Related: [Item Definition](./物品定义.md) · [Gem Sockets](./宝石孔.md) · [Item Updates & Refresh](./物品更新.md) · [Placeholders](../05-参考/占位符.md)
+> Related: [Item Definition](item-definition.md) · [Gem Sockets](gem-sockets.md) · [Item Updates & Refresh](item-updates.md) · [Placeholders](../05-reference/placeholders.md)
 
 ---
 
@@ -28,7 +28,7 @@ Lore is regenerated when:
 - after `/qi reload`, QI items on online players are hot-refreshed automatically;
 - you refresh manually with `/qi refresh ...`;
 - another module (strengthen, gems, forge) changes data and asks QI to rebuild;
-- [auto-update](./物品更新.md) is enabled and its rules fire (off by default);
+- [auto-update](item-updates.md) is enabled and its rules fire (off by default);
 - items with PAPI placeholders are refreshed periodically by `lore-placeholders` (see §5).
 
 After editing `lore-layout.yml`, run `/qi reload` and items in online players' hands switch to the new layout immediately.
@@ -197,7 +197,7 @@ Evaluated **at the moment the item is generated / rebuilt**, then baked into the
 | `{tier_color}` | Raw text of the tier's `item-glow.color` |
 | `{type_name}` | Type display name |
 
-Once fixed, the value doesn't change unless the item is rebuilt. Variable names may only contain letters, digits, `_` and `-`; variables that can't be found stay as literal `{xxx}`. Variable syntax: [Variables](./变量.md).
+Once fixed, the value doesn't change unless the item is rebuilt. Variable names may only contain letters, digits, `_` and `-`; variables that can't be found stay as literal `{xxx}`. Variable syntax: [Variables](variables.md).
 
 ### Layer 3: PAPI placeholders `%xxx%`
 
@@ -232,7 +232,7 @@ Lore that hasn't changed isn't rewritten (no flicker); items without placeholder
 
 Each line in the `{attributes}` block is generated from an attribute key and value:
 
-- **Display name, icon and unit** come from QinhCoreLib's attribute language files (`display_name` / `prefix` / `suffix` under `lang/`). Rename attributes or add resource-pack icons there; see [Attribute System](../../QCL/02-服主指南/属性系统.md). Attributes with language entries show as "`icon` Name: +value`unit`"; if the unit contains `%`, the value is multiplied by 100 automatically.
+- **Display name, icon and unit** come from QinhCoreLib's attribute language files (`display_name` / `prefix` / `suffix` under `lang/`). Rename attributes or add resource-pack icons there; see [Attribute System](../../QCL/02-server-guide/attribute-system.md). Attributes with language entries show as "`icon` Name: +value`unit`"; if the unit contains `%`, the value is multiplied by 100 automatically.
 - Attributes without language entries use the default style "Name + value"; when the key contains `rate` / `chance` / `penetration` and the value is between 0 and 1, it is shown as a percentage.
 - Positive values get `+`, negative get `-`; one decimal place.
 
@@ -253,7 +253,7 @@ display:
 
 Storage always uses the compact `~`; these settings only change the **displayed** symbols. Both separators accept any string (including MiniMessage tags). The arrow in the reforge preview "current value → new range" belongs to the forge GUI; change it in QinhForge's config.
 
-> `attribute-mapping` in `config/display.yml` is not "attribute display names"; it decides which attribute names `base_values` and imported attributes use when written into `ap`. See [Attributes & Numbers](./属性与数值.md).
+> `attribute-mapping` in `config/display.yml` is not "attribute display names"; it decides which attribute names `base_values` and imported attributes use when written into `ap`. See [Attributes & Numbers](attributes-numbers.md).
 
 ---
 
@@ -282,7 +282,7 @@ strengthen-lore:
 - In combat, percentage / multiply entries apply to the **player's total attributes**; `fold` is only an estimate based on this item's own values.
 - Requires a QinhStrengthen version that supports this interface; older versions fall back to their own display.
 
-How to configure strengthening itself: [QinhStrengthen](../../QSt/README.md).
+How to configure strengthening itself: [QinhStrengthen](../../QSt/index.md).
 
 ---
 
@@ -293,7 +293,7 @@ Gems work the same way. `gem.stats-display` in `config/gems.yml` has two options
 - `socket-line` (default): gem attributes are shown separately under the socket line;
 - `merged`: the gem's flat attributes are added directly to the item's own attribute lines ("Attack Damage: +28" with a +40 attack gem → "Attack Damage: +68", reverting automatically when removed), and the socket line no longer repeats them.
 
-See [Gem Sockets](./宝石孔.md).
+See [Gem Sockets](gem-sockets.md).
 
 ---
 
@@ -340,7 +340,7 @@ This layout drops the enchantment lines, adds a small heading above the attribut
 
 ## Next steps
 
-- How to write attribute values and make them apply → [Attributes & Numbers](./属性与数值.md)
-- Variables and random numbers → [Variables](./变量.md)
-- Gem sockets and merged mode → [Gem Sockets](./宝石孔.md)
-- When items get rebuilt → [Item Updates & Refresh](./物品更新.md)
+- How to write attribute values and make them apply → [Attributes & Numbers](attributes-numbers.md)
+- Variables and random numbers → [Variables](variables.md)
+- Gem sockets and merged mode → [Gem Sockets](gem-sockets.md)
+- When items get rebuilt → [Item Updates & Refresh](item-updates.md)

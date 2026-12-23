@@ -4,11 +4,11 @@ Two coexisting forging routes: the GUI route (the Qinhuai Workshop hub, block bi
 
 ## In this section
 
-- 🧭 [Two Routes Overview](./概览.md)
-- ⚒️ [Workshop Hub](./工坊总菜单.md)
-- 📍 [Station Binding & NPCs](./站点绑定与NPC.md)
-- 🏗️ [Multiblock Furnaces](./多方块锻炉.md)
-- 🔨 [Anvil & Forge Hammer](./锻砧与锻造锤.md)
-- 🔥 [Fuel & Heat](./燃料与炉温.md)
-- ✨ [Strike Stats](./逐锤属性.md)
-- 📖 [Forge Guide](./锻造图谱.md)
+- 🧭 [Two Routes Overview](two-routes-overview.md)
+- ⚒️ [Workshop Hub](workshop-hub.md)
+- 📍 [Station Binding & NPCs](station-binding-npcs.md)
+- 🏗️ [Multiblock Furnaces](multiblock-furnaces.md)
+- 🔨 [Anvil & Forge Hammer](anvil-forge-hammer.md)
+- 🔥 [Fuel & Heat](fuel-heat.md)
+- ✨ [Strike Stats](strike-stats.md)
+- 📖 [Forge Guide](forge-guide.md)

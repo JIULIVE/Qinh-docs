@@ -1,4 +1,4 @@
-> Related: [API概览.md](./api-overview.md) · [数据存储与占位符.md](./data-placeholders.md) · [../02-服主指南/自定义GUI.md](../02-server-guide/custom-gui.md) · [../05-参考/术语表.md](../05-reference/glossary.md)
+> Related: [API概览.md](api-overview.md) · [数据存储与占位符.md](data-placeholders.md) · [../02-服主指南/自定义GUI.md](../02-server-guide/custom-gui.md) · [../05-参考/术语表.md](../05-reference/glossary.md)
 
 # 🖼️ GUI Programming API (CustomGuiManager)
 
@@ -221,6 +221,6 @@ CustomGuiManager.openGui(player, "profile",
 ## 📖 Continue reading
 
 - [../02-服主指南/自定义GUI.md](../02-server-guide/custom-gui.md) — GUI YAML fields and server-owner configuration
-- [数据存储与占位符.md](./data-placeholders.md) — PapiBridge and %qcl_xxx% placeholders
-- [动作与技能桥.md](./actions-skill-bridge.md) — the action system behind click actions
+- [数据存储与占位符.md](data-placeholders.md) — PapiBridge and %qcl_xxx% placeholders
+- [动作与技能桥.md](actions-skill-bridge.md) — the action system behind click actions
 - [../05-参考/术语表.md](../05-reference/glossary.md) — terminology definitions

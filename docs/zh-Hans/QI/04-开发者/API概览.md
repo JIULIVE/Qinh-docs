@@ -1,9 +1,9 @@
 # API 概览与接入
 
-> 上一页：[其他子编辑器](../03-编辑器GUI/其他编辑器.md)　·　下一页：[API 完整参考](./API参考.md)
-> 相关：[事件大全](./事件.md) · [动作处理器开发](./动作处理器开发.md) · [生态集成](./集成.md)
+> 上一页：[其他子编辑器](../03-editor-gui/other-editors.md)　·　下一页：[API 完整参考](api-reference.md)
+> 相关：[事件大全](events.md) · [动作处理器开发](handler-development.md) · [生态集成](integration.md)
 
-本页给插件开发者：如何依赖 QI、入口在哪、API 怎么分组、调用时有哪些约定。每个方法的完整签名见 [API 完整参考](./API参考.md)。
+本页给插件开发者：如何依赖 QI、入口在哪、API 怎么分组、调用时有哪些约定。每个方法的完整签名见 [API 完整参考](api-reference.md)。
 
 ---
 
@@ -129,7 +129,7 @@ val (updated, result) = QinhItemsAPI.assembly().applyLayerPatch(stack, pack)
 if (result == LayerWriteResult.OK && updated != null) player.inventory.setItemInMainHand(updated)
 ```
 
-写域、语义红线等规则见 [层与装配](./层与装配.md)。
+写域、语义红线等规则见 [层与装配](layers-assembly.md)。
 
 ### 注册一个动作处理器
 
@@ -143,7 +143,7 @@ QinhItemsAPI.actions().registerHandler(object : QinhActionHandler {
 })
 ```
 
-物品 YAML 里写 `handler: myplugin:hello` 即可调用。详见 [动作处理器开发](./动作处理器开发.md)。
+物品 YAML 里写 `handler: myplugin:hello` 即可调用。详见 [动作处理器开发](handler-development.md)。
 
 ### 监听物品事件
 
@@ -152,7 +152,7 @@ QinhItemsAPI.actions().registerHandler(object : QinhActionHandler {
 public void onUseCheck(QinhItemUseCheckEvent e) { /* 自定义使用限制 */ }
 ```
 
-全部事件见 [事件大全](./事件.md)。
+全部事件见 [事件大全](events.md)。
 
 ---
 
@@ -189,7 +189,7 @@ player.inventory.setItem(slot, updated)   // 写回背包，别只改局部变�
 2. **按写域写**。层补丁的 `owner` 必须属于层域（`forge` / `gem` / `strengthen` … 或 `sys_` / `layer_` 前缀），运行时覆盖的 `owner` 必须属于运行时域（`qi_admin` / `qi_ui` / `admin` 或 `buff_` / `temp_` / `ui_` 前缀）。
 3. **不写战斗语义键**。层补丁里 `attack_damage`、`crit`、`health` 这类键会被语义红线过滤掉。要加属性请走属性贡献、Provider 等专门通道。
 
-详见 [层与装配](./层与装配.md)。
+详见 [层与装配](layers-assembly.md)。
 
 ---
 
@@ -197,14 +197,14 @@ player.inventory.setItem(slot, updated)   // 写回背包，别只改局部变�
 
 | 你想… | 用 | 章节 |
 |---|---|---|
-| 按 id 造物品、识别物品归属 | `assembly().build` / `isQinhItem` / `getItemId` | [API 完整参考](./API参考.md) |
-| 在配置里用一行字符串引用 QI 物品（商店、任务、掉落） | CoreLib 物品源 `qi:物品id` | [生态集成](./集成.md) |
-| 给物品写强化等级 / 锻造品质 / 自家状态 | 层补丁 `applyLayerPatch` | [层与装配](./层与装配.md) |
-| 读物品上的第三方载荷（`providers.xxx`） | `getProviders` / Provider 桥 | [Provider 与桥](./Provider与桥.md) |
-| 物品触发后执行你的逻辑 | 动作处理器 | [动作处理器开发](./动作处理器开发.md) |
-| 在生成 / 重建 / 重铸 / 使用时插一手 | 事件 | [事件大全](./事件.md) |
-| 拦截破坏装有绑定物品的容器 | `denyContainerBreak` | [生态集成](./集成.md) |
-| 从 MMOItems 迁移、打包段与词缀 | 导入 / 导出 | [导入 / 导出](./导入导出.md) |
+| 按 id 造物品、识别物品归属 | `assembly().build` / `isQinhItem` / `getItemId` | [API 完整参考](api-reference.md) |
+| 在配置里用一行字符串引用 QI 物品（商店、任务、掉落） | CoreLib 物品源 `qi:物品id` | [生态集成](integration.md) |
+| 给物品写强化等级 / 锻造品质 / 自家状态 | 层补丁 `applyLayerPatch` | [层与装配](layers-assembly.md) |
+| 读物品上的第三方载荷（`providers.xxx`） | `getProviders` / Provider 桥 | [Provider 与桥](providers-bridges.md) |
+| 物品触发后执行你的逻辑 | 动作处理器 | [动作处理器开发](handler-development.md) |
+| 在生成 / 重建 / 重铸 / 使用时插一手 | 事件 | [事件大全](events.md) |
+| 拦截破坏装有绑定物品的容器 | `denyContainerBreak` | [生态集成](integration.md) |
+| 从 MMOItems 迁移、打包段与词缀 | 导入 / 导出 | [导入 / 导出](import-export.md) |
 
 ---
 
@@ -249,7 +249,7 @@ object QiReflect {
 
 ## 下一步
 
-- [API 完整参考](./API参考.md) — 全部方法签名与说明
-- [事件大全](./事件.md) — 可监听 / 可拦截的时机
-- [层与装配](./层与装配.md) — 把数据写给 QI 的正确姿势
-- [生态集成](./集成.md) — QF / QSt / QG / QS / QR 各自怎么对接 QI
+- [API 完整参考](api-reference.md) — 全部方法签名与说明
+- [事件大全](events.md) — 可监听 / 可拦截的时机
+- [层与装配](layers-assembly.md) — 把数据写给 QI 的正确姿势
+- [生态集成](integration.md) — QF / QSt / QG / QS / QR 各自怎么对接 QI

@@ -1,6 +1,6 @@
 # QinhClassAPI
 
-> Previous: [Boosters](../03-组队与成长/加成Booster.md)　·　Next: [Events](./事件.md)
+> Previous: [Boosters](../03-party-progression/boosters.md)　·　Next: [Events](events.md)
 
 `com.qinhuai.clazz.api.QinhClassAPI` is a Kotlin `object` (use `QinhClassAPI.INSTANCE` from Java). Add `QinhClass` to `depend` or `softdepend` in your `plugin.yml`.
 
@@ -125,6 +125,6 @@ This way the server owner tunes the EXP values in `exp.yml`, and your plugin onl
 ## 7. Notes
 
 - All methods should be called on the **main thread**. When EXP is settled from an async thread, the `additional_experience` bonus is skipped and a console notice is printed.
-- The player must be online. For offline players' data, use the `/qclass offline` command or read the database directly (see [Data Storage](./数据存储.md)).
-- To intercept / modify EXP or block class changes, listen to the [Events](./事件.md).
+- The player must be online. For offline players' data, use the `/qclass offline` command or read the database directly (see [Data Storage](data-storage.md)).
+- To intercept / modify EXP or block class changes, listen to the [Events](events.md).
 - Methods with default parameters (`awardExp`, `fireExp`, `allocateAttribute`) have no generated Java overloads; pass all arguments when calling from Java.

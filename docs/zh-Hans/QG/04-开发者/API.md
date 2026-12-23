@@ -1,6 +1,6 @@
 # QinhGemsAPI
 
-> 上一页：[总览界面与教程](../03-纹脉玩法/总览界面与教程.md)　·　下一页：[事件](./事件.md)
+> 上一页：[总览界面与教程](../03-veins/overview-gui-tutorial.md)　·　下一页：[事件](events.md)
 
 `com.qinhuai.gems.api.QinhGemsAPI` 是 QG 对外的稳定入口（Kotlin `object`，`API_VERSION = 1`）。在 `plugin.yml` 里把 `QinhGems` 写进 `depend` 或 `softdepend`。
 
@@ -54,7 +54,7 @@ Java 里通过 `QinhGemsAPI.INSTANCE.xxx(...)` 调用。
 | `mountedStatTotals(target)` / `mountedStatTotals(target, player)` | 宿主上所有宝石属性合计（带 player 时计入缩放等） |
 | `getGemSocketRate(gemItem)` / `setGemSocketRate(gemItem, rate)` | 读 / 写这颗宝石实例自带的镶嵌成功率（优先级最高） |
 | `transferSocketData(from, to[, enchantsPreserved])` | 把孔位数据原样复制到另一件物品（含灵魂绑定主人） |
-| `remountGemsTo(player, from, to[, enchantsPreserved])` | 装备进化时搬运宝石（规则见 [镶嵌与拆卸](../02-服主指南/镶嵌与拆卸.md)）；`canRemount()` 恒为 `true` |
+| `remountGemsTo(player, from, to[, enchantsPreserved])` | 装备进化时搬运宝石（规则见 [镶嵌与拆卸](../02-server-guide/socketing-unsocketing.md)）；`canRemount()` 恒为 `true` |
 | `salvageGems(player, target)` | 不走概率，把宿主上所有宝石取出成物品返回（扩孔石开的孔一并移除） |
 | `salvageGemsTo(player, target)` | 同上并直接放进玩家背包 |
 | `stripGemEnchants(target)` / `reapplyGemEnchants(target)` | 剥离 / 重新应用附魔宝石加的附魔 |
@@ -104,7 +104,7 @@ Java 里通过 `QinhGemsAPI.INSTANCE.xxx(...)` 调用。
 | `registerResonanceProvider` / `unregisterResonanceProvider` | 接管共鸣属性的结算 |
 | `registerAccessoryScanner(scanner)` / `unregisterAccessoryScanner(id)` | 注册饰品槽扫描器 |
 
-详见 [扩展接口](./扩展接口.md)。
+详见 [扩展接口](providers-extensions.md)。
 
 ---
 

@@ -1,7 +1,7 @@
 # Providers & Bridges
 
-> Previous: [Handler Development](./动作处理器开发.md)　·　Next: [Layers & Assembly](./层与装配.md)
-> Related: [Attributes & Values](../02-服主指南/属性与数值.md) · [Gem Sockets](../02-服主指南/宝石孔.md) · [Ecosystem Integration](./集成.md)
+> Previous: [Handler Development](handler-development.md)　·　Next: [Layers & Assembly](layers-assembly.md)
+> Related: [Attributes & Values](../02-server-guide/attributes-numbers.md) · [Gem Sockets](../02-server-guide/gem-sockets.md) · [Ecosystem Integration](integration.md)
 
 A **provider** is an "external-system payload" attached to an item definition; a **bridge** is an adapter that knows how to read one kind of payload. Together they let QI items carry data for any third-party system (attribute plugins, gem plugins, your own plugin) without QI itself having to understand what the data means.
 
@@ -64,7 +64,7 @@ my_sword:
 
 ### Merge order
 
-When a template is compiled, providers are merged in the order "fragments (in listed order) → `override.providers` → the item itself"; **for the same provider id, the later one replaces the earlier one entirely** (no field-level merge). Fragments and templates: [Fragments & Templates](../02-服主指南/碎片与模板.md).
+When a template is compiled, providers are merged in the order "fragments (in listed order) → `override.providers` → the item itself"; **for the same provider id, the later one replaces the earlier one entirely** (no field-level merge). Fragments and templates: [Fragments & Templates](../02-server-guide/fragments-templates.md).
 
 ### Providers are immutable
 
@@ -79,7 +79,7 @@ Providers belong to the item **definition**, not to a single item's instance dat
 
 | provider id | Read by | Purpose |
 |---|---|---|
-| `ap` | Combat layer (equipment stats), lore attribute lines, reforge preview | Item stats. Keys are QI attribute ids (e.g. `attack_damage`); values can be numbers, ranges or variable placeholders. The item's `base_*` base values are also merged in here at compile time. See [Attributes & Values](../02-服主指南/属性与数值.md). |
+| `ap` | Combat layer (equipment stats), lore attribute lines, reforge preview | Item stats. Keys are QI attribute ids (e.g. `attack_damage`); values can be numbers, ranges or variable placeholders. The item's `base_*` base values are also merged in here at compile time. See [Attributes & Values](../02-server-guide/attributes-numbers.md). |
 | `perm_effects` | Permanent potion effect sync | Permanent potion effects granted while equipped, e.g. `{"SPEED":1}`. |
 | `legendinlay` | Gem sockets (Legendinlay backend) | Set / slot / socket metadata. |
 | `magicgem` | Gem sockets (MagicGem backend) | Same as above, same format as `legendinlay`. |
@@ -179,7 +179,7 @@ On every item compile (generation or rebuild, unidentified items excluded), afte
 
 Hooks vs. event listeners: hooks don't go through the Bukkit event bus, are lighter to register, and have a fixed id that can be overwritten. QI ships one read-only observer hook, `qi_bridge_observer_demo`, which records the variable count, conflict count and provider list of the latest compile.
 
-Fields of `QinhItemCompiledEvent`: see [Events](./事件.md).
+Fields of `QinhItemCompiledEvent`: see [Events](events.md).
 
 ---
 
@@ -205,7 +205,7 @@ interface QinhExternalItemResolver {           // com.qinhuai.items.bridge
 QinhIntegrationRegistry.registerExternalResolver(resolver)
 ```
 
-The interface and the registry exist, and `/qi diagnose` lists registered resolvers, but in the current version QI does **not** call them when resolving an item's `material`. Item materials that reference external items (`ce:xxx`, `nexo:xxx`, `mi-SWORD-xxx`, etc.) all go through QinhCoreLib item source references — see [Item Source References](../../QCL/02-服主指南/物品源引用.md). If you want your item library to be referenceable from `material`, register an item source with CoreLib instead of implementing this interface.
+The interface and the registry exist, and `/qi diagnose` lists registered resolvers, but in the current version QI does **not** call them when resolving an item's `material`. Item materials that reference external items (`ce:xxx`, `nexo:xxx`, `mi-SWORD-xxx`, etc.) all go through QinhCoreLib item source references — see [Item Source References](../../QCL/02-server-guide/item-source-references.md). If you want your item library to be referenceable from `material`, register an item source with CoreLib instead of implementing this interface.
 
 ---
 
@@ -225,6 +225,6 @@ The interface and the registry exist, and `/qi diagnose` lists registered resolv
 
 ## Next steps
 
-- [Layers & Assembly](./层与装配.md) — layer patches, write domains, variable precedence
-- [Ecosystem Integration](./集成.md) — how gem / enhancement / skill plugins write data through QI
-- [Events](./事件.md)
+- [Layers & Assembly](layers-assembly.md) — layer patches, write domains, variable precedence
+- [Ecosystem Integration](integration.md) — how gem / enhancement / skill plugins write data through QI
+- [Events](events.md)

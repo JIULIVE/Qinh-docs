@@ -1,5 +1,5 @@
-> 上一页：[BetterHud 弹窗](../03-外部插件对接/BetterHud弹窗.md)　·　下一页：[物品API.md](./item-api.md)
-> 相关：[物品API.md](./item-api.md) · [脚本API.md](./script-api.md) · [经济API.md](./economy-api.md) · [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md) · [../05-参考/术语表.md](../05-reference/glossary.md)
+> 上一页：[BetterHud 弹窗](../03-external-plugins/betterhud-popups.md)　·　下一页：[物品API.md](item-api.md)
+> 相关：[物品API.md](item-api.md) · [脚本API.md](script-api.md) · [经济API.md](economy-api.md) · [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md) · [../05-参考/术语表.md](../05-reference/glossary.md)
 
 # 🧭 开发者 API 概览
 
@@ -195,8 +195,8 @@ public void reward(Player player) {
 
 ## 📚 继续阅读
 
-- [物品API.md](./item-api.md) —— `ItemManagerAPI` 全方法、`ItemModule` 实现、Groovy 外部物品模块、物品元数据读写。
-- [脚本API.md](./script-api.md) —— `QinhScriptBridge` / `qcl` / `ctx`、从宿主调脚本传变量、沙箱。
-- [经济API.md](./economy-api.md) —— `EconomyBridge` 全方法、三后端差异、错误码处理。
+- [物品API.md](item-api.md) —— `ItemManagerAPI` 全方法、`ItemModule` 实现、Groovy 外部物品模块、物品元数据读写。
+- [脚本API.md](script-api.md) —— `QinhScriptBridge` / `qcl` / `ctx`、从宿主调脚本传变量、沙箱。
+- [经济API.md](economy-api.md) —— `EconomyBridge` 全方法、三后端差异、错误码处理。
 - [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md) —— 统一物品源接的是哪些外部物品插件。
 - [../05-参考/术语表.md](../05-reference/glossary.md) —— 名词速查。

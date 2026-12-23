@@ -1,4 +1,4 @@
-> Previous: [Module System](./模块系统.md)　·　Next: [Structures & Placed Blocks](./结构与方块追踪.md)
+> Previous: [Module System](module-system.md)　·　Next: [Structures & Placed Blocks](structures-placed-blocks.md)
 
 # ⚔️ Combat Events & Damage API
 
@@ -133,6 +133,6 @@ New in `AttributeRegistry`: `isParentKey(key)`, `parentKeyOf(child)`, `childrenO
 
 ## 📖 Further reading
 
-- [Mitigations & On-Hit Effects](../02-服主指南/减伤与命中特效.md): the server-owner config behind these events
-- [BetterHud Popups](../03-外部插件对接/BetterHud弹窗.md): driving the HUD from the same events
-- [Ecosystem Extension API](./生态扩展API.md)
+- [Mitigations & On-Hit Effects](../02-server-guide/mitigations-on-hit-effects.md): the server-owner config behind these events
+- [BetterHud Popups](../03-external-plugins/betterhud-popups.md): driving the HUD from the same events
+- [Ecosystem Extension API](ecosystem-extension-api.md)

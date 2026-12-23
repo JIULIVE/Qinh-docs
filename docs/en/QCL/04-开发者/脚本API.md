@@ -1,5 +1,5 @@
-> Previous: [物品API.md](./item-api.md)　·　Next: [经济API.md](./economy-api.md)
-> Related: [API概览.md](./api-overview.md) · [物品API.md](./item-api.md) · [经济API.md](./economy-api.md) · [../02-服主指南/脚本入门.md](../02-server-guide/scripting-intro.md)
+> Previous: [物品API.md](item-api.md)　·　Next: [经济API.md](economy-api.md)
+> Related: [API概览.md](api-overview.md) · [物品API.md](item-api.md) · [经济API.md](economy-api.md) · [../02-服主指南/脚本入门.md](../02-server-guide/scripting-intro.md)
 
 # 📜 Script API
 
@@ -296,6 +296,6 @@ Once registered, referencing `<namespace>:xxx.js` looks for the script in your p
 
 ## 📚 Further reading
 
-- [经济API.md](./economy-api.md) — the full economy facade behind `qcl.economyHas/Withdraw/Deposit` in scripts.
-- [物品API.md](./item-api.md) — the item facade behind `qcl.itemParse/itemGive`.
+- [经济API.md](economy-api.md) — the full economy facade behind `qcl.economyHas/Withdraw/Deposit` in scripts.
+- [物品API.md](item-api.md) — the item facade behind `qcl.itemParse/itemGive`.
 - [../02-服主指南/脚本入门.md](../02-server-guide/scripting-intro.md) — server-owner-oriented script writing.

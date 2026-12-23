@@ -4,7 +4,7 @@
 
 ## 本节内容
 
-- 📘 [QinhForgeAPI](./API.md)
-- 📡 [事件大全](./事件.md)
-- 🔣 [PlaceholderAPI 占位符](./占位符.md)
-- 🗄️ [数据存储](./数据存储.md)
+- 📘 [QinhForgeAPI](api.md)
+- 📡 [事件大全](events.md)
+- 🔣 [PlaceholderAPI 占位符](placeholders.md)
+- 🗄️ [数据存储](data-storage.md)

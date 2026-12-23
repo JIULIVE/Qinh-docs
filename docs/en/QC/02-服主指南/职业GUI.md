@@ -1,8 +1,8 @@
 # Class GUI (gui/*.yml)
 
-> Previous: [Level-Up Effects](./升级特效.md)　·　Next: [Party & EXP Sharing](../03-组队与成长/组队与经验分享.md)
+> Previous: [Level-Up Effects](level-up-effects.md)　·　Next: [Party & EXP Sharing](../03-party-progression/party-exp-sharing.md)
 
-All QC GUIs are yml files running on QinhCoreLib's custom GUI framework: slots, materials, names, lore and button actions are all customizable. For the general syntax (`items` slot notation, `click-actions`, `pagination`), see [QCL Custom GUI](../../QCL/02-服主指南/自定义GUI.md) and [GUI Actions & Conditions Cheat Sheet](../../QCL/02-服主指南/GUI动作与条件速查.md). This page only covers the QC-specific parts.
+All QC GUIs are yml files running on QinhCoreLib's custom GUI framework: slots, materials, names, lore and button actions are all customizable. For the general syntax (`items` slot notation, `click-actions`, `pagination`), see [QCL Custom GUI](../../QCL/02-server-guide/custom-gui.md) and [GUI Actions & Conditions Cheat Sheet](../../QCL/02-server-guide/gui-actions-conditions.md). This page only covers the QC-specific parts.
 
 ---
 
@@ -16,7 +16,7 @@ All QC GUIs are yml files running on QinhCoreLib's custom GUI framework: slots, 
 | `gui/attributes.yml` | `attributes` | `/qclass attributes` | Attribute point allocation |
 | `gui/spec.yml` | `spec` | `/qclass spec` | Specialization selection |
 | `gui/professions.yml` | `professions` | `/qclass professions` | Profession overview |
-| `gui/skilltree.yml` | — | `/qclass tree` | Skill tree (separate layout format, see [Skill Trees](./技能树.md#layout)) |
+| `gui/skilltree.yml` | — | `/qclass tree` | Skill tree (separate layout format, see [Skill Trees](skill-trees.md#layout)) |
 
 - Each file's **top-level key = menu id**, and QC opens menus by id. If you rename a top-level key, the corresponding command can no longer find the menu (message "菜单 'xxx' 未配置" — menu 'xxx' is not configured).
 - Other yml files in the `gui/` directory are also loaded; their top-level keys can be targets of `open:<id>`.

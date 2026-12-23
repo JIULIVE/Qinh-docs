@@ -4,12 +4,12 @@
 
 ## 本节内容
 
-- 🧭 [纹脉总览](./概览.md)
-- 📜 [纹的定义](./纹的定义.md)
-- 🎰 [抽取表与蕴纹](./抽取表与蕴纹.md)
-- ✨ [点亮与阶位](./点亮与阶位.md)
-- 🎯 [定纹与纹谱](./定纹与纹谱.md)
-- 🪨 [璞玉与琢玉](./璞玉与琢玉.md)
-- 🌫️ [浊纹与兜底](./浊纹与兜底.md)
-- 🛡️ [职业纹](./职业纹.md)
-- 📖 [总览界面与教程](./总览界面与教程.md)
+- 🧭 [纹脉总览](veins-overview.md)
+- 📜 [纹的定义](vein-definitions.md)
+- 🎰 [抽取表与蕴纹](roll-tables-innate-veins.md)
+- ✨ [点亮与阶位](lighting-up-stages.md)
+- 🎯 [定纹与纹谱](focus-vein-codex.md)
+- 🪨 [璞玉与琢玉](raw-jade-carving.md)
+- 🌫️ [浊纹与兜底](murky-veins-floors.md)
+- 🛡️ [职业纹](class-veins.md)
+- 📖 [总览界面与教程](overview-gui-tutorial.md)

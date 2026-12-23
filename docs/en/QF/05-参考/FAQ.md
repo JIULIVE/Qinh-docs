@@ -1,19 +1,19 @@
 # FAQ
 
-> Previous: [Troubleshooting](./诊断排错.md)　·　Next: [Glossary](./术语表.md)
+> Previous: [Troubleshooting](troubleshooting.md)　·　Next: [Glossary](glossary.md)
 
 ---
 
 ## Scope and routes
 
 **Q: What's the difference between QF and QinhStrengthen?**
-A: QF handles "**making things from materials**" and "**working on gear**" (reforge, repair, identify, disassemble, assembly, reskin); QSt handles the "**+N**" (enhancement star level and success rate). The typical loop: forge a base item with QF → enhance it with QSt → socket gems with QG. QF keeps the QSt star level when reforging. See [Overview](../01-入门/概览.md).
+A: QF handles "**making things from materials**" and "**working on gear**" (reforge, repair, identify, disassemble, assembly, reskin); QSt handles the "**+N**" (enhancement star level and success rate). The typical loop: forge a base item with QF → enhance it with QSt → socket gems with QG. QF keeps the QSt star level when reforging. See [Overview](../01-getting-started/overview.md).
 
 **Q: Do I have to choose between GUI forging and immersive forging?**
-A: No. The two routes coexist without nesting into each other, and they read the same set of recipes. Give the main city a blacksmith NPC, and let players build their own furnaces in the survival world. See [Two Routes Overview](../03-工坊与沉浸式/概览.md).
+A: No. The two routes coexist without nesting into each other, and they read the same set of recipes. Give the main city a blacksmith NPC, and let players build their own furnaces in the survival world. See [Two Routes Overview](../03-workshop-immersive/two-routes-overview.md).
 
 **Q: Can QF create blacksmith NPCs itself?**
-A: No, and there are no plans to. Create the NPC with Citizens / Typewriter and bind a command like `qf open workshop <p>` to it. See [Station Binding & NPCs](../03-工坊与沉浸式/站点绑定与NPC.md).
+A: No, and there are no plans to. Create the NPC with Citizens / Typewriter and bind a command like `qf open workshop <p>` to it. See [Station Binding & NPCs](../03-workshop-immersive/station-binding-npcs.md).
 
 **Q: Why can't I just click a button to forge after right-clicking the furnace core?**
 A: That's intentional — otherwise building a furnace would be pointless. By default the core opens the read-only forge guide. If you really want a button GUI, set `immersive.core-action: classic` or enable `immersive.guide.classic-button`.
@@ -26,7 +26,7 @@ A: Yes. Just use references like `vanilla:` / `mmoitems:` for materials and outp
 ## Recipes and forging
 
 **Q: What's the difference between `output.amount: 4` and batch forging 4 times?**
-A: The former produces 4 items in one forge and only charges one set of materials; the latter is 4 complete forges and charges 4 sets. The two can be combined. See [Stations & Recipes](../02-服主指南/锻造站与配方.md).
+A: The former produces 4 items in one forge and only charges one set of materials; the latter is 4 complete forges and charges 4 sets. The two can be combined. See [Stations & Recipes](../02-server-guide/stations-recipes.md).
 
 **Q: Is `chance: 1` 1%?**
 A: **No**, it's 100%. Numbers greater than 1 are read as percentages, and 1 is exactly "guaranteed". For 1%, write `0.01` or `"1%"`. Note that `chance` in the global disassemble table only accepts decimals from 0 to 1.
@@ -45,7 +45,7 @@ A: Yes. Use `blueprint_once:<recipe>` for drops and `blueprint_keep:<recipe>` fo
 ## Quality and immersive
 
 **Q: My material is clearly of a rare quality, so why is the quality score 0?**
-A: The keys in `quality-scores` must be spelled exactly like the quality field values in the item library; QI items read the variable set by `quality-variable` (default is `rarity`; to use QI's `tier` you must explicitly write `quality-variable: tier`). See [Quality & Flexible Recipes](../02-服主指南/品质与柔性投料.md).
+A: The keys in `quality-scores` must be spelled exactly like the quality field values in the item library; QI items read the variable set by `quality-variable` (default is `rarity`; to use QI's `tier` you must explicitly write `quality-variable: tier`). See [Quality & Flexible Recipes](../02-server-guide/quality-flexible-recipes.md).
 
 **Q: Is immersive forging stronger than GUI forging?**
 A: For the same recipe, immersive forging additionally has furnace heat (adds to the quality score), the flame multiplier (multiplies stats), the strike rhythm bonus, and the extra bonus from perfect strikes in strike stats. These only matter for recipes that have `quality` + `generate`.

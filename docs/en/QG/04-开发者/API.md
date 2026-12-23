@@ -1,6 +1,6 @@
 # QinhGemsAPI
 
-> Previous: [Overview GUI & Tutorial](../03-纹脉玩法/总览界面与教程.md)　·　Next: [Events](./事件.md)
+> Previous: [Overview GUI & Tutorial](../03-veins/overview-gui-tutorial.md)　·　Next: [Events](events.md)
 
 `com.qinhuai.gems.api.QinhGemsAPI` is QG's stable public entry point (a Kotlin `object`, `API_VERSION = 1`). Add `QinhGems` to `depend` or `softdepend` in your `plugin.yml`.
 
@@ -54,7 +54,7 @@ From Java, call it via `QinhGemsAPI.INSTANCE.xxx(...)`.
 | `mountedStatTotals(target)` / `mountedStatTotals(target, player)` | Totals of all gem stats on the host (with player, scaling etc. is included) |
 | `getGemSocketRate(gemItem)` / `setGemSocketRate(gemItem, rate)` | Reads / writes this gem instance's own socketing success rate (highest priority) |
 | `transferSocketData(from, to[, enchantsPreserved])` | Copies socket data as-is to another item (including the soulbind owner) |
-| `remountGemsTo(player, from, to[, enchantsPreserved])` | Moves gems over when gear evolves (rules in [Socketing & Unsocketing](../02-服主指南/镶嵌与拆卸.md)); `canRemount()` is always `true` |
+| `remountGemsTo(player, from, to[, enchantsPreserved])` | Moves gems over when gear evolves (rules in [Socketing & Unsocketing](../02-server-guide/socketing-unsocketing.md)); `canRemount()` is always `true` |
 | `salvageGems(player, target)` | Without any probability roll, takes all gems off the host and returns them as items (sockets opened by socket-granting gems are removed too) |
 | `salvageGemsTo(player, target)` | Same as above, and puts them directly into the player's inventory |
 | `stripGemEnchants(target)` / `reapplyGemEnchants(target)` | Strips / reapplies enchantments added by enchantment gems |
@@ -104,7 +104,7 @@ From Java, call it via `QinhGemsAPI.INSTANCE.xxx(...)`.
 | `registerResonanceProvider` / `unregisterResonanceProvider` | Take over settlement of resonance stats |
 | `registerAccessoryScanner(scanner)` / `unregisterAccessoryScanner(id)` | Register an accessory slot scanner |
 
-See [Providers & Extensions](./扩展接口.md) for details.
+See [Providers & Extensions](providers-extensions.md) for details.
 
 ---
 

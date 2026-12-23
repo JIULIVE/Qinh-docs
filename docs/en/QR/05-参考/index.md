@@ -4,11 +4,11 @@ Quick reference — commands, permissions, config.yml, bundled content, resource
 
 ## In this section
 
-- ⌨️ [Commands](./commands)
-- 🔑 [Permissions](./permissions)
-- ⚙️ [Config](./config)
-- 📋 [Bundled Content](./bundled-content)
-- 🗃️ [Resource Files](./resource-files)
-- 🚑 [Troubleshooting](./troubleshooting)
-- ❓ [FAQ](./faq)
-- 📖 [Glossary](./glossary)
+- ⌨️ [Commands](commands)
+- 🔑 [Permissions](permissions)
+- ⚙️ [Config](config)
+- 📋 [Bundled Content](bundled-content)
+- 🗃️ [Resource Files](resource-files)
+- 🚑 [Troubleshooting](troubleshooting)
+- ❓ [FAQ](faq)
+- 📖 [Glossary](glossary)

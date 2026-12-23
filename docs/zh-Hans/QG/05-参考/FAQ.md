@@ -1,6 +1,6 @@
 # FAQ
 
-> 上一页：[诊断与排错](./诊断排错.md)　·　下一页：[术语表](./术语表.md)
+> 上一页：[诊断与排错](troubleshooting.md)　·　下一页：[术语表](glossary.md)
 
 ---
 
@@ -26,7 +26,7 @@ QG 负责「装备上有哪些孔、镶了什么」的孔位区块（`socket.hos
 - 宝石写 `color: ""`，变成不挑孔的无色宝石（纹脉示例宝石就是这样）；
 - 两套并存：有色宝石走「凑颜色」玩法，蕴纹宝石不挑孔。
 
-详见 [孔位与孔色](../02-服主指南/孔位与孔色.md)。
+详见 [孔位与孔色](../02-server-guide/sockets-colors.md)。
 
 **Q：拆下宝石后孔还在吗？**
 
@@ -34,7 +34,7 @@ QG 负责「装备上有哪些孔、镶了什么」的孔位区块（`socket.hos
 
 **Q：孔会坏吗？**
 
-默认不会。破损孔和修复功能都默认关闭，开启方法见 [镶嵌与拆卸](../02-服主指南/镶嵌与拆卸.md)。
+默认不会。破损孔和修复功能都默认关闭，开启方法见 [镶嵌与拆卸](../02-server-guide/socketing-unsocketing.md)。
 
 ---
 
@@ -42,15 +42,15 @@ QG 负责「装备上有哪些孔、镶了什么」的孔位区块（`socket.hos
 
 **Q：宝石写 `attack_damage: { base: 5, per: 2 }`，为什么镶上去是 +7？**
 
-宝石出生就是 1 级，数值 = `base + per × 等级`，1 级就已经带了一份 `per`。详见 [宝石属性与成长](../02-服主指南/宝石属性与成长.md)。
+宝石出生就是 1 级，数值 = `base + per × 等级`，1 级就已经带了一份 `per`。详见 [宝石属性与成长](../02-server-guide/gem-stats-scaling.md)。
 
 **Q：宝石属性会随装备强化变强吗？**
 
-默认不会。要在 `config.yml` 打开 `scaling.enabled`，见 [宝石属性与成长](../02-服主指南/宝石属性与成长.md)。
+默认不会。要在 `config.yml` 打开 `scaling.enabled`，见 [宝石属性与成长](../02-server-guide/gem-stats-scaling.md)。
 
 **Q：同一件装备上能镶几颗同类宝石？**
 
-看宝石定义的 `max` / `max-group`，以及 `restrict` 分组限制，见 [物品分组与镶嵌限制](../02-服主指南/物品分组与镶嵌限制.md)。
+看宝石定义的 `max` / `max-group`，以及 `restrict` 分组限制，见 [物品分组与镶嵌限制](../02-server-guide/item-groups-restrictions.md)。
 
 ---
 
@@ -70,15 +70,15 @@ QG 负责「装备上有哪些孔、镶了什么」的孔位区块（`socket.hos
 
 **Q：琢玉要钱吗？**
 
-默认免费（`veins.jade.cost.amount: 0`）。想收费改这里，见 [璞玉与琢玉](../03-纹脉玩法/璞玉与琢玉.md)。
+默认免费（`veins.jade.cost.amount: 0`）。想收费改这里，见 [璞玉与琢玉](../03-veins/raw-jade-carving.md)。
 
 **Q：浊纹会把玩家血扣到 0 吗？**
 
-不会。浊纹的负属性受 QinhCoreLib 1.4.0+ 的属性下限兜底：生命最低 10、移速最低 0.05，可在 QCL 的 `attributes.yml` 改，设成 0 = 不兜底。兜底只管 QCL 自己加的属性修正，药水效果不受影响；也不会把玩家抬到高于原本的基础值。见 [浊纹与兜底](../03-纹脉玩法/浊纹与兜底.md)。
+不会。浊纹的负属性受 QinhCoreLib 1.4.0+ 的属性下限兜底：生命最低 10、移速最低 0.05，可在 QCL 的 `attributes.yml` 改，设成 0 = 不兜底。兜底只管 QCL 自己加的属性修正，药水效果不受影响；也不会把玩家抬到高于原本的基础值。见 [浊纹与兜底](../03-veins/murky-veins-floors.md)。
 
 **Q：没装职业插件，职业纹会怎样？**
 
-没装 PlaceholderAPI 时条件一律放行；装了 PlaceholderAPI 但没装职业插件时，职业纹的 `==` 条件不成立，这条纹不会点亮。见 [职业纹](../03-纹脉玩法/职业纹.md)。
+没装 PlaceholderAPI 时条件一律放行；装了 PlaceholderAPI 但没装职业插件时，职业纹的 `==` 条件不成立，这条纹不会点亮。见 [职业纹](../03-veins/class-veins.md)。
 
 ---
 
@@ -86,7 +86,7 @@ QG 负责「装备上有哪些孔、镶了什么」的孔位区块（`socket.hos
 
 **Q：怎么做一个「宝石匠」NPC？**
 
-QG 自己不做 NPC。用 Citizens 或 Typewriter 给 NPC 绑定**以玩家身份执行**的命令，例如 `/qgem socket`、`/qgem carve`、`/qgem veins`。玩家需要 `qinhgems.use` 权限（默认所有人都有），见 [权限节点](./权限.md)。
+QG 自己不做 NPC。用 Citizens 或 Typewriter 给 NPC 绑定**以玩家身份执行**的命令，例如 `/qgem socket`、`/qgem carve`、`/qgem veins`。玩家需要 `qinhgems.use` 权限（默认所有人都有），见 [权限节点](permissions.md)。
 
 **Q：能不用界面、全程在背包里操作吗？**
 

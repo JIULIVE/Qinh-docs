@@ -1,6 +1,6 @@
 # FAQ — Frequently Asked Questions
 
-> Belongs to: [Reference](./commands.md)　·　Related: [Diagnostics & Troubleshooting](./diagnostics.md) · [Validation Error Quick Reference](./validation-errors.md)
+> Belongs to: [Reference](commands.md)　·　Related: [Diagnostics & Troubleshooting](diagnostics.md) · [Validation Error Quick Reference](validation-errors.md)
 
 A collection of common pitfalls scattered across pages, gathered into Q&A form. Grouped by topic — click the links for details.
 
@@ -108,7 +108,7 @@ A: No. `scan-containers` deep-scans shulker boxes (8 layers).
 A: Changes are discarded. The working copy is not persisted automatically — you must click save (slot 53).
 
 **Q: Save reports a validation error?**
-A: Fix it as prompted. See [Validation Error Quick Reference](./validation-errors.md).
+A: Fix it as prompted. See [Validation Error Quick Reference](validation-errors.md).
 
 **Q: Left-clicking an item doesn't enter editing?**
 A: In the browser, **right-click** to edit; left-click takes it into your inventory. Or use `/qi editor <ID>` to go there directly.
@@ -140,15 +140,15 @@ A: See the ready-made code in the [API Recipe Collection](../04-developer/api-re
 
 ## Still not solved?
 
-1. `/qi diagnose` to view subsystem status → [Diagnostics & Troubleshooting](./diagnostics.md)
-2. `/qi problems` to view the specific error → [Validation Error Quick Reference](./validation-errors.md)
-3. Browse the [Glossary](./glossary.md) to confirm terms
+1. `/qi diagnose` to view subsystem status → [Diagnostics & Troubleshooting](diagnostics.md)
+2. `/qi problems` to view the specific error → [Validation Error Quick Reference](validation-errors.md)
+3. Browse the [Glossary](glossary.md) to confirm terms
 4. Contact the QI author
 
 ---
 
 ## Next Step
 
-- [Diagnostics & Troubleshooting](./diagnostics.md)
-- [Validation Error Quick Reference](./validation-errors.md)
-- [Glossary](./glossary.md)
+- [Diagnostics & Troubleshooting](diagnostics.md)
+- [Validation Error Quick Reference](validation-errors.md)
+- [Glossary](glossary.md)

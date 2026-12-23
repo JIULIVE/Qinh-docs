@@ -4,8 +4,8 @@ For developers and integration setup: `QinhClassAPI`, the 7 events, PlaceholderA
 
 ## In This Section
 
-- 📘 [QinhClassAPI](./API.md)
-- 📡 [Events](./事件.md)
-- 🔣 [PlaceholderAPI Placeholders](./占位符.md)
-- 🔗 [Ecosystem Integration](./生态对接.md)
-- 🗄️ [Data Storage](./数据存储.md)
+- 📘 [QinhClassAPI](api.md)
+- 📡 [Events](events.md)
+- 🔣 [PlaceholderAPI Placeholders](placeholders.md)
+- 🔗 [Ecosystem Integration](ecosystem-integration.md)
+- 🗄️ [Data Storage](data-storage.md)

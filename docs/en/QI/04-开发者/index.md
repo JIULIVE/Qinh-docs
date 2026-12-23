@@ -10,16 +10,16 @@ Suggested reading order: start with **API Overview** for dependency setup and en
 
 ## In this section
 
-- 📘 [API Overview](./api-overview) — How to depend on QI at compile time, where the entry point is, how the API is layered.
-- 📒 [API Reference](./api-reference) — Every `QinhItemsAPI` method signature: checks, definition lookup, soulbinding, use validation.
-- 🍳 [API Recipes](./api-recipes) — Drop-in complete code for common needs like marketplace listing and drop delivery.
-- 📡 [Events](./events) — Each Bukkit event QI fires, with trigger timing, fields, and cancellability.
-- 🔧 [Handler Development](./handler-development) — Use `QinhActionHandler` to put if/switch logic in code while YAML just passes a payload.
-- 🌉 [Providers & Bridges](./providers-bridges) — The opaque Provider payload model and the bridge that reads it, carrying third-party data without coupling.
-- 🧱 [Layers & Assembly](./layers-assembly) — The layer patch mechanism and the "template + instance + layers" pipeline that builds the ItemStack.
-- 👂 [Event Examples](./event-examples) — A complete, usable Java listener and typical use case for each event.
-- 🔗 [Integration](./integration) — The `QinhIntegrationRegistry` architecture and the three built-in integrations (QinhSkills / Legendinlay / MagicGem).
-- 🛠️ [Integration Howto](./integration-howto) — Per-plugin steps from install to verification (AttributePlus and more).
-- 🔀 [Cross-module Integration](./cross-module-integration) — Data flow and responsibility split across QCL / QI / QS / AP.
-- 🔁 [Import & Export](./import-export) — Importing from MMOItems / NeigeItems, plus `.qipack` export/import.
-- 📤 [Import/Export Howto](./import-export-howto) — Full migration steps, field-mapping tables, and reading dry-run output.
+- 📘 [API Overview](api-overview) — How to depend on QI at compile time, where the entry point is, how the API is layered.
+- 📒 [API Reference](api-reference) — Every `QinhItemsAPI` method signature: checks, definition lookup, soulbinding, use validation.
+- 🍳 [API Recipes](api-recipes) — Drop-in complete code for common needs like marketplace listing and drop delivery.
+- 📡 [Events](events) — Each Bukkit event QI fires, with trigger timing, fields, and cancellability.
+- 🔧 [Handler Development](handler-development) — Use `QinhActionHandler` to put if/switch logic in code while YAML just passes a payload.
+- 🌉 [Providers & Bridges](providers-bridges) — The opaque Provider payload model and the bridge that reads it, carrying third-party data without coupling.
+- 🧱 [Layers & Assembly](layers-assembly) — The layer patch mechanism and the "template + instance + layers" pipeline that builds the ItemStack.
+- 👂 [Event Examples](event-examples) — A complete, usable Java listener and typical use case for each event.
+- 🔗 [Integration](integration) — The `QinhIntegrationRegistry` architecture and the three built-in integrations (QinhSkills / Legendinlay / MagicGem).
+- 🛠️ [Integration Howto](integration-howto) — Per-plugin steps from install to verification (AttributePlus and more).
+- 🔀 [Cross-module Integration](cross-module-integration) — Data flow and responsibility split across QCL / QI / QS / AP.
+- 🔁 [Import & Export](import-export) — Importing from MMOItems / NeigeItems, plus `.qipack` export/import.
+- 📤 [Import/Export Howto](import-export-howto) — Full migration steps, field-mapping tables, and reading dry-run output.

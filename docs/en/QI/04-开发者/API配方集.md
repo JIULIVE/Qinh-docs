@@ -1,6 +1,6 @@
 # API Recipe Collection (Scenario-Based Code)
 
-> Belongs to: [Developers](./api-overview.md)　·　Related: [API Reference](./api-reference.md) · [Events](./events.md) · [Integration Hands-On](./integration-howto.md)
+> Belongs to: [Developers](api-overview.md)　·　Related: [API Reference](api-reference.md) · [Events](events.md) · [Integration Hands-On](integration-howto.md)
 
 Turn common third-party needs into **complete, ready-to-use code recipes**. Entry point `com.qinhuai.items.api.QinhItemsAPI`, Java uses `.INSTANCE`.
 
@@ -117,7 +117,7 @@ when (result) {
 ```
 
 ::: warning Caution
-⚠️ Variable keys in a layer patch **cannot use attribute semantic names** (`attack_damage` and the like are rejected by the semantic red line). To add attributes, go through a [Provider](./providers-bridges.md). Attributes should be expressed by your enhancement system via an AP source or the item template. For write-domain rules see [Layers and Assembly](./layers-assembly.md#3-写域策略writedomainpolicy).
+⚠️ Variable keys in a layer patch **cannot use attribute semantic names** (`attack_damage` and the like are rejected by the semantic red line). To add attributes, go through a [Provider](providers-bridges.md). Attributes should be expressed by your enhancement system via an AP source or the item template. For write-domain rules see [Layers and Assembly](layers-assembly.md#3-写域策略writedomainpolicy).
 :::
 
 Read back a layer value:
@@ -197,7 +197,7 @@ public void onUseCheck(QinhItemUseCheckEvent e) {
 }
 ```
 
-Configure it on the item like this: `options.restrictions: ["class:Warrior"]`. For the full event list see [Events](./events.md).
+Configure it on the item like this: `options.restrictions: ["class:Warrior"]`. For the full event list see [Events](events.md).
 
 ---
 
@@ -230,7 +230,7 @@ QinhItemsAPI.actions().registerPayloadSchema("myplugin:teleport_home") {
 }
 ```
 
-Reference it in YAML: `- handler: myplugin:teleport_home / payload: "..."`. See [Action Handler Development](./handler-development.md) for details.
+Reference it in YAML: `- handler: myplugin:teleport_home / payload: "..."`. See [Action Handler Development](handler-development.md) for details.
 
 ---
 
@@ -250,12 +250,12 @@ Reference it in YAML: `- handler: myplugin:teleport_home / payload: "..."`. See 
 | Get providers | `getProviders(item)` |
 | Refresh equipment attributes | `combat().refreshEquipmentAttributes` |
 
-For full signatures see [API Reference](./api-reference.md).
+For full signatures see [API Reference](api-reference.md).
 
 ---
 
 ## Next steps
 
-- [API Reference](./api-reference.md): all method signatures
-- [Events](./events.md): lifecycle hooks you can listen to
-- [Integration Hands-On](./integration-howto.md): connecting external plugins
+- [API Reference](api-reference.md): all method signatures
+- [Events](events.md): lifecycle hooks you can listen to
+- [Integration Hands-On](integration-howto.md): connecting external plugins

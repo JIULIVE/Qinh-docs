@@ -1,10 +1,10 @@
 # 对接 QinhClass
 
-> 上一页：[对接 QinhCoreLib](./对接QinhCoreLib.md)　·　下一页：[对接其他物品插件](./对接其他物品插件.md)
+> 上一页：[对接 QinhCoreLib](qinhcorelib-integration.md)　·　下一页：[对接其他物品插件](other-item-plugins.md)
 
 QinhClass（QC）是职业 / 等级插件。装上它之后，玩家的技能**获取、升级、装配、法力**都可以交给职业系统管理，QS 只负责施放。QC 通过 QS 的公开 API 对接，QS 不需要任何额外配置。
 
-> QC 侧的配置（职业技能表、技能树、技能槽、资源池）见 [QinhClass 文档](../../QC/README.md)。本页讲 QS 这一侧会看到什么。
+> QC 侧的配置（职业技能表、技能树、技能槽、资源池）见 [QinhClass 文档](../../QC/index.md)。本页讲 QS 这一侧会看到什么。
 
 ---
 
@@ -35,7 +35,7 @@ QinhClass（QC）是职业 / 等级插件。装上它之后，玩家的技能**�
 所以装了 QC 之后：
 
 - **别再用 `/qs unlock` / `/qs lock` 手动管理职业技能**，QC 下次刷新时会按职业规则改回去；
-- 职业以外的技能（任务奖励、武器技能等）依然可以用 QS 的命令或 [武器技能自动解锁](../02-服主指南/武器技能自动解锁.md) 管理。
+- 职业以外的技能（任务奖励、武器技能等）依然可以用 QS 的命令或 [武器技能自动解锁](../02-server-guide/weapon-skill-auto-unlock.md) 管理。
 
 ---
 
@@ -51,7 +51,7 @@ conflicts: [shield]             # 互斥：不能和 shield 同时装备
 hidden: false                   # 是否在技能列表界面隐藏（由前端决定如何使用）
 ```
 
-QS 不执行这些限制。字段写法见 [技能定义全字段](../02-服主指南/技能定义全字段.md)。
+QS 不执行这些限制。字段写法见 [技能定义全字段](../02-server-guide/skill-definition-fields.md)。
 
 ---
 
@@ -63,13 +63,13 @@ QC 把职业资源池（`mana`、`stamina` 等）的**上限**和**当前值**�
 - 动作栏和 `%qinhskills_mana_max%` 显示的上限来自 QC 推送；
 - 回复速度、战斗中是否回复都在 QC 的资源池里配置。
 
-没装 QC 时 QS 不会回复资源，见 [消耗 / 条件 / 变量](../02-服主指南/消耗条件与变量.md)。
+没装 QC 时 QS 不会回复资源，见 [消耗 / 条件 / 变量](../02-server-guide/cost-conditions-variables.md)。
 
 ---
 
 ## 五、技能槽与按键
 
-QC 绑定的槽位号就是 QS 按键槽的数字键：`/qclass bind 1 fire_wave` 后，潜行 + 数字键 1 放出 `fire_wave`。详见 [按键槽与滚轮施法](../02-服主指南/按键槽与滚轮.md)。
+QC 绑定的槽位号就是 QS 按键槽的数字键：`/qclass bind 1 fire_wave` 后，潜行 + 数字键 1 放出 `fire_wave`。详见 [按键槽与滚轮施法](../02-server-guide/key-slots-scroll-wheel.md)。
 
 ---
 

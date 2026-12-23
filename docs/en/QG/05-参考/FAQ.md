@@ -1,6 +1,6 @@
 # FAQ
 
-> Previous: [Troubleshooting](./诊断排错.md)　·　Next: [Glossary](./术语表.md)
+> Previous: [Troubleshooting](troubleshooting.md)　·　Next: [Glossary](glossary.md)
 
 ---
 
@@ -26,7 +26,7 @@ This is the old socket color system: with `socket.drill.color: random`, drills o
 - Write `color: ""` on the gem, making it an uncolored gem that fits any socket (the example vein gems do this);
 - Run both systems side by side: colored gems use the "match the colors" gameplay, vein gems fit any socket.
 
-See [Sockets & Colors](../02-服主指南/孔位与孔色.md).
+See [Sockets & Colors](../02-server-guide/sockets-colors.md).
 
 **Q: Does the socket remain after a gem is removed?**
 
@@ -34,7 +34,7 @@ Yes. Sockets belong to the gear; removing a gem only empties it. The only except
 
 **Q: Can sockets break?**
 
-Not by default. Broken sockets and repair are both off by default; see [Socketing & Unsocketing](../02-服主指南/镶嵌与拆卸.md) for how to enable them.
+Not by default. Broken sockets and repair are both off by default; see [Socketing & Unsocketing](../02-server-guide/socketing-unsocketing.md) for how to enable them.
 
 ---
 
@@ -42,15 +42,15 @@ Not by default. Broken sockets and repair are both off by default; see [Socketin
 
 **Q: My gem has `attack_damage: { base: 5, per: 2 }`; why does it give +7 when socketed?**
 
-A gem is born at level 1, and value = `base + per × level`, so level 1 already includes one `per`. See [Gem Stats & Scaling](../02-服主指南/宝石属性与成长.md).
+A gem is born at level 1, and value = `base + per × level`, so level 1 already includes one `per`. See [Gem Stats & Scaling](../02-server-guide/gem-stats-scaling.md).
 
 **Q: Do gem stats grow as the gear is strengthened?**
 
-Not by default. Turn on `scaling.enabled` in `config.yml`; see [Gem Stats & Scaling](../02-服主指南/宝石属性与成长.md).
+Not by default. Turn on `scaling.enabled` in `config.yml`; see [Gem Stats & Scaling](../02-server-guide/gem-stats-scaling.md).
 
 **Q: How many gems of the same kind can one piece of gear hold?**
 
-It depends on the gem definition's `max` / `max-group`, plus `restrict` item group limits; see [Item Groups & Restrictions](../02-服主指南/物品分组与镶嵌限制.md).
+It depends on the gem definition's `max` / `max-group`, plus `restrict` item group limits; see [Item Groups & Restrictions](../02-server-guide/item-groups-restrictions.md).
 
 ---
 
@@ -70,15 +70,15 @@ Yes. The points of the same vein on all equipped gems, the points allocated via 
 
 **Q: Does carving cost money?**
 
-Free by default (`veins.jade.cost.amount: 0`). Change it here to charge for it; see [Raw Jade & Carving](../03-纹脉玩法/璞玉与琢玉.md).
+Free by default (`veins.jade.cost.amount: 0`). Change it here to charge for it; see [Raw Jade & Carving](../03-veins/raw-jade-carving.md).
 
 **Q: Can murky veins drain a player's health to 0?**
 
-No. Negative attributes from murky veins are protected by the attribute floors in QinhCoreLib 1.4.0+: health no lower than 10, movement speed no lower than 0.05. You can change these in QCL's `attributes.yml`; setting 0 = no floor. The floor only applies to QCL's own attribute modifiers — potion effects are not affected — and it never raises a player above their original base value. See [Murky Veins & Floors](../03-纹脉玩法/浊纹与兜底.md).
+No. Negative attributes from murky veins are protected by the attribute floors in QinhCoreLib 1.4.0+: health no lower than 10, movement speed no lower than 0.05. You can change these in QCL's `attributes.yml`; setting 0 = no floor. The floor only applies to QCL's own attribute modifiers — potion effects are not affected — and it never raises a player above their original base value. See [Murky Veins & Floors](../03-veins/murky-veins-floors.md).
 
 **Q: What happens to class veins without a class plugin?**
 
-Without PlaceholderAPI, conditions always pass; with PlaceholderAPI installed but no class plugin, a class vein's `==` condition fails, so the vein never lights up. See [Class Veins](../03-纹脉玩法/职业纹.md).
+Without PlaceholderAPI, conditions always pass; with PlaceholderAPI installed but no class plugin, a class vein's `==` condition fails, so the vein never lights up. See [Class Veins](../03-veins/class-veins.md).
 
 ---
 
@@ -86,7 +86,7 @@ Without PlaceholderAPI, conditions always pass; with PlaceholderAPI installed bu
 
 **Q: How do I make a "Gemsmith" NPC?**
 
-QG doesn't make NPCs itself. Use Citizens or Typewriter to bind commands to the NPC that **run as the player**, such as `/qgem socket`, `/qgem carve`, `/qgem veins`. Players need the `qinhgems.use` permission (everyone has it by default); see [Permissions](./权限.md).
+QG doesn't make NPCs itself. Use Citizens or Typewriter to bind commands to the NPC that **run as the player**, such as `/qgem socket`, `/qgem carve`, `/qgem veins`. Players need the `qinhgems.use` permission (everyone has it by default); see [Permissions](permissions.md).
 
 **Q: Can players do everything in their inventory without GUIs?**
 

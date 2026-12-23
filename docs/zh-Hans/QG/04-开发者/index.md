@@ -4,8 +4,8 @@
 
 ## 本节内容
 
-- 📘 [QinhGemsAPI](./API.md)
-- 📡 [事件](./事件.md)
-- 🌉 [扩展接口](./扩展接口.md)
-- 🔣 [PlaceholderAPI 占位符](./占位符.md)
-- 🗄️ [数据存储](./数据存储.md)
+- 📘 [QinhGemsAPI](api.md)
+- 📡 [事件](events.md)
+- 🌉 [扩展接口](providers-extensions.md)
+- 🔣 [PlaceholderAPI 占位符](placeholders.md)
+- 🗄️ [数据存储](data-storage.md)

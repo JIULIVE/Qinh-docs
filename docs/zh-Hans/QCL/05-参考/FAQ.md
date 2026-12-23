@@ -1,6 +1,6 @@
 # 常见问答（FAQ）
 
-> 导航：[文档首页](../README.md) · [目录](../README.md) · [安装](../01-getting-started/installation.md) · [诊断码](./diagnostic-codes.md) · [术语表](./glossary.md) · [模块系统](../04-developer/module-system.md)
+> 导航：[文档首页](../index.md) · [目录](../index.md) · [安装](../01-getting-started/installation.md) · [诊断码](diagnostic-codes.md) · [术语表](glossary.md) · [模块系统](../04-developer/module-system.md)
 
 本页汇总 QinhCoreLib（QCL）使用中的高频问题。每条给出简明答案并指向相关页面。
 
@@ -44,7 +44,7 @@ QCL 本身是底座，常驻开销很小：模块按需加载、桥只在对应�
 
 ### 6. `/qcl status` 全是 `NO_HOOK`，正常吗？
 
-**正常。** 说明你没装任何可对接的外部插件，所有桥都按设计跳过，核心功能不受影响。需要某项能力时再装对应软依赖即可。详见 [诊断码](./diagnostic-codes.md)。
+**正常。** 说明你没装任何可对接的外部插件，所有桥都按设计跳过，核心功能不受影响。需要某项能力时再装对应软依赖即可。详见 [诊断码](diagnostic-codes.md)。
 
 ### 7. 某个桥显示「不可用 / NO_HOOK」，是出错了吗？
 
@@ -52,7 +52,7 @@ QCL 本身是底座，常驻开销很小：模块按需加载、桥只在对应�
 
 ### 8. 「启用」和「可用」有什么区别？
 
-两层状态：**启用（enabled）** 由 `modules.*` 开关 + 加载是否成功决定；**可用（available）** 由对应软依赖是否安装、运行时是否就绪决定。一个桥可以「启用但不可用」（开关开着但插件没装）。详见 [诊断码 · 两层状态](./diagnostic-codes.md)。
+两层状态：**启用（enabled）** 由 `modules.*` 开关 + 加载是否成功决定；**可用（available）** 由对应软依赖是否安装、运行时是否就绪决定。一个桥可以「启用但不可用」（开关开着但插件没装）。详见 [诊断码 · 两层状态](diagnostic-codes.md)。
 
 ### 9. `/qcl status detail` 末尾多出来几行是什么？
 
@@ -64,14 +64,14 @@ QCL 本身是底座，常驻开销很小：模块按需加载、桥只在对应�
 
 ### 10. 某个物品引用失败，怎么查？
 
-看返回的物品解析码定位：`MATERIAL_NOT_FOUND`（原版材质名错）、`SOURCE_NOT_FOUND`（物品源未挂钩/插件没装）、`ITEM_NOT_FOUND`（该源中无此 ID）、`MODULE_BUILD_FAILED`（构建失败）、`PARSE_FAILED`（引用串格式错）。开发者可用 `ItemManagerAPI.diagnose(ref, player)` 拿到详细原因。详见 [诊断码](./diagnostic-codes.md)、[物品源引用](../02-server-guide/item-source-references.md)。
+看返回的物品解析码定位：`MATERIAL_NOT_FOUND`（原版材质名错）、`SOURCE_NOT_FOUND`（物品源未挂钩/插件没装）、`ITEM_NOT_FOUND`（该源中无此 ID）、`MODULE_BUILD_FAILED`（构建失败）、`PARSE_FAILED`（引用串格式错）。开发者可用 `ItemManagerAPI.diagnose(ref, player)` 拿到详细原因。详见 [诊断码](diagnostic-codes.md)、[物品源引用](../02-server-guide/item-source-references.md)。
 
 ### 11. ItemsAdder / Nexo 物品引用怎么写？
 
 - ItemsAdder：`ia-命名空间_id` 或 `itemsadder:命名空间:id`
 - Nexo：`nexo-id` 或 `nexo:id`
 
-均为反射桥，未装对应插件时自动跳过。该能力自 **1.1.0** 起提供。详见 [更新日志](./changelog.md)、[物品源引用](../02-server-guide/item-source-references.md)。
+均为反射桥，未装对应插件时自动跳过。该能力自 **1.1.0** 起提供。详见 [更新日志](changelog.md)、[物品源引用](../02-server-guide/item-source-references.md)。
 
 ### 12. MMOItems 引用为什么要带「类型」？
 
@@ -95,7 +95,7 @@ QCL 本身是底座，常驻开销很小：模块按需加载、桥只在对应�
 
 ### 16. 没装经济 / PAPI 会怎样？
 
-不会报错。对应桥以降级方式跳过（`NO_HOOK`）。经济调用会返回 `NO_PROVIDER` / `ECONOMY_PROVIDER_MISSING`；占位符在没有 PAPI 时安全降级（原样返回）。需要时再装即可。详见 [诊断码](./diagnostic-codes.md)。
+不会报错。对应桥以降级方式跳过（`NO_HOOK`）。经济调用会返回 `NO_PROVIDER` / `ECONOMY_PROVIDER_MISSING`；占位符在没有 PAPI 时安全降级（原样返回）。需要时再装即可。详见 [诊断码](diagnostic-codes.md)。
 
 ### 17. 外部插件（如 EE）报「需要 currency」怎么办？
 
@@ -177,8 +177,8 @@ QCL 本身是底座，常驻开销很小：模块按需加载、桥只在对应�
 
 ## 继续阅读
 
-- [诊断码](./diagnostic-codes.md) — 各子系统码表与处理建议
-- [术语表](./glossary.md) — 名词解释
+- [诊断码](diagnostic-codes.md) — 各子系统码表与处理建议
+- [术语表](glossary.md) — 名词解释
 - [诊断与排错](../02-server-guide/diagnostics.md) — `/qcl status` 解读与排查决策树
 - [模块系统](../04-developer/module-system.md) — 模块与降级机制
-- [文档首页](../README.md) · [目录](../README.md)
+- [文档首页](../index.md) · [目录](../index.md)

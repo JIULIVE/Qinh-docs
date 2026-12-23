@@ -4,13 +4,13 @@
 
 ## 本节内容
 
-- [命令](./命令.md)
-- [权限](./权限.md)
-- [配置文件](./配置文件.md)
-- [结果码 CastResult](./结果码CastResult.md)
-- [消息文案速查](./消息文案速查.md)
-- [内置技能与示例](./内置技能与示例.md)
-- [诊断排错](./诊断排错.md)
-- [FAQ](./FAQ.md)
-- [术语表](./术语表.md)
-- [更新日志](./更新日志.md)
+- [命令](commands.md)
+- [权限](permissions.md)
+- [配置文件](config-file.md)
+- [结果码 CastResult](castresult-codes.md)
+- [消息文案速查](messages.md)
+- [内置技能与示例](bundled-skills-examples.md)
+- [诊断排错](troubleshooting.md)
+- [FAQ](faq.md)
+- [术语表](glossary.md)
+- [更新日志](changelog.md)

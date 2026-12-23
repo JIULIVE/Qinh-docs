@@ -8,8 +8,8 @@ QinhCoreLib（QCL）从设计之初就是要和服务器上的一大批第三方
 
 ## 本节内容
 
-- 🗺️ [软依赖总览与桥接矩阵](./overview-bridge-matrix) — 对接的设计哲学、如何确认接上了，以及一张覆盖全部插件的桥接总矩阵。
-- 🎒 [物品类插件](./item-plugins) — 九个物品来源的引用前缀速查与逐插件细节，统一用引用字符串取物品。
-- 🌳 [方块/模型/作物](./blocks-models-crops) — CraftEngine 方块家具、ModelEngine 模型实体、CustomCrops 作物的世界交互能力。
-- 🏦 [经济插件](./economy-plugins) — Vault / ExcellentEconomy / PlayerPoints 三后端统一对接与 auto 选源逻辑。
-- 💬 [BetterHud 弹窗](./BetterHud弹窗.md) — 1.4.0 新增：把暴击、闪避、格挡、击杀等战斗事件推成 BetterHud 弹窗。
+- 🗺️ [软依赖总览与桥接矩阵](overview-bridge-matrix) — 对接的设计哲学、如何确认接上了，以及一张覆盖全部插件的桥接总矩阵。
+- 🎒 [物品类插件](item-plugins) — 九个物品来源的引用前缀速查与逐插件细节，统一用引用字符串取物品。
+- 🌳 [方块/模型/作物](blocks-models-crops) — CraftEngine 方块家具、ModelEngine 模型实体、CustomCrops 作物的世界交互能力。
+- 🏦 [经济插件](economy-plugins) — Vault / ExcellentEconomy / PlayerPoints 三后端统一对接与 auto 选源逻辑。
+- 💬 [BetterHud 弹窗](betterhud-popups.md) — 1.4.0 新增：把暴击、闪避、格挡、击杀等战斗事件推成 BetterHud 弹窗。

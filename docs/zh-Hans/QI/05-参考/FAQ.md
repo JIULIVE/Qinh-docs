@@ -1,6 +1,6 @@
 # FAQ 常见问题集
 
-> 所属：[参考](./commands.md)　·　相关：[诊断排错](./diagnostics.md) · [校验报错速查](./validation-errors.md)
+> 所属：[参考](commands.md)　·　相关：[诊断排错](diagnostics.md) · [校验报错速查](validation-errors.md)
 
 把散落各页的易错点汇成问答。按主题分组，点链接看详解。
 
@@ -108,7 +108,7 @@ A：不能。`scan-containers` 会深扫潜影盒（8 层）。
 A：改动丢弃。工作副本不自动落盘，要点保存（槽 53）。
 
 **Q：保存提示校验错误？**
-A：按提示改，见 [校验报错速查](./validation-errors.md)。
+A：按提示改，见 [校验报错速查](validation-errors.md)。
 
 **Q：左键物品没进编辑？**
 A：浏览器里**右键**才编辑，左键是获取到背包。或 `/qi editor <ID>` 直达。
@@ -140,15 +140,15 @@ A：见 [API 配方集](../04-developer/api-recipes.md) 的成品代码。
 
 ## 还没解决？
 
-1. `/qi diagnose` 看子系统状态 → [诊断排错](./diagnostics.md)
-2. `/qi problems` 看具体报错 → [校验报错速查](./validation-errors.md)
-3. 翻 [术语表](./glossary.md) 确认名词
+1. `/qi diagnose` 看子系统状态 → [诊断排错](diagnostics.md)
+2. `/qi problems` 看具体报错 → [校验报错速查](validation-errors.md)
+3. 翻 [术语表](glossary.md) 确认名词
 4. 联系 QI 作者
 
 ---
 
 ## 下一步
 
-- [诊断排错](./diagnostics.md)
-- [校验报错速查](./validation-errors.md)
-- [术语表](./glossary.md)
+- [诊断排错](diagnostics.md)
+- [校验报错速查](validation-errors.md)
+- [术语表](glossary.md)

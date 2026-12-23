@@ -1,6 +1,6 @@
 # FAQ
 
-> In: [Reference](./commands.md)　·　Related: [Diagnostics & Troubleshooting](./troubleshooting.md) · [Glossary](./glossary.md)　·　Back: [Home](../README.md)
+> In: [Reference](commands.md)　·　Related: [Diagnostics & Troubleshooting](troubleshooting.md) · [Glossary](glossary.md)　·　Back: [Home](../index.md)
 
 Frequently asked questions scattered across the docs, gathered into one Q&A. Grouped by topic; click the links for full explanations.
 
@@ -58,7 +58,7 @@ A: We recommend **[Chunky](https://modrinth.com/plugin/chunky)** (free, lightwei
 - **On weak hardware, lower the radius and run in batches** — start with `radius 1000~2000` to check load, then increase once it holds; don't open with `radius 10000` and max out the server;
 - During pre-generation you can temporarily lighten QR's load, and once it's done, `/qr scatter` to seed ruins into the generated area in one go.
 
-For the full anti-lag checklist and recommended order, see ➜ **[Natural Generation & Preloading §7 World Pre-generation (Chunky) and Anti-lag Tips ⚠️ Must Read](../02-server-guide/generation-preloading.md)**. For startup / pre-generation lag troubleshooting, see [Troubleshooting §8](./troubleshooting.md).
+For the full anti-lag checklist and recommended order, see ➜ **[Natural Generation & Preloading §7 World Pre-generation (Chunky) and Anti-lag Tips ⚠️ Must Read](../02-server-guide/generation-preloading.md)**. For startup / pre-generation lag troubleshooting, see [Troubleshooting §8](troubleshooting.md).
 :::
 
 ---
@@ -76,10 +76,10 @@ A: The guide item is **granted by an item source** — reference `qinhruins:guid
 ## Anti-farming and protection
 
 **Q: How do I stop players from farming ruin chests / bosses / realms over and over?**
-A: Turn on [Reward Limits](../02-服主指南/奖励次数限制.md): set `limits.enabled: true` in `config.yml` to cap `chest-opens` / `boss-kills` / `realm-clears` per week or per day; or write `limits:` into just one ruin's `template.yml` to limit that ruin alone. Once the uses are gone, chests open empty, the boss gives no jackpot and realms give no reward.
+A: Turn on [Reward Limits](../02-server-guide/reward-limits.md): set `limits.enabled: true` in `config.yml` to cap `chest-opens` / `boss-kills` / `realm-clears` per week or per day; or write `limits:` into just one ruin's `template.yml` to limit that ruin alone. Once the uses are gone, chests open empty, the boss gives no jackpot and realms give no reward.
 
 **Q: If a player digs out a chest in a ruin, can others still open it?**
-A: No, which is why a double confirmation is required by default: with `protection.loot-container-break: confirm` the first break only shows a prompt, and it is only destroyed if broken again within 10 seconds, with everyone's unclaimed items dropping out; change it to `deny` to forbid breaking entirely. Once broken, that position is permanently spent and a chest placed back there gives nothing. Server-wide shared real containers (`loot.mode: shared`) behave like vanilla. See [Spawning & Clearing](../02-服主指南/刷怪与通关.md).
+A: No, which is why a double confirmation is required by default: with `protection.loot-container-break: confirm` the first break only shows a prompt, and it is only destroyed if broken again within 10 seconds, with everyone's unclaimed items dropping out; change it to `deny` to forbid breaking entirely. Once broken, that position is permanently spent and a chest placed back there gives nothing. Server-wide shared real containers (`loot.mode: shared`) behave like vanilla. See [Spawning & Clearing](../02-server-guide/spawning-clearing.md).
 
 **Q: Can players farm loot by placing a row of chests in a ruin?**
 A: No. Since 1.4.0 containers players place themselves are recorded and open as ordinary containers.
@@ -98,14 +98,14 @@ A: Point the **QinhCoreLib of multiple servers at the same MySQL** and set `stor
 
 ## Still not solved?
 
-1. Ruins won't generate / errors → [Diagnostics & Troubleshooting](./troubleshooting.md) (`/qr why`, `/qr gentest`, `/qr profile`)
-2. Don't understand a term → [Glossary](./glossary.md)
-3. Commands / config → [Command Reference](./commands.md) · [Full config.yml Reference](./config.md)
+1. Ruins won't generate / errors → [Diagnostics & Troubleshooting](troubleshooting.md) (`/qr why`, `/qr gentest`, `/qr profile`)
+2. Don't understand a term → [Glossary](glossary.md)
+3. Commands / config → [Command Reference](commands.md) · [Full config.yml Reference](config.md)
 
 ---
 
 ## Next
 
-- [Diagnostics & Troubleshooting](./troubleshooting.md)
-- [Glossary](./glossary.md)
-- [Command Reference](./commands.md)
+- [Diagnostics & Troubleshooting](troubleshooting.md)
+- [Glossary](glossary.md)
+- [Command Reference](commands.md)

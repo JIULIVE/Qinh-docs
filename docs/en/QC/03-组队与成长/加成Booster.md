@@ -1,6 +1,6 @@
 # Boosters (boosters.yml)
 
-> Previous: [Professions](./副职业.md)　·　Next: [API](../04-开发者/API.md)
+> Previous: [Professions](professions.md)　·　Next: [API](../04-developer/api.md)
 
 Boosters are **timed bonuses**: server-wide double EXP, personal EXP boosts, faster mana regen, temporary stat blessings, timed VIP... They are started by an admin (or by other plugins / shops via console commands), end automatically when time runs out, and **survive restarts**.
 

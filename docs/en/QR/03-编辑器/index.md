@@ -4,6 +4,6 @@ No YAML — stand in the world, select a region, mark spawns / chests / cores, c
 
 ## In this section
 
-- 🧭 [Editor Overview](./editor-overview)
-- 🪄 [Visual Building](./visual-building)
-- 🎚️ [Mechanism Editing](./mechanism-editing)
+- 🧭 [Editor Overview](editor-overview)
+- 🪄 [Visual Building](visual-building)
+- 🎚️ [Mechanism Editing](mechanism-editing)

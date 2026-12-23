@@ -4,9 +4,9 @@
 
 ## 本节内容
 
-- 📘 [QinhStrengthenAPI](./API.md)
-- 📡 [事件](./事件.md)
-- 🧩 [自定义成长后端](./后端扩展.md)
-- 🌉 [生态联动](./生态联动.md)
-- 🔣 [PlaceholderAPI 占位符](./占位符.md)
-- 🗄️ [数据存储](./数据存储.md)
+- 📘 [QinhStrengthenAPI](qinhstrengthenapi.md)
+- 📡 [事件](events.md)
+- 🧩 [自定义成长后端](custom-backends.md)
+- 🌉 [生态联动](ecosystem-integration.md)
+- 🔣 [PlaceholderAPI 占位符](placeholderapi-placeholders.md)
+- 🗄️ [数据存储](data-storage.md)

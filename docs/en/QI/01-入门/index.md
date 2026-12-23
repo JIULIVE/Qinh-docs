@@ -8,7 +8,7 @@ A suggested reading order: start with the Overview to learn what QI is and how i
 
 ## In this section
 
-- 🧭 [Overview](./overview) — QI's one-line positioning, a concept map against MMOItems, and its three design philosophies.
-- 📥 [Installation](./installation) — server and Java version requirements, the QinhCoreLib hard dependency, optional soft dependencies, and the files generated on first launch.
-- 🚀 [Quick Start](./quick-start) — build an attribute-bearing, left-click-triggered, epic-quality sword using either hand-written YAML or the in-game GUI.
-- 🧩 [Core Concepts](./core-concepts) — the item's three-layer data model and assembly pipeline, explaining the core terms and data flow.
+- 🧭 [Overview](overview) — QI's one-line positioning, a concept map against MMOItems, and its three design philosophies.
+- 📥 [Installation](installation) — server and Java version requirements, the QinhCoreLib hard dependency, optional soft dependencies, and the files generated on first launch.
+- 🚀 [Quick Start](quick-start) — build an attribute-bearing, left-click-triggered, epic-quality sword using either hand-written YAML or the in-game GUI.
+- 🧩 [Core Concepts](core-concepts) — the item's three-layer data model and assembly pipeline, explaining the core terms and data flow.

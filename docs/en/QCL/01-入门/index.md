@@ -10,7 +10,7 @@ If this is your first time, start with the Overview to understand where QCL sits
 
 ## In this section
 
-- 🧭 [Overview](./overview) — A one-line definition of QCL and why it sits at the very bottom of the ecosystem, hard-depended on by every gameplay plugin.
-- 📥 [Installation](./installation) — Server / Java / MC version requirements, and why Paper / Purpur's `libraries` mechanism is required.
-- 🚀 [Quick Start](./quick-start) — Get QCL running in 5 steps: health check, diagnostics, opening the example GUI, editing config and reloading, and referencing an item source.
-- 🧩 [Core Concepts](./core-concepts) — Master the 5 core abstractions: modules, bridges and soft dependencies, item sources, diagnostic health codes, and API boundaries.
+- 🧭 [Overview](overview) — A one-line definition of QCL and why it sits at the very bottom of the ecosystem, hard-depended on by every gameplay plugin.
+- 📥 [Installation](installation) — Server / Java / MC version requirements, and why Paper / Purpur's `libraries` mechanism is required.
+- 🚀 [Quick Start](quick-start) — Get QCL running in 5 steps: health check, diagnostics, opening the example GUI, editing config and reloading, and referencing an item source.
+- 🧩 [Core Concepts](core-concepts) — Master the 5 core abstractions: modules, bridges and soft dependencies, item sources, diagnostic health codes, and API boundaries.

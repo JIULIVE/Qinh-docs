@@ -1,7 +1,7 @@
 # Provider 与桥
 
-> 上一页：[动作处理器开发](./动作处理器开发.md)　·　下一页：[层与装配管线](./层与装配.md)
-> 相关：[属性与数值](../02-服主指南/属性与数值.md) · [宝石孔](../02-服主指南/宝石孔.md) · [生态集成](./集成.md)
+> 上一页：[动作处理器开发](handler-development.md)　·　下一页：[层与装配管线](layers-assembly.md)
+> 相关：[属性与数值](../02-server-guide/attributes-numbers.md) · [宝石孔](../02-server-guide/gem-sockets.md) · [生态集成](integration.md)
 
 **Provider** 是挂在物品定义上的「外部系统载荷」，**桥（Bridge）** 是负责读懂某种载荷的适配器。这套机制让 QI 物品可以携带任意第三方系统的数据（属性插件、宝石插件、你自己的插件），而 QI 本身不必理解这些数据的含义。
 
@@ -64,7 +64,7 @@ my_sword:
 
 ### 合并顺序
 
-模板编译时，providers 按「碎片（fragments，按列出顺序）→ `override.providers` → 物品自身」合并，**同一个 provider id 后者整体替换前者**（不做字段级合并）。碎片与模板见 [碎片与模板](../02-服主指南/碎片与模板.md)。
+模板编译时，providers 按「碎片（fragments，按列出顺序）→ `override.providers` → 物品自身」合并，**同一个 provider id 后者整体替换前者**（不做字段级合并）。碎片与模板见 [碎片与模板](../02-server-guide/fragments-templates.md)。
 
 ### providers 不可改
 
@@ -79,7 +79,7 @@ providers 属于物品**定义**，不属于单件物品的实例数据：
 
 | provider id | 谁在读 | 作用 |
 |---|---|---|
-| `ap` | 战斗层（装备属性）、lore 属性行、重铸预览 | 物品属性。键是 QI 的属性 id（如 `attack_damage`），值可写数字、区间、变量占位符。物品的 `base_*` 基础值也会在编译时并入这里。见 [属性与数值](../02-服主指南/属性与数值.md)。 |
+| `ap` | 战斗层（装备属性）、lore 属性行、重铸预览 | 物品属性。键是 QI 的属性 id（如 `attack_damage`），值可写数字、区间、变量占位符。物品的 `base_*` 基础值也会在编译时并入这里。见 [属性与数值](../02-server-guide/attributes-numbers.md)。 |
 | `perm_effects` | 永久药水效果同步 | 装备时给予的永久药水效果，如 `{"SPEED":1}`。 |
 | `legendinlay` | 宝石孔（Legendinlay 后端） | 套装 / 槽位 / 孔位等元数据。 |
 | `magicgem` | 宝石孔（MagicGem 后端） | 同上，格式与 `legendinlay` 相同。 |
@@ -179,7 +179,7 @@ QinhItemsAPI.bridges().registerBridgeHook("myplugin-observer", hook)  // 同 id 
 
 钩子与监听事件的区别：钩子不经过 Bukkit 事件总线、注册更轻、有固定 id 可覆盖。QI 内置一个只读观察钩子 `qi_bridge_observer_demo`，记录最近一次编译的变量数、冲突数与 provider 列表。
 
-`QinhItemCompiledEvent` 的字段见 [事件大全](./事件.md)。
+`QinhItemCompiledEvent` 的字段见 [事件大全](events.md)。
 
 ---
 
@@ -205,7 +205,7 @@ interface QinhExternalItemResolver {           // com.qinhuai.items.bridge
 QinhIntegrationRegistry.registerExternalResolver(resolver)
 ```
 
-接口与注册表已经存在，`/qi diagnose` 会列出已注册的解析器，但当前版本 QI 解析物品 `material` 时**并不调用**它们。物品材质引用外部物品（`ce:xxx`、`nexo:xxx`、`mi-SWORD-xxx` 等）统一走 QinhCoreLib 的物品源引用，见 [物品源引用](../../QCL/02-服主指南/物品源引用.md)。想让你的物品库能被 `material` 引用，请向 CoreLib 注册物品源，而不是实现此接口。
+接口与注册表已经存在，`/qi diagnose` 会列出已注册的解析器，但当前版本 QI 解析物品 `material` 时**并不调用**它们。物品材质引用外部物品（`ce:xxx`、`nexo:xxx`、`mi-SWORD-xxx` 等）统一走 QinhCoreLib 的物品源引用，见 [物品源引用](../../QCL/02-server-guide/item-source-references.md)。想让你的物品库能被 `material` 引用，请向 CoreLib 注册物品源，而不是实现此接口。
 
 ---
 
@@ -225,6 +225,6 @@ QinhIntegrationRegistry.registerExternalResolver(resolver)
 
 ## 下一步
 
-- [层与装配管线](./层与装配.md) — 层补丁、写域、变量优先级
-- [生态集成](./集成.md) — 宝石 / 强化 / 技能插件怎么通过 QI 写数据
-- [事件大全](./事件.md)
+- [层与装配管线](layers-assembly.md) — 层补丁、写域、变量优先级
+- [生态集成](integration.md) — 宝石 / 强化 / 技能插件怎么通过 QI 写数据
+- [事件大全](events.md)

@@ -1,6 +1,6 @@
 # FAQ
 
-> 所属：[参考手册](./index.md)　·　相关：[诊断排错](./诊断排错.md) · [术语表](./术语表.md)　·　返回：[首页](../README.md)
+> 所属：[参考手册](index.md)　·　相关：[诊断排错](troubleshooting.md) · [术语表](glossary.md)　·　返回：[首页](../index.md)
 
 ---
 
@@ -10,11 +10,11 @@
 
 ### 界面强化和沉浸式强化选哪个？
 
-两条路线**并存、规则完全一样**（同一套配方、成功率、材料、失败惩罚），只是操作方式不同：界面路线是点按钮，沉浸式是搭强化台、拿锤子敲。可以都开，让玩家自己选。见 [两条路线概览](../03-沉浸式强化与进化/概览.md)。
+两条路线**并存、规则完全一样**（同一套配方、成功率、材料、失败惩罚），只是操作方式不同：界面路线是点按钮，沉浸式是搭强化台、拿锤子敲。可以都开，让玩家自己选。见 [两条路线概览](../03-immersive-evolution/two-routes-overview.md)。
 
 ### 铁匠 NPC 怎么做？
 
-QSt 不自己造 NPC。用 Citizens 或 Typewriter 建一个 NPC，绑定命令 `qst open`（以玩家身份）即可；需要控制台执行时用 QinhForge 的 `qf open strengthen <玩家>`。见 [铁匠 NPC 与界面路线](../03-沉浸式强化与进化/铁匠NPC与界面路线.md)。
+QSt 不自己造 NPC。用 Citizens 或 Typewriter 建一个 NPC，绑定命令 `qst open`（以玩家身份）即可；需要控制台执行时用 QinhForge 的 `qf open strengthen <玩家>`。见 [铁匠 NPC 与界面路线](../03-immersive-evolution/blacksmith-npc-gui-route.md)。
 
 ### 强化后的属性写在哪？会不会被别的插件刷掉？
 
@@ -29,7 +29,7 @@ QSt 不自己造 NPC。用 Citizens 或 Typewriter 建一个 NPC，绑定命令 
 - QI 物品：强化 lore 由 **QI 渲染**，在 QI 的 `display.yml` → `strengthen-lore` 段改（例如 `percent` / `multiply` 词条显示成后缀还是折算进数值）；
 - 其他物品：QSt 就地改写属性行数字，名字后缀、行末增量、汇总行在 QSt `config.yml` 的 `display` 段改。
 
-见 [显示与 lore](../02-服主指南/显示与lore.md)。
+见 [显示与 lore](../02-server-guide/display-lore.md)。
 
 ### 默认关闭的功能有哪些？怎么开？
 
@@ -54,15 +54,15 @@ QSt 不自己造 NPC。用 Citizens 或 Typewriter 建一个 NPC，绑定命令 
 
 ### 强化失败会把装备弄没吗？
 
-取决于配方：`fail_mode: keep` 只损失材料；`downgrade` 掉星；`destroy` 摧毁。想要「高风险但不真删装备」，开 `fail.broken-instead-of-destroy: true`，摧毁改为破损（可修复）。见 [失败惩罚](../02-服主指南/失败惩罚.md)。
+取决于配方：`fail_mode: keep` 只损失材料；`downgrade` 掉星；`destroy` 摧毁。想要「高风险但不真删装备」，开 `fail.broken-instead-of-destroy: true`，摧毁改为破损（可修复）。见 [失败惩罚](../02-server-guide/failure-penalties.md)。
 
 ### 玩家拿强化装备去原版铁砧会怎样？
 
-默认改名、附魔、修耐久放行（原版铁砧会保留左侧物品数据）；把强化装备当右侧材料吃掉、或结果会丢失强化数据时会被拦下。见 [宝石与铁砧保护](../02-服主指南/宝石与铁砧保护.md)。
+默认改名、附魔、修耐久放行（原版铁砧会保留左侧物品数据）；把强化装备当右侧材料吃掉、或结果会丢失强化数据时会被拦下。见 [宝石与铁砧保护](../02-server-guide/gems-anvil-protection.md)。
 
 ### 进化后强化星级还在吗？
 
-由进化分支的 `keep_star` 决定。镶的宝石在 QinhGems 支持时会按颜色重新镶到新装备上，落不下的退回背包。见 [装备进化](../03-沉浸式强化与进化/装备进化.md)。
+由进化分支的 `keep_star` 决定。镶的宝石在 QinhGems 支持时会按颜色重新镶到新装备上，落不下的退回背包。见 [装备进化](../03-immersive-evolution/equipment-evolution.md)。
 
 ### 进化祭坛和进化界面能同时用吗？
 
@@ -74,7 +74,7 @@ QSt 不自己造 NPC。用 Citizens 或 Typewriter 建一个 NPC，绑定命令 
 
 ### 怎么做 VIP 双倍强化经验？
 
-在 `strengthen-xp.multiplier.permissions` 里配权限 → 倍率，再给 VIP 组对应权限；全服活动用 `/qst xp multiplier 2.0`。见 [经验强化](../02-服主指南/经验强化.md)。
+在 `strengthen-xp.multiplier.permissions` 里配权限 → 倍率，再给 VIP 组对应权限；全服活动用 `/qst xp multiplier 2.0`。见 [经验强化](../02-server-guide/experience-mode.md)。
 
 ### 改了配方需要重启吗？
 
@@ -82,4 +82,4 @@ QSt 不自己造 NPC。用 Citizens 或 Typewriter 建一个 NPC，绑定命令 
 
 ### 可以用 PlaceholderAPI 显示星级吗？
 
-可以，`%qinhstrengthen_held_star%` 等，见 [占位符](../04-开发者/占位符.md)。
+可以，`%qinhstrengthen_held_star%` 等，见 [占位符](../04-developer/placeholderapi-placeholders.md)。

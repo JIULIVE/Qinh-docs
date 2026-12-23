@@ -4,12 +4,12 @@ Quick lookup area: commands, permissions, config.yml, recipe fields, resource fi
 
 ## In this section
 
-- ⌨️ [Command Reference](./命令.md)
-- 🔑 [Permission Nodes](./权限.md)
-- ⚙️ [config.yml Reference](./配置文件.md)
-- 📋 [Recipe Field Reference](./配方字段速查.md)
-- 🗃️ [Resource Files](./资源文件总览.md)
-- 🚑 [Troubleshooting](./诊断排错.md)
-- ❓ [FAQ](./FAQ.md)
-- 📖 [Glossary](./术语表.md)
-- 📝 [Changelog](./更新日志.md)
+- ⌨️ [Command Reference](command-reference.md)
+- 🔑 [Permission Nodes](permission-nodes.md)
+- ⚙️ [config.yml Reference](config-yml-reference.md)
+- 📋 [Recipe Field Reference](recipe-field-reference.md)
+- 🗃️ [Resource Files](resource-files.md)
+- 🚑 [Troubleshooting](troubleshooting.md)
+- ❓ [FAQ](faq.md)
+- 📖 [Glossary](glossary.md)
+- 📝 [Changelog](changelog.md)

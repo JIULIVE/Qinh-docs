@@ -1,19 +1,19 @@
 # FAQ 常见问题
 
-> 上一页：[诊断与排错](./诊断排错.md)　·　下一页：[术语表](./术语表.md)
+> 上一页：[诊断与排错](troubleshooting.md)　·　下一页：[术语表](glossary.md)
 
 ---
 
 ## 定位与路线
 
 **Q：QF 和 QinhStrengthen 有什么区别？**
-A：QF 管「**用材料造东西**」和「**对装备动手**」（重铸、修复、鉴定、拆解、组装、换皮）；QSt 管「**+几**」（强化星级与成功率）。典型闭环：QF 锻出胚子 → QSt 强化 → QG 镶宝石。QF 重铸时会保住 QSt 的星级。见 [概览](../01-入门/概览.md)。
+A：QF 管「**用材料造东西**」和「**对装备动手**」（重铸、修复、鉴定、拆解、组装、换皮）；QSt 管「**+几**」（强化星级与成功率）。典型闭环：QF 锻出胚子 → QSt 强化 → QG 镶宝石。QF 重铸时会保住 QSt 的星级。见 [概览](../01-getting-started/overview.md)。
 
 **Q：界面锻造和沉浸锻造只能选一个吗？**
-A：不用选，两条路线并存、互不嵌套，读同一套配方。主城给铁匠 NPC，生存区让玩家自己搭炉。见 [两条路线概览](../03-工坊与沉浸式/概览.md)。
+A：不用选，两条路线并存、互不嵌套，读同一套配方。主城给铁匠 NPC，生存区让玩家自己搭炉。见 [两条路线概览](../03-workshop-immersive/two-routes-overview.md)。
 
 **Q：QF 能不能自己做铁匠 NPC？**
-A：不能，也不打算做。用 Citizens / Typewriter 做 NPC，给它绑 `qf open workshop <p>` 之类的命令。见 [站点绑定与 NPC](../03-工坊与沉浸式/站点绑定与NPC.md)。
+A：不能，也不打算做。用 Citizens / Typewriter 做 NPC，给它绑 `qf open workshop <p>` 之类的命令。见 [站点绑定与 NPC](../03-workshop-immersive/station-binding-npcs.md)。
 
 **Q：右键锻炉核心为什么不能直接点按钮锻造？**
 A：故意的——不然搭炉就没意义了。核心默认打开只读的锻造图谱。确实想要按钮界面，改 `immersive.core-action: classic` 或打开 `immersive.guide.classic-button`。
@@ -26,7 +26,7 @@ A：能。材料和产物写 `vanilla:` / `mmoitems:` 等引用即可。只有�
 ## 配方与锻造
 
 **Q：`output.amount: 4` 和批量锻造 4 次有什么区别？**
-A：前者一次锻造出 4 个，只扣一份材料；后者是 4 次完整锻造，扣 4 份。两者可叠加。见 [锻造站与配方](../02-服主指南/锻造站与配方.md)。
+A：前者一次锻造出 4 个，只扣一份材料；后者是 4 次完整锻造，扣 4 份。两者可叠加。见 [锻造站与配方](../02-server-guide/stations-recipes.md)。
 
 **Q：`chance: 1` 是 1% 吗？**
 A：**不是**，是 100%。大于 1 的数按百分数理解，1 恰好是「必出」。想要 1% 写 `0.01` 或 `"1%"`。注意全局拆解表的 `chance` 只认 0~1 小数。
@@ -45,7 +45,7 @@ A：能。`blueprint_once:<配方>` 掉落用、`blueprint_keep:<配方>` 商店
 ## 品质与沉浸
 
 **Q：我的材料明明是稀有品质，为什么品质分是 0？**
-A：`quality-scores` 的 key 要和物品库里的品质字段值拼写一致；QI 物品读 `quality-variable` 指定的变量（缺省是 `rarity`，用 QI 的 `tier` 要显式写 `quality-variable: tier`）。见 [品质与柔性投料](../02-服主指南/品质与柔性投料.md)。
+A：`quality-scores` 的 key 要和物品库里的品质字段值拼写一致；QI 物品读 `quality-variable` 指定的变量（缺省是 `rarity`，用 QI 的 `tier` 要显式写 `quality-variable: tier`）。见 [品质与柔性投料](../02-server-guide/quality-flexible-recipes.md)。
 
 **Q：沉浸锻造比界面锻造强吗？**
 A：同一配方，沉浸锻造额外有炉温火力（加品质分）、火焰倍率（乘属性）、敲锤节奏加成、逐锤属性中完美一击的额外加成。这些只对带 `quality` + `generate` 的配方有意义。

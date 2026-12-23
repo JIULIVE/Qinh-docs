@@ -1,6 +1,6 @@
 # API
 
-> Previous: [Forge Guide](../03-工坊与沉浸式/锻造图谱.md)　·　Next: [Events](./事件.md)
+> Previous: [Forge Guide](../03-workshop-immersive/forge-guide.md)　·　Next: [Events](events.md)
 
 This page is for plugin developers: how to depend on QF and which methods it exposes. QF's public facade is the Kotlin singleton `com.qinhuai.forge.api.QinhForgeAPI` (from Java, use `QinhForgeAPI.INSTANCE.xxx()`).
 
@@ -99,7 +99,7 @@ Implement `com.qinhuai.forge.backend.ReforgeBackend` (`id`, `isAvailable()`, `su
 
 ## 9. QI action handlers
 
-When QinhItems is installed, QF registers two QI actions: `forge:open` (argument = station id / `workshop`) and `forge:assemble`. See [Station Binding & NPCs](../03-工坊与沉浸式/站点绑定与NPC.md).
+When QinhItems is installed, QF registers two QI actions: `forge:open` (argument = station id / `workshop`) and `forge:assemble`. See [Station Binding & NPCs](../03-workshop-immersive/station-binding-npcs.md).
 
 ## 10. Example
 

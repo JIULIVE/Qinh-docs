@@ -6,7 +6,7 @@ How to use it is straightforward: when you hit an unfamiliar abbreviation (QI, Q
 
 ## In this section
 
-- 📖 [Glossary](./glossary) — one-line explanations of common QCL and Qinh ecosystem terms, each pointing to a detail page.
-- ❓ [FAQ](./faq) — frequent questions grouped by installation, item sources, economy, GUI/scripts, operations, and developers.
-- 🚨 [Diagnostic Codes](./diagnostic-codes) — master table of subsystem status and error codes, with triggers and suggested fixes.
-- 📅 [Changelog](./changelog) — version history following semantic versioning (SemVer).
+- 📖 [Glossary](glossary) — one-line explanations of common QCL and Qinh ecosystem terms, each pointing to a detail page.
+- ❓ [FAQ](faq) — frequent questions grouped by installation, item sources, economy, GUI/scripts, operations, and developers.
+- 🚨 [Diagnostic Codes](diagnostic-codes) — master table of subsystem status and error codes, with triggers and suggested fixes.
+- 📅 [Changelog](changelog) — version history following semantic versioning (SemVer).

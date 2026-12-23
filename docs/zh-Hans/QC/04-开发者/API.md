@@ -1,6 +1,6 @@
 # QinhClassAPI
 
-> 上一页：[加成 Booster](../03-组队与成长/加成Booster.md)　·　下一页：[事件大全](./事件.md)
+> 上一页：[加成 Booster](../03-party-progression/boosters.md)　·　下一页：[事件大全](events.md)
 
 `com.qinhuai.clazz.api.QinhClassAPI` 是一个 Kotlin `object`（Java 里用 `QinhClassAPI.INSTANCE`）。在你的 `plugin.yml` 里把 `QinhClass` 写进 `depend` 或 `softdepend`。
 
@@ -125,6 +125,6 @@ QinhClassAPI.fireExp(player, "command", "boss_kill", mapOf("boss_level" to 40.0)
 ## 七、注意事项
 
 - 所有方法都应在**主线程**调用。异步线程触发经验结算时，`additional_experience` 加成会被跳过并在控制台提示。
-- 玩家对象必须在线。离线玩家的数据请用 `/qclass offline` 命令或直接读数据库（见 [数据存储](./数据存储.md)）。
-- 想拦截 / 修改经验、阻止转职，请监听 [事件](./事件.md)。
+- 玩家对象必须在线。离线玩家的数据请用 `/qclass offline` 命令或直接读数据库（见 [数据存储](data-storage.md)）。
+- 想拦截 / 修改经验、阻止转职，请监听 [事件](events.md)。
 - 带默认参数的方法（`awardExp`、`fireExp`、`allocateAttribute`）没有生成 Java 重载，Java 调用时要把参数写全。

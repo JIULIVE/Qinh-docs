@@ -1,10 +1,10 @@
-> Previous: [Structures & Placed Blocks](./结构与方块追踪.md)　·　Next: [Glossary](../05-参考/术语表.md)
+> Previous: [Structures & Placed Blocks](structures-placed-blocks.md)　·　Next: [Glossary](../05-reference/glossary.md)
 
 # 🧷 Ecosystem Extension API (1.4.0)
 
 1.4.0 adds a set of small, focused public interfaces for interop between the Qinh plugins (QI / QF / QSt / QG / QC / QS). They all live in QCL, so any plugin can call them, they degrade safely when the other side is not installed, and the plugins never need to depend on each other directly.
 
-> This page only lists the public capabilities and entry points; for parameter details, the source KDoc / method signatures are the authority. For combat see [Combat Events & Damage API](./战斗事件与伤害API.md); for multiblocks and placement tracking see [Structures & Placed Blocks](./结构与方块追踪.md).
+> This page only lists the public capabilities and entry points; for parameter details, the source KDoc / method signatures are the authority. For combat see [Combat Events & Damage API](combat-events-damage-api.md); for multiblocks and placement tracking see [Structures & Placed Blocks](structures-placed-blocks.md).
 
 ---
 
@@ -134,4 +134,4 @@ model?.remove()
 - `QISkillUseEvent.extraParams`: key-value pairs (strings) parsed from the `"params": { ... }` block in the action payload JSON, so skills can read extra parameters.
 - `QinhActionHandler.asyncSafe`: defaults to `false`; declares whether the handler may be called from an async thread.
 
-See [Actions & Skill Bridge](./动作与技能桥.md) for details.
+See [Actions & Skill Bridge](actions-skill-bridge.md) for details.

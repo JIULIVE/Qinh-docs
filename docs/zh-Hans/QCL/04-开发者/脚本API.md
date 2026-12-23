@@ -1,5 +1,5 @@
-> 上一页：[物品API.md](./item-api.md)　·　下一页：[经济API.md](./economy-api.md)
-> 相关：[API概览.md](./api-overview.md) · [物品API.md](./item-api.md) · [经济API.md](./economy-api.md) · [../02-服主指南/脚本入门.md](../02-server-guide/scripting-intro.md)
+> 上一页：[物品API.md](item-api.md)　·　下一页：[经济API.md](economy-api.md)
+> 相关：[API概览.md](api-overview.md) · [物品API.md](item-api.md) · [经济API.md](economy-api.md) · [../02-服主指南/脚本入门.md](../02-server-guide/scripting-intro.md)
 
 # 📜 脚本 API
 
@@ -296,6 +296,6 @@ plugins/<插件名>/scripts  →  命名空间 <你指定的名字>
 
 ## 📚 继续阅读
 
-- [经济API.md](./economy-api.md) —— 脚本里 `qcl.economyHas/Withdraw/Deposit` 背后的完整经济门面。
-- [物品API.md](./item-api.md) —— `qcl.itemParse/itemGive` 背后的物品门面。
+- [经济API.md](economy-api.md) —— 脚本里 `qcl.economyHas/Withdraw/Deposit` 背后的完整经济门面。
+- [物品API.md](item-api.md) —— `qcl.itemParse/itemGive` 背后的物品门面。
 - [../02-服主指南/脚本入门.md](../02-server-guide/scripting-intro.md) —— 服主向脚本写法。

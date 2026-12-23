@@ -1,6 +1,6 @@
 # FAQ
 
-> In: [Reference](./index.md)　·　Related: [Troubleshooting](./诊断排错.md) · [Glossary](./术语表.md)　·　Back: [Home](../README.md)
+> In: [Reference](index.md)　·　Related: [Troubleshooting](troubleshooting.md) · [Glossary](glossary.md)　·　Back: [Home](../index.md)
 
 ---
 
@@ -10,11 +10,11 @@ No. QSt only has a hard dependency on QinhCoreLib. The native engine writes stre
 
 ### GUI strengthening or immersive strengthening — which should I pick?
 
-The two routes **coexist and follow exactly the same rules** (the same recipes, success rates, materials and failure penalties); only the way you operate them differs: the GUI route is clicking buttons, the immersive route is building a strengthen station and striking with a hammer. You can enable both and let players choose. See [Two Routes Overview](../03-沉浸式强化与进化/概览.md).
+The two routes **coexist and follow exactly the same rules** (the same recipes, success rates, materials and failure penalties); only the way you operate them differs: the GUI route is clicking buttons, the immersive route is building a strengthen station and striking with a hammer. You can enable both and let players choose. See [Two Routes Overview](../03-immersive-evolution/two-routes-overview.md).
 
 ### How do I make a blacksmith NPC?
 
-QSt doesn't create NPCs itself. Create an NPC with Citizens or Typewriter and bind the command `qst open` (run as the player); if it needs to run from the console, use QinhForge's `qf open strengthen <player>`. See [Blacksmith NPC & GUI Route](../03-沉浸式强化与进化/铁匠NPC与界面路线.md).
+QSt doesn't create NPCs itself. Create an NPC with Citizens or Typewriter and bind the command `qst open` (run as the player); if it needs to run from the console, use QinhForge's `qf open strengthen <player>`. See [Blacksmith NPC & GUI Route](../03-immersive-evolution/blacksmith-npc-gui-route.md).
 
 ### Where are the strengthened stats stored? Will other plugins wipe them?
 
@@ -29,7 +29,7 @@ Yes. Each recipe's data is stored separately (`op.<recipe>`), and stats are adde
 - QI items: strengthening lore is **rendered by QI**; change it in the `strengthen-lore` section of QI's `display.yml` (for example whether `percent` / `multiply` stat entries are shown as a suffix or folded into the number);
 - Other items: QSt rewrites the numbers in stat lines in place; the name suffix, line-end deltas and the summary line are changed in the `display` section of QSt's `config.yml`.
 
-See [Display & Lore](../02-服主指南/显示与lore.md).
+See [Display & Lore](../02-server-guide/display-lore.md).
 
 ### Which features are off by default? How do I turn them on?
 
@@ -54,15 +54,15 @@ Run `/qst reload` after making all the changes.
 
 ### Can a failed strengthen make the equipment disappear?
 
-It depends on the recipe: `fail_mode: keep` only loses the materials; `downgrade` drops stars; `destroy` destroys the item. For "high risk without actually deleting the equipment", turn on `fail.broken-instead-of-destroy: true`, which turns destruction into the broken state (repairable). See [Failure Penalties](../02-服主指南/失败惩罚.md).
+It depends on the recipe: `fail_mode: keep` only loses the materials; `downgrade` drops stars; `destroy` destroys the item. For "high risk without actually deleting the equipment", turn on `fail.broken-instead-of-destroy: true`, which turns destruction into the broken state (repairable). See [Failure Penalties](../02-server-guide/failure-penalties.md).
 
 ### What happens when players take strengthened equipment to a vanilla anvil?
 
-By default renaming, enchanting and repairing durability are allowed (the vanilla anvil keeps the left-hand item's data); using strengthened equipment as the right-hand material, or a result that would lose strengthening data, is blocked. See [Gems & Anvil Protection](../02-服主指南/宝石与铁砧保护.md).
+By default renaming, enchanting and repairing durability are allowed (the vanilla anvil keeps the left-hand item's data); using strengthened equipment as the right-hand material, or a result that would lose strengthening data, is blocked. See [Gems & Anvil Protection](../02-server-guide/gems-anvil-protection.md).
 
 ### Does the strengthen star level survive evolution?
 
-That is decided by the evolution branch's `keep_star`. Socketed gems, when QinhGems supports it, are re-socketed into the new equipment by color, and any that don't fit are returned to the inventory. See [Equipment Evolution](../03-沉浸式强化与进化/装备进化.md).
+That is decided by the evolution branch's `keep_star`. Socketed gems, when QinhGems supports it, are re-socketed into the new equipment by color, and any that don't fit are returned to the inventory. See [Equipment Evolution](../03-immersive-evolution/equipment-evolution.md).
 
 ### Can the evolution altar and the evolution GUI be used at the same time?
 
@@ -74,7 +74,7 @@ It has moved to QinhForge: `/qf identify` or the identify entry on the forge sta
 
 ### How do I give VIPs double strengthening experience?
 
-Configure permission → multiplier under `strengthen-xp.multiplier.permissions`, then give the VIP group that permission; for server-wide events use `/qst xp multiplier 2.0`. See [Experience Mode](../02-服主指南/经验强化.md).
+Configure permission → multiplier under `strengthen-xp.multiplier.permissions`, then give the VIP group that permission; for server-wide events use `/qst xp multiplier 2.0`. See [Experience Mode](../02-server-guide/experience-mode.md).
 
 ### Do I need to restart after changing recipes?
 
@@ -82,4 +82,4 @@ No, `/qst reload` is enough. Recipes, evolution routes, GUIs, language and struc
 
 ### Can I show the star level with PlaceholderAPI?
 
-Yes, `%qinhstrengthen_held_star%` and others, see [PlaceholderAPI Placeholders](../04-开发者/占位符.md).
+Yes, `%qinhstrengthen_held_star%` and others, see [PlaceholderAPI Placeholders](../04-developer/placeholderapi-placeholders.md).

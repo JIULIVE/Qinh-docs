@@ -4,6 +4,6 @@
 
 ## 本节内容
 
-- 🧭 [编辑器概览](./editor-overview)
-- 🪄 [可视化建迹](./visual-building)
-- 🎚️ [机关编辑](./mechanism-editing)
+- 🧭 [编辑器概览](editor-overview)
+- 🪄 [可视化建迹](visual-building)
+- 🎚️ [机关编辑](mechanism-editing)

@@ -8,16 +8,16 @@ QinhCoreLib（QCL）是整个秦淮生态的地基库，本节就是它面向开
 
 ## 本节内容
 
-- 📘 [API 概览与接入](./api-overview) — 开发者接入 QCL 的总入口：公开 API 包边界（apiJar）、依赖声明与各门面入口。
-- 📦 [物品 API](./item-api) — 用 ItemManagerAPI 统一取物、注册物品模块、读写物品 PDC 元数据。
-- 📜 [脚本 API](./script-api) — 内置 GraalJS 脚本桥 QinhScriptBridge：从宿主执行脚本并双向传值。
-- 💰 [经济 API](./economy-api) — EconomyBridge 把 Vault / ExcellentEconomy / PlayerPoints 等后端抹平成统一调用。
-- 🌉 [动作系统与技能桥](./actions-skill-bridge) — ActionSystem 动作执行框架与 QinhActionHandler 技能桥契约，模块开发者的接入层。
-- 🧮 [条件与表达式引擎](./conditions-expressions) — ConditionSystem 布尔判断框架与基于 exp4j 的 ExpressionEngine 数值表达式引擎。
-- 🗄️ [数据存储与占位符](./data-placeholders) — PdcService、DatabaseManager 与 PapiBridge 三块持久化与取数能力。
-- 🖥️ [GUI 编程 API](./gui-api) — 用 CustomGuiManager 以代码方式打开、渲染界面与填充数据。
-- 🧰 [工具集](./toolkit) — util 包提供的调度、特效、文本、坐标、服务端兼容等开箱即用工具。
-- 🧩 [模块系统与扩展](./module-system) — ModuleManager 统一的模块生命周期、优先级加载、健康上报与降级隔离。
-- ⚔️ [战斗事件与伤害 API](./战斗事件与伤害API.md) — 1.4.0 战斗管线事件、DamageService、伪事件与攻击处理器注册、AttributeService。
-- 🏗️ [多方块结构与放置追踪](./结构与方块追踪.md) — QinhStructureAPI 多方块结构引擎、PlacedBlockTracker 与 CustomBlockBridge。
-- 🧷 [生态扩展 API](./生态扩展API.md) — 宝石桥、皮肤、图标菜单、物品交互、成长档案、模型桥与数据工具的 1.4.0 新增接口。
+- 📘 [API 概览与接入](api-overview) — 开发者接入 QCL 的总入口：公开 API 包边界（apiJar）、依赖声明与各门面入口。
+- 📦 [物品 API](item-api) — 用 ItemManagerAPI 统一取物、注册物品模块、读写物品 PDC 元数据。
+- 📜 [脚本 API](script-api) — 内置 GraalJS 脚本桥 QinhScriptBridge：从宿主执行脚本并双向传值。
+- 💰 [经济 API](economy-api) — EconomyBridge 把 Vault / ExcellentEconomy / PlayerPoints 等后端抹平成统一调用。
+- 🌉 [动作系统与技能桥](actions-skill-bridge) — ActionSystem 动作执行框架与 QinhActionHandler 技能桥契约，模块开发者的接入层。
+- 🧮 [条件与表达式引擎](conditions-expressions) — ConditionSystem 布尔判断框架与基于 exp4j 的 ExpressionEngine 数值表达式引擎。
+- 🗄️ [数据存储与占位符](data-placeholders) — PdcService、DatabaseManager 与 PapiBridge 三块持久化与取数能力。
+- 🖥️ [GUI 编程 API](gui-api) — 用 CustomGuiManager 以代码方式打开、渲染界面与填充数据。
+- 🧰 [工具集](toolkit) — util 包提供的调度、特效、文本、坐标、服务端兼容等开箱即用工具。
+- 🧩 [模块系统与扩展](module-system) — ModuleManager 统一的模块生命周期、优先级加载、健康上报与降级隔离。
+- ⚔️ [战斗事件与伤害 API](combat-events-damage-api.md) — 1.4.0 战斗管线事件、DamageService、伪事件与攻击处理器注册、AttributeService。
+- 🏗️ [多方块结构与放置追踪](structures-placed-blocks.md) — QinhStructureAPI 多方块结构引擎、PlacedBlockTracker 与 CustomBlockBridge。
+- 🧷 [生态扩展 API](ecosystem-extension-api.md) — 宝石桥、皮肤、图标菜单、物品交互、成长档案、模型桥与数据工具的 1.4.0 新增接口。

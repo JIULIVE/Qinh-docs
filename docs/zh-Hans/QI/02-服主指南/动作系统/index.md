@@ -10,9 +10,9 @@ YAML 上，一切都写在物品的 `actions.triggers` 段里：每个触发器�
 
 ## 本节内容
 
-- 🧭 [概览](./overview) — 一个动作长什么样：`actions.triggers` 的整体结构与 YAML 写法。
-- 🎯 [触发器大全](./triggers) — 全部内置触发原子速查：点击、潜行、序列连招等各类「何时触发」。
-- 🕹️ [触发器实战](./triggers-hands-on) — 每类触发器一份复制即用的最小 YAML 示例。
-- 🧰 [处理器大全](./handlers) — 全部内置处理器及其 payload 格式速查表。
-- 🔧 [处理器详解](./handlers-in-depth) — 逐个展开处理器：payload 字段含义、写法变体与易错点。
-- ⏱️ [冷却/消耗/条件](./cooldown-cost-conditions) — 三道闸门加连招：决定动作能否触发、要付什么代价。
+- 🧭 [概览](overview) — 一个动作长什么样：`actions.triggers` 的整体结构与 YAML 写法。
+- 🎯 [触发器大全](triggers) — 全部内置触发原子速查：点击、潜行、序列连招等各类「何时触发」。
+- 🕹️ [触发器实战](triggers-hands-on) — 每类触发器一份复制即用的最小 YAML 示例。
+- 🧰 [处理器大全](handlers) — 全部内置处理器及其 payload 格式速查表。
+- 🔧 [处理器详解](handlers-in-depth) — 逐个展开处理器：payload 字段含义、写法变体与易错点。
+- ⏱️ [冷却/消耗/条件](cooldown-cost-conditions) — 三道闸门加连招：决定动作能否触发、要付什么代价。

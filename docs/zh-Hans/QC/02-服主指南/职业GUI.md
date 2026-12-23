@@ -1,8 +1,8 @@
 # 职业 GUI（gui/*.yml）
 
-> 上一页：[升级特效](./升级特效.md)　·　下一页：[组队与经验分享](../03-组队与成长/组队与经验分享.md)
+> 上一页：[升级特效](level-up-effects.md)　·　下一页：[组队与经验分享](../03-party-progression/party-exp-sharing.md)
 
-QC 的界面全部是 yml，跑在 QinhCoreLib 的自定义 GUI 框架上：槽位、材质、名称、lore、按钮动作都能改。通用语法（`items` 槽位写法、`click-actions`、`pagination`）见 [QCL 自定义 GUI](../../QCL/02-服主指南/自定义GUI.md) 与 [GUI 动作与条件速查](../../QCL/02-服主指南/GUI动作与条件速查.md)。本页只讲 QC 特有的部分。
+QC 的界面全部是 yml，跑在 QinhCoreLib 的自定义 GUI 框架上：槽位、材质、名称、lore、按钮动作都能改。通用语法（`items` 槽位写法、`click-actions`、`pagination`）见 [QCL 自定义 GUI](../../QCL/02-server-guide/custom-gui.md) 与 [GUI 动作与条件速查](../../QCL/02-server-guide/gui-actions-conditions.md)。本页只讲 QC 特有的部分。
 
 ---
 
@@ -16,7 +16,7 @@ QC 的界面全部是 yml，跑在 QinhCoreLib 的自定义 GUI 框架上：槽�
 | `gui/attributes.yml` | `attributes` | `/qclass attributes` | 属性点分配 |
 | `gui/spec.yml` | `spec` | `/qclass spec` | 专精选择 |
 | `gui/professions.yml` | `professions` | `/qclass professions` | 副职业展示 |
-| `gui/skilltree.yml` | — | `/qclass tree` | 技能树（独立布局格式，见 [技能树](./技能树.md#layout)） |
+| `gui/skilltree.yml` | — | `/qclass tree` | 技能树（独立布局格式，见 [技能树](skill-trees.md#layout)） |
 
 - 每个文件的**顶层键 = 菜单 id**，QC 按 id 打开。改了顶层键名，对应命令就找不到菜单了（提示"菜单 'xxx' 未配置"）。
 - `gui/` 目录下的其他 yml 也会被读取，顶层键可作为 `open:<id>` 的目标。

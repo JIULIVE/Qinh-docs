@@ -4,8 +4,8 @@ For developers: QinhGemsAPI, events, extension interfaces such as Providers and 
 
 ## In this section
 
-- 📘 [QinhGemsAPI](./API.md)
-- 📡 [Events](./事件.md)
-- 🌉 [Providers & Extensions](./扩展接口.md)
-- 🔣 [PlaceholderAPI Placeholders](./占位符.md)
-- 🗄️ [Data Storage](./数据存储.md)
+- 📘 [QinhGemsAPI](api.md)
+- 📡 [Events](events.md)
+- 🌉 [Providers & Extensions](providers-extensions.md)
+- 🔣 [PlaceholderAPI Placeholders](placeholders.md)
+- 🗄️ [Data Storage](data-storage.md)

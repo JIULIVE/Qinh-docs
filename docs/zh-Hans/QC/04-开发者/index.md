@@ -4,8 +4,8 @@
 
 ## 本节内容
 
-- 📘 [QinhClassAPI](./API.md)
-- 📡 [事件大全](./事件.md)
-- 🔣 [PlaceholderAPI 占位符](./占位符.md)
-- 🔗 [生态对接](./生态对接.md)
-- 🗄️ [数据存储](./数据存储.md)
+- 📘 [QinhClassAPI](api.md)
+- 📡 [事件大全](events.md)
+- 🔣 [PlaceholderAPI 占位符](placeholders.md)
+- 🔗 [生态对接](ecosystem-integration.md)
+- 🗄️ [数据存储](data-storage.md)

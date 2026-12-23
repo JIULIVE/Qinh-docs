@@ -1,5 +1,5 @@
-> 上一页：[API概览.md](./api-overview.md)　·　下一页：[脚本API.md](./script-api.md)
-> 相关：[API概览.md](./api-overview.md) · [脚本API.md](./script-api.md) · [../02-服主指南/物品源引用.md](../02-server-guide/item-source-references.md) · [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md)
+> 上一页：[API概览.md](api-overview.md)　·　下一页：[脚本API.md](script-api.md)
+> 相关：[API概览.md](api-overview.md) · [脚本API.md](script-api.md) · [../02-服主指南/物品源引用.md](../02-server-guide/item-source-references.md) · [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md)
 
 # 🗡️ 物品 API
 
@@ -309,7 +309,7 @@ SemanticSpecRegistry.all().forEach { println(it.qualifiedId) }
 
 ## 📚 继续阅读
 
-- [脚本API.md](./script-api.md) —— 脚本里也能 `qcl.itemParse` / `qcl.itemGive` 取物。
-- [经济API.md](./economy-api.md) —— 配合取物做收费发奖。
+- [脚本API.md](script-api.md) —— 脚本里也能 `qcl.itemParse` / `qcl.itemGive` 取物。
+- [经济API.md](economy-api.md) —— 配合取物做收费发奖。
 - [../02-服主指南/物品源引用.md](../02-server-guide/item-source-references.md) —— 引用字符串完整语法。
 - [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md) —— 内置接了哪些外部物品源。

@@ -1,10 +1,10 @@
 # 对接 QinhItems
 
-> 上一页：[对接总览](./对接总览.md)　·　下一页：[对接 MythicMobs](./对接MythicMobs.md)
+> 上一页：[对接总览](integration-overview.md)　·　下一页：[对接 MythicMobs](mythicmobs-integration.md)
 
 QinhItems（QI）负责把玩家的操作（右键、潜行左键、受击……）变成「放某个技能」，QS 负责门控和执行。两者通过 QinhCoreLib 的动作 handler **`qinhskills:cast`** 连接。
 
-> QI 侧的物品、动作、组装、套装写法见 [QinhItems 文档](../../QI/README.md)，QI 视角的技能绑定说明见 [QinhItems 技能绑定](../../QI/02-服主指南/动作系统/技能绑定.md)。本页只讲与 QS 相关的部分。
+> QI 侧的物品、动作、组装、套装写法见 [QinhItems 文档](../../QI/index.md)，QI 视角的技能绑定说明见 [QinhItems 技能绑定](../../QI/02-服主指南/动作系统/技能绑定.md)。本页只讲与 QS 相关的部分。
 
 ---
 
@@ -72,7 +72,7 @@ MM 里用 `<skill.var.damage>` 读取。这样「青铜剑」和「传说剑」�
 
 ### 触发名与技能图
 
-物品的触发名会原样变成触发类型（`left_click` → `LEFT_CLICK`），QS 用它在技能图里找节点。**技能图里没有这个触发键的节点时，施放会被静默拦下**，不会自动退回入口节点。对照表与规则见 [施法来源](../02-服主指南/施法来源.md)。
+物品的触发名会原样变成触发类型（`left_click` → `LEFT_CLICK`），QS 用它在技能图里找节点。**技能图里没有这个触发键的节点时，施放会被静默拦下**，不会自动退回入口节点。对照表与规则见 [施法来源](../02-server-guide/cast-sources.md)。
 
 最省心的做法：让物品用的键和技能的 `trigger.primary` 一致（或者用 `SHIFT_RIGHT_CLICK`，自动图总会带上它）。
 
@@ -105,7 +105,7 @@ ex_katana_blade:
 
 - 成品手持时按 `trigger` 触发；
 - 任意一个已装部件**损坏**时，成品的部件技能全部失效；
-- 部件技能同样会被 [武器技能自动解锁](../02-服主指南/武器技能自动解锁.md) 识别。
+- 部件技能同样会被 [武器技能自动解锁](../02-server-guide/weapon-skill-auto-unlock.md) 识别。
 
 ::: warning 部件技能也要有 QS 定义
 QI 自带示例里的 `iai_slash`、`arcane_bolt` 在 QS 里**没有**对应的技能文件，直接使用时按键**没有任何反应**（静默）。请先在 QS 的 `skills/` 下写好同名技能（和对应的 MM 技能）。
@@ -145,7 +145,7 @@ abilities:
 
 默认开启：玩家拿到带 `qinhskills:cast` 的物品就**永久解锁**上面的技能；手持 / 穿戴物品放技能时即使没解锁也直接放行。需要 QinhItems 1.58.0 及以上。
 
-详见 [武器技能自动解锁](../02-服主指南/武器技能自动解锁.md)。如果你希望技能只能通过职业或任务获得，记得关闭：
+详见 [武器技能自动解锁](../02-server-guide/weapon-skill-auto-unlock.md)。如果你希望技能只能通过职业或任务获得，记得关闭：
 
 ```yaml
 # QS config.yml
@@ -165,4 +165,4 @@ unlock:
 | 提示「技能未解锁」 | 关闭了 `item-skills`，或物品不是从手持 / 盔甲槽触发 |
 | 日志 `handler 注册失败` | 装了多份 QinhCoreLib，QS 与 QI 加载的不是同一份 |
 
-打开 `config.yml` 的 `debug: true` 可以看到每一步的追踪日志，见 [协议与调试](../04-开发者/协议与调试.md)。
+打开 `config.yml` 的 `debug: true` 可以看到每一步的追踪日志，见 [协议与调试](../04-developer/protocol-debugging.md)。

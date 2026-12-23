@@ -4,9 +4,9 @@ For plugin developers: `QinhStrengthenAPI`, strengthen events, custom growth bac
 
 ## In this section
 
-- 📘 [QinhStrengthenAPI](./API.md)
-- 📡 [Events](./事件.md)
-- 🧩 [Custom Backends](./后端扩展.md)
-- 🌉 [Ecosystem Integration](./生态联动.md)
-- 🔣 [PlaceholderAPI Placeholders](./占位符.md)
-- 🗄️ [Data Storage](./数据存储.md)
+- 📘 [QinhStrengthenAPI](qinhstrengthenapi.md)
+- 📡 [Events](events.md)
+- 🧩 [Custom Backends](custom-backends.md)
+- 🌉 [Ecosystem Integration](ecosystem-integration.md)
+- 🔣 [PlaceholderAPI Placeholders](placeholderapi-placeholders.md)
+- 🗄️ [Data Storage](data-storage.md)

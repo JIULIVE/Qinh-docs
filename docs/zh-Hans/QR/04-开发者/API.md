@@ -1,6 +1,6 @@
 # QinhRuinsAPI
 
-> 所属：[开发者](./api.md)　·　同组：[事件大全](./events.md) · [词缀脚本](./affix-scripting.md) · [Provider 与桥接](./providers-bridges.md) · [占位符](./placeholders.md) · [数据存储](./data-storage.md)
+> 所属：[开发者](api.md)　·　同组：[事件大全](events.md) · [词缀脚本](affix-scripting.md) · [Provider 与桥接](providers-bridges.md) · [占位符](placeholders.md) · [数据存储](data-storage.md)
 > 返回：[核心概念](../01-getting-started/core-concepts.md)
 
 本页给插件开发者：如何依赖 QR、入口在哪、对外提供哪些方法。QR 的对外门面是单例 `QinhRuinsAPI`，围绕「锚点（一座世界里真实存在的遗迹实例）」做查询与生成。术语见 [核心概念](../01-getting-started/core-concepts.md)。
@@ -166,14 +166,14 @@ boolean removed = QinhRuinsAPI.INSTANCE.remove(anchorId);
 | 判断玩家是否在遗迹内 / 取所在遗迹 | `ruinAt` |
 | 罗盘 / 指引找最近遗迹 | `nearest` |
 | 后台面板列举全部遗迹 | `list` / `count` |
-| 监听遗迹生成 / 通关 / 战利品 | [事件大全](./events.md) |
-| 在秘境激活时跑自定义逻辑 | [词缀脚本](./affix-scripting.md) |
-| 引用钥石物品（掉落 / 商店 / 任务） | [Provider 与桥接 · 钥石物品源](./providers-bridges.md) |
-| HUD / 计分板显示遗迹状态 | [PlaceholderAPI 占位符](./placeholders.md) |
+| 监听遗迹生成 / 通关 / 战利品 | [事件大全](events.md) |
+| 在秘境激活时跑自定义逻辑 | [词缀脚本](affix-scripting.md) |
+| 引用钥石物品（掉落 / 商店 / 任务） | [Provider 与桥接 · 钥石物品源](providers-bridges.md) |
+| HUD / 计分板显示遗迹状态 | [PlaceholderAPI 占位符](placeholders.md) |
 
 ---
 
 ## 下一步
 
-- [事件大全](./events.md) — 生成 / 通关 / 战利品 / 拦截生成
-- [Provider 与桥接](./providers-bridges.md) — 成长度 / 队伍 / 钥石物品源 / Citizens
+- [事件大全](events.md) — 生成 / 通关 / 战利品 / 拦截生成
+- [Provider 与桥接](providers-bridges.md) — 成长度 / 队伍 / 钥石物品源 / Citizens
