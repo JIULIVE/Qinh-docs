@@ -31,22 +31,27 @@ features:
     linkText: 进入文档
   - icon: 🎓
     title: QinhClass
-    details: 玩家职业层：职业等级、成长，与 QI / QS 协作构成 RPG 玩家层。
+    details: 职业进度核心：职业 / 等级 / 经验源与防刷、属性加点、技能树与专精、资源池、转职洗点、组队分经验、副职业与加成，对接 QS / QI。
     link: /zh-Hans/QC/
     linkText: 进入文档
   - icon: 🔨
     title: QinhStrengthen
-    details: 装备强化 / 升级模块。强化结果以「层」的形式叠加到物品上。
+    details: 装备强化引擎：强化升星、词条成长、经验强化、保底、传承分解，界面与沉浸式锻造锤两条路线，星级达标可进化。
     link: /zh-Hans/QSt/
     linkText: 进入文档
   - icon: ⚒️
     title: QinhForge
-    details: 锻造模块。文档编写中。
+    details: 锻造 / 重铸 / 修复 / 鉴定 / 拆解 / 组装 / 换皮一体化工坊，界面路线与多方块锻炉 + 锻砧锤击的沉浸式路线并存。
     link: /zh-Hans/QF/
+    linkText: 进入文档
+  - icon: 💎
+    title: QinhGems
+    details: 与物品源无关的宝石中间件：孔位孔色、镶嵌拆卸、强化合成重铸、共鸣套装，外加「纹脉」第二层玩法（蕴纹 / 定纹 / 璞玉琢玉）。
+    link: /zh-Hans/QG/
     linkText: 进入文档
   - icon: 🏛️
     title: QinhRuins
-    details: 遗迹 / 副本探索模块。文档编写中。
+    details: 程序化遗迹引擎：遗迹在主世界自然生成、贴合地形，刷怪 / 机关 / 每人独立宝箱 / 通关目标，钥石升级秘境与词缀，奖励限次防刷。
     link: /zh-Hans/QR/
     linkText: 进入文档
 ---

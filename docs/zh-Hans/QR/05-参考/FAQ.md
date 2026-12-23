@@ -12,7 +12,7 @@
 A：**不是**。QR 不把玩家拉进独立世界、不开倒计时。遗迹就**长在你的主世界里**，是世界的一部分；通关后随时间消退、腾名额让新遗迹生成——一个「活的、会呼吸的世界」。它是**程序化 Roguelike 遗迹引擎**，不是「进本—倒计时—结算」那套副本。详见 [概览](../01-getting-started/overview.md)、[核心概念](../01-getting-started/core-concepts.md)。
 
 **Q：秘境是新世界吗？**
-A：**不是**。秘境（Realm）是把一座**通关的遗迹**注入「层数 + 词缀」后的强化态，还是**原地那座遗迹**——只是怪重刷、规则改写、产出升级，不开新维度、不传送。详见 [秘境与钥石](../02-server-guide/realms-keystones.md)。
+A：**不是**。秘境（Realm）是把一座**还没打通的遗迹**注入「层数 + 词缀」后的强化态，还是**原地那座遗迹**——只是怪重刷、规则改写、产出升级，不开新维度、不传送。已经打通（`CLEARED`）的遗迹不能再注入。详见 [秘境与钥石](../02-server-guide/realms-keystones.md)。
 
 **Q：通关后遗迹会消失吗？**
 A：可配。打通（`CLEARED`）的遗迹超过 `director.regen-hours` 小时、附近无人时，生成总控会**快照还原地形**、回收锚点、腾出密度名额长新遗迹。`regen-hours: 0` = 永不消退（当永久地标）。**真正还原方块需同时开 `cleanup.snapshot-restore`**（生成时存了快照才有得还原）。详见 [自然生成与预加载 §四](../02-server-guide/generation-preloading.md#四快照与再生cleanup)。
@@ -73,10 +73,26 @@ A：指引物由**物品源给予**——引用 `qinhruins:guide_<模板id>`，�
 
 ---
 
+## 防刷与保护
+
+**Q：怎么防止玩家反复刷遗迹箱子 / 首领 / 秘境？**
+A：开 [奖励次数限制](../02-服主指南/奖励次数限制.md)：`config.yml` 的 `limits.enabled: true`，按周或按天限制 `chest-opens` / `boss-kills` / `realm-clears`；也可只在某个遗迹的 `template.yml` 里写 `limits:` 单独限制。次数用完时箱子打开是空的、首领不给大奖、秘境不发奖励。
+
+**Q：玩家把遗迹里的箱子挖走了，别人还能开吗？**
+A：不能，所以默认要二次确认：`protection.loot-container-break: confirm` 时第一次挖只提示，10 秒内再挖才真破坏，所有人没拿走的东西会一起掉出来；改成 `deny` 就完全不让挖。挖掉后这个位置永久作废，原位再放箱子不会再出货。全服共享的真实容器（`loot.mode: shared`）按原版处理。详见 [刷怪与通关](../02-服主指南/刷怪与通关.md)。
+
+**Q：玩家在遗迹里放一排箱子能刷战利品吗？**
+A：不能。1.4.0 起玩家自己放的容器会被记下，打开就是普通容器。
+
+**Q：打通的遗迹被玩家挖成仓库 / 拆光了怎么办？**
+A：`protection.keep-after-clear: true`，遗迹通关后也保持保护（纯装饰遗迹同样受保护）。
+
+---
+
 ## 跨服与数据
 
 **Q：如何跨服共享图鉴？**
-A：让多个服的 **QinhCoreLib 连同一个 MySQL**。QR 的玩家图鉴发现可入库（跨服共享），其余实例与运行态（锚点、宝箱领取记录等）绑具体世界坐标、仍存本地。详见 [数据存储](../04-developer/data-storage.md)、[向导与图鉴](../02-server-guide/guide-codex.md)。
+A：让多个服的 **QinhCoreLib 连同一个 MySQL**，并把 `storage.type` 设为 `database`。QR 的玩家图鉴发现和各遗迹通关次数可入库（跨服共享），其余实例与运行态（锚点、宝箱领取记录、奖励次数计数等）仍存本地。详见 [数据存储](../04-developer/data-storage.md)、[向导与图鉴](../02-server-guide/guide-codex.md)。
 
 ---
 

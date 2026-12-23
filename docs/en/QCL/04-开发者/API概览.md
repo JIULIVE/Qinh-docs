@@ -1,4 +1,4 @@
-> Previous: [../03-外部插件对接/经济插件.md](../03-external-plugins/economy-plugins.md)　·　Next: [物品API.md](./item-api.md)
+> Previous: [BetterHud Popups](../03-外部插件对接/BetterHud弹窗.md)　·　Next: [物品API.md](./item-api.md)
 > Related: [物品API.md](./item-api.md) · [脚本API.md](./script-api.md) · [经济API.md](./economy-api.md) · [../03-外部插件对接/物品类插件.md](../03-external-plugins/item-plugins.md) · [../05-参考/术语表.md](../05-reference/glossary.md)
 
 # 🧭 Developer API Overview
@@ -89,7 +89,7 @@ softdepend:
 <dependency>
     <groupId>com.qinhuai</groupId>
     <artifactId>QinhCoreLib</artifactId>
-    <version>1.3.0</version>
+    <version>1.4.0</version>
     <scope>provided</scope>
 </dependency>
 ```

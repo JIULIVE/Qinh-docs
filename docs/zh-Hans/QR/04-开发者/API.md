@@ -14,7 +14,7 @@ QR 运行时已装在服务器，你只需 **编译期依赖**（`provided`）�
 ### 安装到本地 Maven
 
 ```bash
-mvn install:install-file -Dfile=QinhRuins-1.1.0.jar -DgroupId=com.qinhuai -DartifactId=QinhRuins -Dversion=1.1.0 -Dpackaging=jar
+mvn install:install-file -Dfile=QinhRuins-1.4.1.jar -DgroupId=com.qinhuai -DartifactId=QinhRuins -Dversion=1.4.1 -Dpackaging=jar
 ```
 
 ### pom.xml
@@ -23,7 +23,7 @@ mvn install:install-file -Dfile=QinhRuins-1.1.0.jar -DgroupId=com.qinhuai -Darti
 <dependency>
   <groupId>com.qinhuai</groupId>
   <artifactId>QinhRuins</artifactId>
-  <version>1.1.0</version>
+  <version>1.4.1</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -79,7 +79,7 @@ data class RuinInfo(
 | 坐标所在遗迹 | `ruinAt(location: Location): RuinInfo?` | 查包含该坐标的遗迹（落在某锚点包围盒内），无则 `null`。 |
 | 最近遗迹 | `nearest(location, templateId: String? = null, radius: Double = 12000.0): RuinInfo?` | 找最近的遗迹。给 `templateId` 则只找该模板的最近一座（**忽略 radius**）；不给则在 `radius` 半径内找最近一座。 |
 | 列举遗迹 | `list(templateId: String? = null): List<RuinInfo>` | 列出全部锚点；给 `templateId` 则只列该模板的。 |
-| 移除遗迹 | `remove(anchorId: String): Boolean` | 回收（消退还原 / 移除）指定锚点，返回是否命中。 |
+| 移除遗迹 | `remove(anchorId: String): Boolean` | 回收（消退还原 / 移除）指定锚点，返回是否命中。返回 `true` 只表示锚点已移除；有快照时地形在后台分批还原，方法返回时还原通常尚未完成（1.4.0 起）。 |
 | 模板 id 列表 | `templateIds(): List<String>` | 所有已加载的遗迹模板 id。 |
 
 ::: warning 注意

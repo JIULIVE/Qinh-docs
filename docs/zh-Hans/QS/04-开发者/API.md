@@ -1,166 +1,153 @@
-# 🧩 QinhSkillsAPI
+# API
 
-> 上一页：[graph 与连招](../03-server-guide/graph-combos.md)　·　下一页：[事件](./events.md)
+> 上一页：[对接其他物品插件](../03-对接/对接其他物品插件.md)　·　下一页：[事件](./事件.md)
 
-本章给**插件开发者**：如何依赖 QS、入口在哪、`QinhSkillsAPI` 暴露了哪些方法、以及编程式释放技能的路径。本文档对应 QS **1.0.22**。
-
-> QS 只有**一条运行时管线**。所有释放（物品按键 / 命令 / API / 被动）都汇入同一条 `SkillCastPipeline` → `SkillEventGateway`。本章不存在「旧版 / 新版」之分。
+QS 的公开 API 是一个单例对象 `com.qinhuai.skills.api.QinhSkillsAPI`。所有方法都应在**主线程**调用。
 
 ---
 
-## 1. 依赖 QS
+## 一、引入依赖
 
-QS 与 QI 一样：QS 运行时已装在服务器，你只需**编译期依赖**（`provided`），别打包进自己的 jar。
+QS 1.0.0 没有发布到公共 Maven 仓库。把 `QinhSkills-1.0.0.jar` 作为 `compileOnly` / `provided` 依赖引入，并在你的 `plugin.yml` 中声明：
 
 ```yaml
-# plugin.yml
-softdepend: [QinhSkills]
+softdepend: [QinhSkills]     # 或 depend
 ```
 
-::: warning 注意
-⚠️ `QinhSkillsAPI` 的部分签名引用了 `QinhCoreLib` 的类型（如事件 `QISkillUseEvent`、`TriggerType`）。编译报 `com.qinhuai.corelib.*` 缺失时，把 **QinhCoreLib** 也 install-file + `provided` 引用。
-:::
-
-### 可用性判断（软失败）
-
-QS 缺席时**别调用 API**。靠 `softdepend` 保证加载顺序，并在用之前判活：
+Kotlin 直接调用；Java 通过 `INSTANCE` 调用：
 
 ```kotlin
-val qsReady = Bukkit.getPluginManager().getPlugin("QinhSkills")?.isEnabled == true
-if (qsReady) {
-    QinhSkillsAPI.cast(player, "fire_wave")
-}
+QinhSkillsAPI.castDetailed(player, "fire_wave")
 ```
 
-QS 自身硬依赖 **QinhCoreLib**：CoreLib 未启用时 QS 不启用，因此「QS 启用」即代表 CoreLib 也在。
+```java
+QinhSkillsAPI.INSTANCE.castDetailed(player, "fire_wave");
+```
+
+> 提示：不想产生编译期依赖时，可以像 QinhClass 那样用反射调用（`Class.forName("com.qinhuai.skills.api.QinhSkillsAPI")` 再取 `INSTANCE`）。
+
+下文参数里的 `skillIdOrPayload` 可以是技能 id，也可以是 QinhItems 风格的 payload（如 JSON `{"skill":"fire_wave"}`）。
 
 ---
 
-## 2. 入口：`QinhSkillsAPI`
+## 二、施法
 
-```
-包名：com.qinhuai.skills.api
-类名：QinhSkillsAPI   （Kotlin object 单例）
-```
-
-- **Kotlin** 直接：`QinhSkillsAPI.cast(player, "fire_wave")`
-- **Java** 带 `.INSTANCE`：`QinhSkillsAPI.INSTANCE.cast(player, "fire_wave")`
-
-所有方法都接受**技能 id**或 **QI payload**（JSON / 纯串）。内部先用 `resolvePayloadSkillId` 归一成小写技能 id，因此你不必关心传进来的是哪种形式。
-
----
-
-## 3. 方法总表
-
-| 方法 | 返回 | 作用 |
+| 方法 | 返回 | 说明 |
 |---|---|---|
-| `resolvePayloadSkillId(payload)` | `String?` | 从 payload 解析技能 id（JSON / 纯串），解析不出返回 `null` |
-| `hasSkillDefinition(skillIdOrPayload)` | `Boolean` | 该技能是否已被服务器定义 |
-| `isUnlocked(player, skillIdOrPayload)` | `Boolean` | 玩家是否已解锁该技能 |
-| `unlock(player, skillId)` | — | 解锁并**立即保存**档案 |
-| `lock(player, skillId)` | — | 锁定并**立即保存**档案 |
-| `cast(player, payload)` | `Boolean` | 释放技能，`== (castDetailed==SUCCESS)` |
-| `castDetailed(player, payload)` | `CastResult` | 释放并返回**详细结果码** |
-| `castSkill(player, skillId)` | `CastResult` | 同 `castDetailed`，语义上以技能 id 入参 |
-| `setLevel(player, skillId, level)` | — | 设技能等级（下限 1），自动保存 |
-| `setSlot(player, slot, skillId?)` | — | 设/清技能槽（`skillId=null` 清槽），自动保存 |
-| `silence(player, durationMs)` | — | 沉默/封锁：N 毫秒内放不出任何技能 |
-| `isSilenced(player)` | `Boolean` | 当前是否处于沉默/封锁（状态机 LOCKED） |
-| `unsilence(player)` | — | 立即解除沉默 |
-
-::: info 说明
-📌 `unlock` / `lock` / `setLevel` / `setSlot` 都会**写盘**（`PlayerProfileStore.save`）。批量调用大量玩家时注意频次，详见 [数据存储](./data-storage.md)。
-:::
-
----
-
-## 4. 释放技能
-
-### 最简：成功与否
+| `castDetailed(player, payload)` | `CastResult` | 施放并返回结果码 |
+| `castDetailed(player, payload, params)` | `CastResult` | 同上，附带额外参数（`Map<String, String>`），作为 MM 变量传入，覆盖同名技能参数 |
+| `cast(player, payload)` | `Boolean` | 仅 `SUCCESS` 为 `true`（开始吟唱 `CHANNELING` 返回 `false`） |
+| `cast(player, payload, params)` | `Boolean` | 同上，附带参数 |
+| `castSkill(player, skillId)` | `CastResult` | 等同 `castDetailed(player, skillId)` |
 
 ```kotlin
-val ok: Boolean = QinhSkillsAPI.cast(player, "fire_wave")
-if (!ok) player.sendMessage("§c放不出来")
-```
-
-### 拿到原因码
-
-```kotlin
-when (val r = QinhSkillsAPI.castDetailed(player, "fire_wave")) {
-    CastResult.SUCCESS -> {}
-    CastResult.ON_COOLDOWN -> player.sendMessage("§7冷却中")
-    CastResult.NOT_UNLOCKED -> player.sendMessage("§7尚未解锁")
-    CastResult.INSUFFICIENT_RESOURCE -> player.sendMessage("§9法力不足")
-    CastResult.SILENCED -> player.sendMessage("§c技能被封锁")
-    else -> player.sendMessage("§c释放失败：$r")
+when (QinhSkillsAPI.castDetailed(player, "fire_wave", mapOf("damage" to "40"))) {
+    CastResult.SUCCESS, CastResult.CHANNELING -> { /* 放出 / 开始读条 */ }
+    CastResult.ON_COOLDOWN -> { /* 冷却中，玩家已收到提示 */ }
+    else -> {}
 }
 ```
 
-### `CastResult` 全部取值
+API 施法属于**直放**：不看触发键、不看状态，直接使用技能图入口节点；解锁、冷却、消耗等门控照常。结果码含义见 [结果码 CastResult](../05-参考/结果码CastResult.md)。
 
-| 结果码 | 含义 |
+---
+
+## 三、技能定义查询
+
+| 方法 | 返回 | 说明 |
+|---|---|---|
+| `resolvePayloadSkillId(payload)` | `String?` | 从 payload 解析出技能 id（小写） |
+| `hasSkillDefinition(id)` | `Boolean` | QS 是否有这个技能的定义文件 |
+| `isPassive(id)` | `Boolean` | 是否为被动技能（顶层 `type: passive`） |
+| `getSkillMaxLevel(id)` | `Int` | 最高等级；未定义返回 0 |
+| `getSkillTags(id)` | `Set<String>` | 标签 |
+| `isSkillHidden(id)` | `Boolean` | `hidden` 标记 |
+| `getSkillRequires(id)` | `Map<String, Int>` | 前置技能 → 最低等级 |
+| `getSkillConflicts(id)` | `Set<String>` | 装备期互斥技能 |
+
+---
+
+## 四、玩家档案
+
+| 方法 | 说明 |
 |---|---|
-| `SUCCESS` | 成功（已转交 MM 执行） |
-| `SKILL_NOT_FOUND` | 技能未定义 |
-| `INVALID_PAYLOAD` | payload 解析不出技能 id |
-| `NOT_UNLOCKED` | 玩家未解锁 |
-| `ON_COOLDOWN` | 冷却中（含冷却组、充能耗尽） |
-| `INSUFFICIENT_RESOURCE` | 资源不足（如 mana） |
-| `CONFLICT` | 命中互斥组 |
-| `CAST_MODE_BLOCKED` | 施法模式不允许（如 toggle 状态冲突） |
-| `CONDITION_FAILED` | 声明式条件 / `pre_js` 未过 |
-| `MYTHIC_FAILED` | MM 执行阶段失败（或事件未被处理） |
-| `SCRIPT_BLOCKED` | 监听方取消了事件 |
-| `CHANNELING` | 正在吟唱读条，不可重入 |
-| `NO_TARGET` | 索敌 `required:true` 但没锁到目标 |
-| `SILENCED` | 处于沉默/封锁 |
+| `isUnlocked(player, id)` | 是否已解锁 |
+| `unlock(player, id)` / `lock(player, id)` | 解锁 / 锁定（不校验技能是否存在） |
+| `getSkillLevel(player, id)` | 技能等级（未设置时为 1） |
+| `setLevel(player, id, level)` | 设置等级（最小 1；施放时会再夹到 `max_level` 以内） |
+| `setSlot(player, slot, id)` | 设置技能槽，`id` 传 `null` 清空 |
+| `meetsSkillRequires(player, id)` | 是否满足全部前置 |
+| `unmetSkillRequires(player, id)` | 未满足的前置（技能 → 所需等级） |
+| `getResolvedParams(player, id)` | 该玩家当前等级下解析后的全部参数（含表达式、档案变量、改值器） |
+| `getResolvedParam(player, id, key)` | 单个参数 |
 
 ---
 
-## 5. 编程式释放路径
+## 五、资源
 
-`QinhSkillsAPI.castDetailed` 内部走的是统一入口：
+| 方法 | 说明 |
+|---|---|
+| `getResource(player, key)` | 资源当前值 |
+| `getResources(player)` | 全部资源快照 |
+| `setResource(player, key, amount)` | 写入当前值；已设置上限时自动夹在 0 ~ 上限 |
+| `setResourceMax(player, key, max)` | 设置上限，`max ≤ 0` 清除上限；当前值会被收进新上限 |
+| `getResourceMax(player, key)` | 上限（0 = 未设置） |
 
-```
-QinhSkillsAPI.castDetailed
-  └─ SkillCastPipeline.executeViaGateway(player, payload, trigger="api")
-       └─ SkillEventGateway.dispatch(plugin, player, payload, trigger)
-            ├─ 构造 QISkillUseEvent 并 callEvent（其他插件可监听/取消）
-            ├─ 被取消         → SCRIPT_BLOCKED
-            ├─ skillHandled   → castResult（默认 SUCCESS）
-            └─ 未处理         → castResult（默认 MYTHIC_FAILED）
-```
-
-要点：
-
-- **每次释放都会发一个 `QISkillUseEvent`**。这意味着别的插件可以监听并**取消**你的程序式释放，或读取 `castResult`。详见 [事件](./events.md)。
-- `trigger` 字符串会被 `TriggerType.fromLegacy(trigger)` 归一成枚举。API 路径固定传 `"api"`。
-- 不要绕过 `QinhSkillsAPI` 去自己合成第二个事件——网关已经替你发了，重复 callEvent 会双重计费/双重门控。
-
-> 想自定义 `trigger` 标签（例如让被动逻辑区分来源），可直接调底层 `SkillCastPipeline.executeViaGateway(player, payload, "你的标签")`，但绝大多数场景用 `QinhSkillsAPI` 即可。
+> 提示：上限只存在内存，不会保存到数据库，需要由负责资源的插件（如 QinhClass）在玩家登录后推送。`setResource` 不会立即触发保存，玩家下线或下一次定时保存时一起写入。
 
 ---
 
-## 6. 解析 payload 拿技能 id
+## 六、冷却
 
-物品插件常把整段 JSON payload 透传给你。要从中取出 QS 技能 id：
+| 方法 | 返回 | 说明 |
+|---|---|---|
+| `clearCooldowns(player)` | — | 清空全部冷却、冷却组、GCD 与充能 |
+| `reduceCooldownRemaining(player, id, pct)` | `Long` | 按剩余冷却的百分比（0~1）削减，返回实际减少的毫秒数 |
+| `reduceCooldownFlat(player, id, ms)` | `Long` | 按固定毫秒削减 |
+
+削减会同时作用于技能的冷却组；对充能技能作用于「下一层」的恢复时间。冷却就绪提示会随之重新计时。
+
+---
+
+## 七、技能改值器
+
+| 方法 | 说明 |
+|---|---|
+| `addSkillModifier(player, source, selector, param, op, value)` | 添加修正；同一 `source + selector + param` 会覆盖旧值 |
+| `removeSkillModifierSource(player, source)` | 移除该来源的全部修正，返回是否有移除 |
+| `removeSkillModifierSource(uuid, source)` | 同上（玩家可离线） |
+
+- `selector`：`all`、技能 id、组名（`combo_group` / `cooldown.group` / 冲突组）、`category:<分类>`、`tag:<标签>`；
+- `param`：`cooldown`、`cost`、`<资源名>_cost`，或任意数字参数名；
+- `op`：`flat`（默认）、`pct` / `%`、`mult` / `x` / `*`；
+- 计算：(基础 + flat 合计) × (1 + pct 合计) × 各 (1 + mult) 连乘。
 
 ```kotlin
-val skillId: String? = QinhSkillsAPI.resolvePayloadSkillId(rawPayload)
-// 解析不出返回 null（不是 QS payload）
-if (skillId != null && QinhSkillsAPI.hasSkillDefinition(skillId)) {
-    // 确认是已定义的 QS 技能
-}
+// 天赋：所有 combat 分类技能冷却 -15%，伤害参数 +20%
+QinhSkillsAPI.addSkillModifier(player, "talent:fury", "category:combat", "cooldown", "pct", -0.15)
+QinhSkillsAPI.addSkillModifier(player, "talent:fury", "category:combat", "damage", "pct", 0.20)
+// 取消天赋
+QinhSkillsAPI.removeSkillModifierSource(player, "talent:fury")
 ```
 
-`resolvePayloadSkillId` 同时接受纯字符串技能 id 和 JSON 形式，返回值**统一小写**。
+改值器只存在内存，玩家下线时清除，需要你的插件在玩家登录后重新添加。
 
 ---
 
-## 继续阅读
+## 八、封锁（沉默）
 
-- [事件](./events.md) — `QISkillUseEvent` 字段与监听示例
-- [占位符](./placeholders.md) — PlaceholderAPI 暴露的运行时数据
-- [脚本 API](./script-api.md) — `pre_js` / `post_js` 注入上下文
-- [诊断与协议](./diagnostics-protocol.md) — `/qs protocol`、`/qs bridge`、协议层
-- [数据存储](./data-storage.md) — `PlayerSkillProfile` 落盘结构
+| 方法 | 说明 |
+|---|---|
+| `silence(player, durationMs)` | 封锁玩家全部技能一段时间：立即打断吟唱 / 前摇，强制关闭所有开关技能 |
+| `isSilenced(player)` | 是否处于封锁中 |
+| `unsilence(player)` | 立即解除 |
+
+封锁期间任何来源的施放都返回 `SILENCED`，玩家收到「技能被封锁，无法施放」。命令版本见 [命令](../05-参考/命令.md) 的 `/qs silence`。
+
+---
+
+## 九、不要做的事
+
+- 不要直接调用 QS 内部的施法服务类，绕过事件会跳过技能图与状态机；
+- 不要在异步线程调用 API；
+- 不要依赖 `com.qinhuai.skills.api` 以外的包，内部类随时可能变化。

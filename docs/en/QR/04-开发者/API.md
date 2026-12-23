@@ -14,7 +14,7 @@ The QR runtime is already installed on the server; you only need a **compile-tim
 ### Install to local Maven
 
 ```bash
-mvn install:install-file -Dfile=QinhRuins-1.1.0.jar -DgroupId=com.qinhuai -DartifactId=QinhRuins -Dversion=1.1.0 -Dpackaging=jar
+mvn install:install-file -Dfile=QinhRuins-1.4.1.jar -DgroupId=com.qinhuai -DartifactId=QinhRuins -Dversion=1.4.1 -Dpackaging=jar
 ```
 
 ### pom.xml
@@ -23,7 +23,7 @@ mvn install:install-file -Dfile=QinhRuins-1.1.0.jar -DgroupId=com.qinhuai -Darti
 <dependency>
   <groupId>com.qinhuai</groupId>
   <artifactId>QinhRuins</artifactId>
-  <version>1.1.0</version>
+  <version>1.4.1</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -79,7 +79,7 @@ data class RuinInfo(
 | Ruin at coordinates | `ruinAt(location: Location): RuinInfo?` | Query the ruin containing this coordinate (falling inside some anchor's bounding box), `null` if none. |
 | Nearest ruin | `nearest(location, templateId: String? = null, radius: Double = 12000.0): RuinInfo?` | Find the nearest ruin. With `templateId`, finds only the nearest one of that template (**ignores radius**); without, finds the nearest within `radius`. |
 | List ruins | `list(templateId: String? = null): List<RuinInfo>` | List all anchors; with `templateId`, list only that template's. |
-| Remove a ruin | `remove(anchorId: String): Boolean` | Recycle (fade-restore / remove) a given anchor, returning whether it hit. |
+| Remove a ruin | `remove(anchorId: String): Boolean` | Recycle (fade-restore / remove) a given anchor, returning whether it hit. Returning `true` only means the anchor was removed; when a snapshot exists the terrain is restored in batches in the background, and the restore usually isn't finished when the method returns (since 1.4.0). |
 | Template id list | `templateIds(): List<String>` | All loaded ruin template ids. |
 
 ::: warning Caution

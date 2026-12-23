@@ -17,5 +17,6 @@ The server owner's complete guide — ruin templates, structure blending, bluepr
 - 🏆 [Realms & Keystones](./realms-keystones)
 - 🏷️ [Affixes](./affixes)
 - 💰 [Loot Tables](./loot-tables)
+- ⏳ [Reward Limits](./奖励次数限制.md)
 - 🧭 [Guide & Codex](./guide-codex)
 - 👥 [Party & Sessions](./party-sessions)

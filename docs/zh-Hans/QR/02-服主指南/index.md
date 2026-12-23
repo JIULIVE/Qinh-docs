@@ -17,5 +17,6 @@
 - 🏆 [秘境与钥石](./realms-keystones)
 - 🏷️ [词缀系统](./affixes)
 - 💰 [战利品系统](./loot-tables)
+- ⏳ [奖励次数限制](./奖励次数限制.md)
 - 🧭 [向导与图鉴](./guide-codex)
 - 👥 [组队与会话](./party-sessions)
